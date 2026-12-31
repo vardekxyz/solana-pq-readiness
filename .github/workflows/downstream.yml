@@ -39,7 +39,7 @@ concurrency:
 # Use standard public-repository VMs until included Blacksmith capacity is verified.
 jobs:
   replay:
-    if: github.repository == 'vardekxyz/solpq-research'
+    if: github.repository == 'vardekxyz/solana-pq-readiness' && github.repository_id != '1503729877' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:

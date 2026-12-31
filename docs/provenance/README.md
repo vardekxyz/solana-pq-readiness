@@ -7,7 +7,10 @@ This independent Git history starts with the research files from
 merge signature. The original history includes 849 commits authored under
 0xNyk, nyk, Cursor Agent, dependabot[bot] and github-actions[bot].
 The [MIT license](../../LICENSE) and [asset notices](../../NOTICE) apply.
-Historical site assets and the browser test patch are absent from this distribution.
+The next original revision, `9ec037adf1caf8f992c47b1e1934f434b1229664`
+(PR 395), changed only the browser workflow and a test patch. It changed
+no research inputs. Site assets, browser tests and their patches stay outside
+this distribution.
 
 The original scanner pin was `aaf7caecd282021a539b38b194b0576486331a4d`.
 The scanner and Vernam evidence are retained. The public workflow pins the
@@ -34,7 +37,7 @@ readers without access cannot independently verify the source hash or
 reconstruct the readings from this summary. This record makes no claim
 about current activation.
 
-Source file `lib/roadmap.ts`, lines 148–155 at
+Source file `lib/roadmap.ts`, lines 148 through 155 at
 `47db1b1bed6f3378926d6c5b7516e397e5e74047`
 SHA-256 `313c244a6a5bb8adcec5212e81c8372abb2631be128cb1891e0ac9641f78ccea`
 
@@ -48,3 +51,24 @@ SHA-256 `313c244a6a5bb8adcec5212e81c8372abb2631be128cb1891e0ac9641f78ccea`
   refer to the original repository. They do not identify issues or runs
   with the same numbers here. Reproduction uses the saved data. Historical
   service logs may be unavailable.
+
+## Historical records
+
+The original repository has GitHub ID `1503729877`. Its name alone cannot
+identify a historical issue or run. The research project uses a separate
+Git history. In existing checkouts, save local work and inspect the remote
+before fetching. Use a fresh clone for the new history.
+
+| Earlier reference | Public evidence |
+| --- | --- |
+| Merged changes and project updates | [Curated PR records](../../data/project-updates.json) and [Pulse history](../../data/pulse-history.json) |
+| SDK test runs | [Reviewed outcomes](../../data/reviewed-retest-history.json) and [wire inputs](../../compat/wires.json) |
+| Past scores | [Score history](../../data/score-history.json) and [saved index](../../data/scoreboard.json) |
+| Original scanner | [CLI](../../solpq.py) and [workflow with the new scanner pin](../../public/solpq.yml) |
+
+These files preserve selected results. They cannot reconstruct missing
+comments, original run logs or unrecorded measurements. Earlier issue 96
+concerned the Nagesy7/qubitstead nomination. Issue 390 requested a wire-limit
+review for the policy vault. PR 312 proposed a runtime probe. Those numbers
+belong to the original repository. Cite the original repository ID and
+number when [submitting follow-up evidence](../research.md#nominate-a-repository).

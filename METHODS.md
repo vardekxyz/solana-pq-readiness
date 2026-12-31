@@ -48,17 +48,17 @@ With Git and Python 3.11 or newer, read bundled reports with zero third-party pa
 ### Run without cloning (uvx)
 
 ```sh
-uvx --from git+https://github.com/vardekxyz/solpq-research solpq report anza-xyz/agave
-uvx --from git+https://github.com/vardekxyz/solpq-research solpq check . --repo owner/repo --base HEAD --json
+uvx --from git+https://github.com/vardekxyz/solana-pq-readiness solpq report anza-xyz/agave
+uvx --from git+https://github.com/vardekxyz/solana-pq-readiness solpq check . --repo owner/repo --base HEAD --json
 ```
 
-You can also install the CLI into a Python 3.11+ environment with `pip install git+https://github.com/vardekxyz/solpq-research`.
+You can also install the CLI into a Python 3.11+ environment with `pip install git+https://github.com/vardekxyz/solana-pq-readiness`.
 
 ### Run from a local checkout
 
 ```sh
-git clone https://github.com/vardekxyz/solpq-research.git
-cd solpq-research
+git clone https://github.com/vardekxyz/solana-pq-readiness.git
+cd solana-pq-readiness
 python3 solpq.py report anza-xyz/agave
 python3 solpq.py report --batch --json anza-xyz/agave anza-xyz/kit
 ```
@@ -102,7 +102,7 @@ Pin the [composite GitHub Action](action.yml) to a full commit SHA inside an exi
 
 ```yaml
 # Use actions/checkout with fetch-depth: 2 when comparing against HEAD^1.
-- uses: vardekxyz/solpq-research@<pinned-sha>
+- uses: vardekxyz/solana-pq-readiness@<pinned-sha>
   with:
     base: HEAD^1
     sarif-file: solpq.sarif
@@ -169,7 +169,7 @@ python3 compat/run.py --only apps
 
 Each compatibility probe has a 20-minute limit including dependency installation. The separate PQ verifier allows five minutes for installation and two for verification. A timeout stops publication. If the project manifest changed, run a full refresh with `python3 compat/run.py` so old rows cannot inherit new pins.
 
-Selective runs attach their own UTC `tested_at` in [compat/results.json](compat/results.json) while leaving other rows untouched. To request a rescore or submit a new reader probe, open a [rescore issue](https://github.com/vardekxyz/solpq-research/issues/new?template=rescore.yml) or a pull request with the pinned probe and lockfile.
+Selective runs attach their own UTC `tested_at` in [compat/results.json](compat/results.json) while leaving other rows untouched. To request a rescore or submit a new reader probe, open a [rescore issue](https://github.com/vardekxyz/solana-pq-readiness/issues/new?template=rescore.yml) or a pull request with the pinned probe and lockfile.
 
 ## Test the 12 KiB target
 
@@ -441,7 +441,7 @@ Related tools, formal specifications, and benchmarks maintained under [`vardekxy
 
 If your project is missing from the index, [nominate a public repository for manual review](docs/research.md#nominate-a-repository). Include the upstream URL and public evidence of its Solana use.
 
-To raise a project's score, follow the remediation steps in its report or the [developer guide](https://solpq.xyz/developers/#raise-your-score), then choose **Request a rescan** in the report. See [Answer rescore requests](#answer-rescore-requests). To contest a score or report a false positive, [open an issue](https://github.com/vardekxyz/solpq-research/issues/new) with the report URL, scanned commit, check name, and exact source lines (plus package version and fixture for runtime discrepancies). Strip credentials and local paths from any logs.
+To raise a project's score, follow the remediation steps in its report or the [developer guide](https://solpq.xyz/developers/#raise-your-score), then choose **Request a rescan** in the report. See [Answer rescore requests](#answer-rescore-requests). To contest a score or report a false positive, [open an issue](https://github.com/vardekxyz/solana-pq-readiness/issues/new) with the report URL, scanned commit, check name, and exact source lines (plus package version and fixture for runtime discrepancies). Strip credentials and local paths from any logs.
 
 For code contributions, open a pull request against `main` describing the before/after behavior and the checks you ran. Keep local scratch experiments inside `.scratch/`.
 

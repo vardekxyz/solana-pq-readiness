@@ -15,7 +15,7 @@ from scripts.rescan import _public_label, _valid_sha
 
 MAX_ARCHIVE = 8 * 1024 * 1024
 MAX_RECEIPT = 2 * 1024 * 1024
-REPO = "vardekxyz/solpq-research"
+REPO = "vardekxyz/solana-pq-readiness"
 
 
 class InvalidReceipt(ValueError):
@@ -85,7 +85,8 @@ def verify(run_id, *, legacy=False):
     run = json.loads(read(path))
     sha = run["head_sha"]
     repo = run["repository"]
-    matches = repo["id"] == LEGACY_ID if legacy else repo["full_name"] == REPO
+    matches = (repo["id"] == LEGACY_ID if legacy else
+               repo["id"] != LEGACY_ID and repo["full_name"] == REPO)
     if (run["id"] != run_id or not matches or not _valid_sha(sha)
             or run["event"] not in ("workflow_dispatch", "schedule") or run["head_branch"] != "main"
             or run["path"] != ".github/workflows/rescan.yml" or run["status"] != "completed"):

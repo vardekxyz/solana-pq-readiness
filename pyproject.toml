@@ -27,8 +27,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://solpq.xyz"
 Documentation = "https://solpq.xyz/developers/"
-Repository = "https://github.com/vardekxyz/solpq-research"
-Issues = "https://github.com/vardekxyz/solpq-research/issues"
+Repository = "https://github.com/vardekxyz/solana-pq-readiness"
+Issues = "https://github.com/vardekxyz/solana-pq-readiness/issues"
 
 [project.scripts]
 solpq = "solpq:main"

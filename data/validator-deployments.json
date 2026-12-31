@@ -55,7 +55,7 @@
               "cluster": "Edgenet",
               "value": "active",
               "observedAt": "2026-12-24",
-              "evidenceUrl": "https://github.com/vardekxyz/solpq-research/blob/35e6741b8ff37dc33cf4bf82ca56f70942d724f2/docs/provenance/README.md#edgenet-feature-observations"
+              "evidenceUrl": "https://github.com/vardekxyz/solana-pq-readiness/blob/35e6741b8ff37dc33cf4bf82ca56f70942d724f2/docs/provenance/README.md#edgenet-feature-observations"
             }
           ]
         },
@@ -86,7 +86,7 @@
               "cluster": "Edgenet",
               "value": "active",
               "observedAt": "2026-12-24",
-              "evidenceUrl": "https://github.com/vardekxyz/solpq-research/blob/35e6741b8ff37dc33cf4bf82ca56f70942d724f2/docs/provenance/README.md#edgenet-feature-observations"
+              "evidenceUrl": "https://github.com/vardekxyz/solana-pq-readiness/blob/35e6741b8ff37dc33cf4bf82ca56f70942d724f2/docs/provenance/README.md#edgenet-feature-observations"
             }
           ]
         },

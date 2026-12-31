@@ -25,7 +25,7 @@ jobs:
   # Nothing expensive runs in this queue. A request that it cannot hold is reported as not checked.
   admit:
     if: >-
-      github.repository == 'vardekxyz/solpq-research' && github.ref == 'refs/heads/main' &&
+      github.repository == 'vardekxyz/solana-pq-readiness' && github.ref == 'refs/heads/main' && github.repository_id != '1503729877' && github.event.repository.private == false &&
       (github.event_name == 'workflow_dispatch' ||
       (contains(github.event.issue.body, '### Repository') && contains(github.event.issue.body, '### Release or commit')))
     runs-on: ubuntu-24.04

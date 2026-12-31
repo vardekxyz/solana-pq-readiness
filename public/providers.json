@@ -72,7 +72,7 @@
           "id": "laserstream-pilot",
           "name": "Helius LaserStream pilot \u00b7 1,000 blocks",
           "coverage": "laserStreamDay",
-          "href": "https://github.com/vardekxyz/solpq-research/blob/main/replay/laserstream/pilot-2026-12-26.md",
+          "href": "https://github.com/vardekxyz/solana-pq-readiness/blob/main/replay/laserstream/pilot-2026-12-26.md",
           "credit": "Powered by Helius LaserStream",
           "creditUrl": "https://www.helius.dev/laserstream",
           "dataset": "/laserstream-pilot-2026-12-26.json",

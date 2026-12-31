@@ -16,7 +16,7 @@ NOW = datetime(2027, 1, 2, 12, tzinfo=timezone.utc)
 KEY, OTHER_KEY = "a" * 64, "b" * 64
 HEAD = "c" * 40
 REPO = "BitGo/BitGoJS"
-RUN = "https://github.com/vardekxyz/solpq-research/actions/runs/1"
+RUN = "https://github.com/vardekxyz/solana-pq-readiness/actions/runs/1"
 
 
 def form(repo=REPO, change="_No response_"):
@@ -515,7 +515,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(set(triggers), {"issues", "workflow_dispatch"})
         self.assertEqual(triggers["issues"], {"types": ["opened"]})
         condition = self.doc["jobs"]["admit"]["if"]
-        self.assertIn("github.repository == 'vardekxyz/solpq-research' && github.ref == 'refs/heads/main'", condition)
+        self.assertIn("github.repository == 'vardekxyz/solana-pq-readiness' && github.ref == 'refs/heads/main'", condition)
         for heading in rescore.HEADINGS:
             self.assertIn(f"'{heading}'", condition)
         self.assertTrue(self.doc["jobs"]["report"]["if"].startswith("always()"))

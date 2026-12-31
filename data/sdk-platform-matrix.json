@@ -391,7 +391,7 @@
         },
         {
           "label": "SolPQ compat/dotnet probe",
-          "url": "https://github.com/vardekxyz/solpq-research/blob/main/compat/dotnet/probe.csproj"
+          "url": "https://github.com/vardekxyz/solana-pq-readiness/blob/main/compat/dotnet/probe.csproj"
         }
       ],
       "platforms": {

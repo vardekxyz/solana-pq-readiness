@@ -50,6 +50,11 @@ class RescanReceipts(unittest.TestCase):
             self.assertEqual(read.call_count, 4)
             return result
 
+    def test_original_id_is_not_current_even_under_the_same_name(self):
+        self.run["repository"]["id"] = check.LEGACY_ID
+        with self.assertRaises(check.InvalidReceipt):
+            self.verify()
+
     def test_legacy_rejects_reused_repository_name(self):
         with patch.object(check, "github", return_value=json.dumps(self.run)) as read:
             with self.assertRaises(check.InvalidReceipt):

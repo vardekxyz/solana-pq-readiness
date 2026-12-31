@@ -28,7 +28,7 @@ This repository includes **93 third-party brand logo files** (`92` `.webp` icons
   - For the `92` files in `public/logos/*.webp`, Git history records the commit dates and revisions in which each file entered the repository (`48baa2b`/`452d08c` on `2026-12-21` — initially added as PNG and converted to WebP — plus `6f93001` on `2026-12-23`, `de60c83` on `2026-12-24`, and `682509a` on `2026-12-24`). Upstream download URLs and written trademark or redistribution grants are **not recorded in repository history** and are not claimed here.
   - For `public/providers/helius.svg` (added in `5f0c7e7` on `2026-12-26`), `public/providers.json` records a `benchmark-access` complimentary infrastructure disclosure (`startedOn: 2026-12-26`). That disclosure documents benchmark attribution only and does **not** constitute a general public sublicense for downstream redistributors.
 - **Downstream redistribution:** Anyone forking, mirroring, or redistributing this repository must independently verify permission to use third-party logos or remove `public/logos/` and `public/providers/` prior to redistribution.
-- **Rights-holder requests:** Rights holders seeking removal, replacement, or attribution updates may open an issue at https://github.com/vardekxyz/solpq-research/issues/new or contact Vardek at https://vardek.xyz/contact.
+- **Rights-holder requests:** Rights holders seeking removal, replacement, or attribution updates may open an issue at https://github.com/vardekxyz/solana-pq-readiness/issues/new or contact Vardek at https://vardek.xyz/contact.
 
 ### Disclosed provider asset (1 file)
 

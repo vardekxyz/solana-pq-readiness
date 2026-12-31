@@ -13,7 +13,7 @@ Record the full repository commit and the index timestamp before comparing resul
 
 ## Nominate a repository
 
-If your project is missing from the [index](https://solpq.xyz/), [open a public nomination issue](https://github.com/vardekxyz/solpq-research/issues/new?title=Nominate%20owner%2Frepo&body=Public%20repository%20URL%3A%20%0A%0ASolana%20use%3A%20%0A%0APublic%20evidence%20links%3A%20). Replace `owner/repo` in the title and include the following details.
+If your project is missing from the [index](https://solpq.xyz/), [open a public nomination issue](https://github.com/vardekxyz/solana-pq-readiness/issues/new?title=Nominate%20owner%2Frepo&body=Public%20repository%20URL%3A%20%0A%0ASolana%20use%3A%20%0A%0APublic%20evidence%20links%3A%20). Replace `owner/repo` in the title and include the following details.
 
 - The upstream public GitHub repository URL and the branch or release to review.
 - What the project does on Solana and how it handles transactions, signatures or accounts.
@@ -21,7 +21,7 @@ If your project is missing from the [index](https://solpq.xyz/), [open a public 
 
 Maintainers review nominations manually. Filing an issue does not start a scan or guarantee inclusion. Leave out credentials, private code and local paths.
 
-For an indexed project, [request a rescan](https://github.com/vardekxyz/solpq-research/issues/new?template=rescore.yml) after a change. To [report an incorrect score](https://github.com/vardekxyz/solpq-research/issues/new?title=Review%20a%20score), include the report URL, scanned commit, check name and source lines.
+For an indexed project, [request a rescan](https://github.com/vardekxyz/solana-pq-readiness/issues/new?template=rescore.yml) after a change. To [report an incorrect score](https://github.com/vardekxyz/solana-pq-readiness/issues/new?title=Review%20a%20score), include the report URL, scanned commit, check name and source lines.
 
 ## Publication
 

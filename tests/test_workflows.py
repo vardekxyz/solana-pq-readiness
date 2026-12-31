@@ -40,9 +40,17 @@ def load_yaml(path: Path):
 
 
 class WorkflowConfigTests(unittest.TestCase):
+    def test_intake_rejects_archive_and_private_staging(self):
+        for workflow, job in [("rescore", "admit"), ("rescan", "scan"),
+                              ("interop-retest", "retest"), ("downstream", "replay")]:
+            doc = load_yaml(ROOT / ".github/workflows" / (workflow + ".yml"))
+            condition = doc["jobs"][job]["if"]
+            self.assertIn("github.repository_id != '1503729877'", condition)
+            self.assertIn("github.event.repository.private == false", condition)
+
     def test_transfer_guards_and_ci_routing(self):
         workflows = ROOT / ".github" / "workflows"
-        guard = "github.repository == 'vardekxyz/solpq-research'"
+        guard = "github.repository == 'vardekxyz/solana-pq-readiness'"
         for name, jobs in {
             "rescan": ("scan", "branches"),
             "interop-retest": ("retest",),

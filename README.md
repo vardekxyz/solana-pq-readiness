@@ -1,8 +1,10 @@
-# SolPQ Research
+# SolPQ Research for Solana
 
 Can a Solana wallet read a version 2 transaction? What happens when a signature pushes it past 8 KiB? SolPQ tracks how validators, wallets, SDKs and programs handle the changes proposed for post-quantum signatures.
 
 [Browse the index](https://solpq.xyz/) · [Read the Agave report](https://solpq.xyz/repositories/anza-xyz/agave/) · [Compare SDK releases](https://solpq.xyz/interop/) · [Explore transaction sizes](https://solpq.xyz/transactions/)
+
+This repository starts a new Git history at the original project address. For older citations and submissions, see the [historical records](docs/provenance/README.md#historical-records).
 
 ## Current snapshot
 
@@ -37,8 +39,8 @@ The 12 KiB tests model a proposed limit. Offline results cannot establish networ
 ## Contribute evidence
 
 - [Nominate a repository](docs/research.md#nominate-a-repository) with its public URL, Solana use case and supporting evidence.
-- [Request a rescan](https://github.com/vardekxyz/solpq-research/issues/new?template=rescore.yml) after a change to an indexed project.
-- [Report an incorrect result](https://github.com/vardekxyz/solpq-research/issues/new?title=Review%20a%20score) with the report URL, commit, check and relevant source lines.
+- [Request a rescan](https://github.com/vardekxyz/solana-pq-readiness/issues/new?template=rescore.yml) after a change to an indexed project.
+- [Report an incorrect result](https://github.com/vardekxyz/solana-pq-readiness/issues/new?title=Review%20a%20score) with the report URL, commit, check and relevant source lines.
 - [Submit a reader or probe](METHODS.md#submit-a-v2-reader-or-probe) with a pinned build and reproducible test.
 
 Issues are public. Keep credentials, private code and local paths out of submissions. Maintainers review changes before publishing a new snapshot.
@@ -46,6 +48,24 @@ Issues are public. Keep credentials, private code and local paths out of submiss
 ### Recover a rescan snapshot
 
 Use the [recovery procedure](METHODS.md#recover-a-rescan-snapshot) to compare a proposed refresh with its recorded base. The [export guide](docs/web-export.md) explains how to verify the publication inputs against a commit.
+
+## Maintainer guides
+
+### Verify the published scores
+
+[Replay a pinned source scan and check the scoring rules](METHODS.md#verify-the-published-scores).
+
+### Test the 12 KiB target
+
+[Run the boundary fixtures](METHODS.md#test-the-12-kib-target) and compare the first failing step.
+
+### Edgenet validator compatibility
+
+[Inspect finalized transaction evidence](METHODS.md#edgenet-validator-compatibility) separately from offline decoding.
+
+### Data and reports
+
+[Refresh the indexes and generate local reports](METHODS.md#data-and-reports).
 
 ## License and credit
 

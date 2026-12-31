@@ -13,7 +13,7 @@ if (
   );
 }
 export const origin = configured.origin;
-export const projectRepo = "vardekxyz/solpq-research";
+export const projectRepo = "vardekxyz/solana-pq-readiness";
 export const originalProjectRepo = "0xNyk/solana-pq-readiness";
 export const source = "https://github.com/" + projectRepo;
 export function reportPath(repo: string) {

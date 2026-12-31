@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATES = ROOT / "data/project-updates.json"
-REPO = "vardekxyz/solpq-research"
+REPO = "vardekxyz/solana-pq-readiness"
 # The curated history through PR 188 intentionally omits some older merges.
 START = "2026-12-26T16:42:45Z"
 PAGE_SIZE = 100

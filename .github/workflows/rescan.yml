@@ -11,7 +11,7 @@ concurrency:
 jobs:
   # Reads upstream repositories. It cannot write to this one.
   scan:
-    if: github.repository == 'vardekxyz/solpq-research' && github.ref == 'refs/heads/main'
+    if: github.repository == 'vardekxyz/solana-pq-readiness' && github.ref == 'refs/heads/main' && github.repository_id != '1503729877' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -229,7 +229,7 @@ jobs:
           exit 1
 
   branches:
-    if: github.repository == 'vardekxyz/solpq-research' && github.ref == 'refs/heads/main'
+    if: github.repository == 'vardekxyz/solana-pq-readiness' && github.ref == 'refs/heads/main' && github.repository_id != '1503729877' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     permissions:

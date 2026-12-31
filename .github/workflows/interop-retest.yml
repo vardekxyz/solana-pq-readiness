@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   retest:
-    if: github.repository == 'vardekxyz/solpq-research'
+    if: github.repository == 'vardekxyz/solana-pq-readiness' && github.repository_id != '1503729877' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
