@@ -1,0 +1,34 @@
+name: Request a rescan
+description: Compare your listed branch with the published scores of an indexed repository.
+title: "Rescore owner/repo"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We read the listed branch of an indexed repository and reply here with the score and check differences. A person reviews every change before a published score moves.
+        This issue is public. Please leave out credentials, private paths and private code.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: The name in the index. The branch is the one shown in its report.
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Release or commit
+      description: Only for a new V2 test. Name the stable release, or the commit if you publish no package. A person runs this test.
+      placeholder: "@example/sdk 2.0.0"
+  - type: input
+    id: reader
+    attributes:
+      label: Code that reads a raw transaction
+      description: The public function, with a link to the line. Leave empty if only source checks changed.
+      placeholder: "decodeTransaction, https://github.com/owner/repo/blob/<commit>/src/decode.ts#L10"
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: Optional. Link the pull request. If you ran the V2 transactions from compat/wires.json, paste the result.

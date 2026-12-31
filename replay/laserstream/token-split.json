@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "scope": "Arithmetic lower bound for contiguous top-level instruction groups in the pinned Token-2022 replay. Each candidate group retains only original referenced required signer positions plus fixed payer index 0, modeled as PQ signers. It preserves instruction order and counts signature slots only. It ignores message and account bytes, shared writable state, instruction semantics, fees, CPI, and atomicity. It makes no claim that any transaction can safely execute after a split.",
+  "signatureFloors": {
+    "eightKiB": {
+      "pqSigners": 2,
+      "transactions": 571,
+      "impossible": 15,
+      "batches": {
+        "3": 363,
+        "4": 2,
+        "6": 98,
+        "10": 1,
+        "12": 92
+      },
+      "multiInstruction": 571
+    },
+    "twelveKiB": {
+      "pqSigners": 3,
+      "transactions": 571,
+      "impossible": 0,
+      "batches": {
+        "1": 15,
+        "2": 365,
+        "3": 98,
+        "5": 1,
+        "6": 92
+      },
+      "multiInstruction": 571
+    }
+  },
+  "earlier": {
+    "eightKiB": {
+      "cap": 8192,
+      "top": {
+        "transactions": 196,
+        "impossible": 4,
+        "batches": {
+          "4": 1,
+          "6": 98,
+          "10": 1,
+          "12": 92
+        },
+        "multiInstruction": 196
+      },
+      "peer": {
+        "transactions": 10,
+        "impossible": 2,
+        "batches": {
+          "3": 8
+        },
+        "multiInstruction": 10
+      },
+      "bySigner": {
+        "3": {
+          "transactions": 6,
+          "impossible": 6,
+          "batches": {},
+          "multiInstruction": 6
+        },
+        "4": {
+          "transactions": 8,
+          "impossible": 0,
+          "batches": {
+            "3": 8
+          },
+          "multiInstruction": 8
+        },
+        "5": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "4": 1
+          },
+          "multiInstruction": 1
+        },
+        "6": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "10": 1
+          },
+          "multiInstruction": 1
+        },
+        "7": {
+          "transactions": 190,
+          "impossible": 0,
+          "batches": {
+            "6": 98,
+            "12": 92
+          },
+          "multiInstruction": 190
+        }
+      }
+    },
+    "twelveKiB": {
+      "cap": 12288,
+      "top": {
+        "transactions": 196,
+        "impossible": 0,
+        "batches": {
+          "1": 4,
+          "2": 1,
+          "3": 98,
+          "5": 1,
+          "6": 92
+        },
+        "multiInstruction": 196
+      },
+      "peer": {
+        "transactions": 10,
+        "impossible": 0,
+        "batches": {
+          "1": 2,
+          "2": 8
+        },
+        "multiInstruction": 10
+      },
+      "bySigner": {
+        "3": {
+          "transactions": 6,
+          "impossible": 0,
+          "batches": {
+            "1": 6
+          },
+          "multiInstruction": 6
+        },
+        "4": {
+          "transactions": 8,
+          "impossible": 0,
+          "batches": {
+            "2": 8
+          },
+          "multiInstruction": 8
+        },
+        "5": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "2": 1
+          },
+          "multiInstruction": 1
+        },
+        "6": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "5": 1
+          },
+          "multiInstruction": 1
+        },
+        "7": {
+          "transactions": 190,
+          "impossible": 0,
+          "batches": {
+            "3": 98,
+            "6": 92
+          },
+          "multiInstruction": 190
+        }
+      }
+    }
+  },
+  "later": {
+    "eightKiB": {
+      "cap": 8192,
+      "top": {
+        "transactions": 236,
+        "impossible": 4,
+        "batches": {
+          "3": 232
+        },
+        "multiInstruction": 236
+      },
+      "peer": {
+        "transactions": 129,
+        "impossible": 5,
+        "batches": {
+          "3": 123,
+          "4": 1
+        },
+        "multiInstruction": 129
+      },
+      "bySigner": {
+        "3": {
+          "transactions": 9,
+          "impossible": 9,
+          "batches": {},
+          "multiInstruction": 9
+        },
+        "4": {
+          "transactions": 355,
+          "impossible": 0,
+          "batches": {
+            "3": 355
+          },
+          "multiInstruction": 355
+        },
+        "5": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "4": 1
+          },
+          "multiInstruction": 1
+        }
+      }
+    },
+    "twelveKiB": {
+      "cap": 12288,
+      "top": {
+        "transactions": 236,
+        "impossible": 0,
+        "batches": {
+          "1": 4,
+          "2": 232
+        },
+        "multiInstruction": 236
+      },
+      "peer": {
+        "transactions": 129,
+        "impossible": 0,
+        "batches": {
+          "1": 5,
+          "2": 124
+        },
+        "multiInstruction": 129
+      },
+      "bySigner": {
+        "3": {
+          "transactions": 9,
+          "impossible": 0,
+          "batches": {
+            "1": 9
+          },
+          "multiInstruction": 9
+        },
+        "4": {
+          "transactions": 355,
+          "impossible": 0,
+          "batches": {
+            "2": 355
+          },
+          "multiInstruction": 355
+        },
+        "5": {
+          "transactions": 1,
+          "impossible": 0,
+          "batches": {
+            "2": 1
+          },
+          "multiInstruction": 1
+        }
+      }
+    }
+  }
+}

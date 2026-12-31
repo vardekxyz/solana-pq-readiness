@@ -1,0 +1,44 @@
+{
+  "endpoint": "https://edgenet.solana.com",
+  "checkedAt": "2026-12-29T22:07:37.536Z",
+  "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+  "slot": 1513253,
+  "blockhash": "8LpKjV6pXTte9S8ngDFFVYxmeesrCKokcMXe45mc659U",
+  "transactions": [
+    {
+      "index": 0,
+      "bytes": 4126,
+      "validTypedSignatures": true,
+      "txidLookup": "returned",
+      "versionCeiling": {
+        "max1": "rejectedVersion",
+        "max2": "returned"
+      }
+    },
+    {
+      "index": 1,
+      "bytes": 4091,
+      "validTypedSignatures": true,
+      "txidLookup": "returned",
+      "versionCeiling": {
+        "max1": "rejectedVersion",
+        "max2": "returned"
+      }
+    },
+    {
+      "index": 2,
+      "bytes": 4091,
+      "validTypedSignatures": true,
+      "txidLookup": "returned",
+      "versionCeiling": {
+        "max1": "rejectedVersion",
+        "max2": "returned"
+      }
+    }
+  ],
+  "displaySignatureLookup": {
+    "rejectedWrongSize": 3,
+    "accepted": 0,
+    "otherError": 0
+  }
+}

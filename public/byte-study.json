@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius JSON-RPC",
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "firstSlot": 486337297,
+  "lastSlot": 486338296,
+  "firstTime": "2026-12-26T20:53:49.000Z",
+  "lastTime": "2026-12-26T20:57:26.000Z",
+  "blocks": 1000,
+  "slotRowsSha256": "73166f2cd296bf7f375a928f4de97dc889e8424d6bb81f2ba30673c10d1cf1a1",
+  "measured": 448319,
+  "methodology": "Finalized Helius LaserStream slots re-fetched over RPC. Two-signer non-votes, including failed executions. Original is observed wire size. Modeled TxV2 wire = two ML-DSA-44 slots plus rebuilt message. Framing includes lifetime and config. Nearest-rank percentiles are marginal and cannot be summed.",
+  "all": {
+    "count": 15572,
+    "over8192": 7956,
+    "over12288": 0,
+    "bytes": {
+      "framing": {
+        "total": 851868,
+        "p50": 58,
+        "p95": 58
+      },
+      "staticKeys": {
+        "total": 8407200,
+        "p50": 352,
+        "p95": 1568
+      },
+      "loadedKeys": {
+        "total": 1249696,
+        "p50": 0,
+        "p95": 512
+      },
+      "instructionHeaders": {
+        "total": 276664,
+        "p50": 12,
+        "p95": 40
+      },
+      "instructionIndexes": {
+        "total": 563572,
+        "p50": 24,
+        "p95": 88
+      },
+      "instructionData": {
+        "total": 1687563,
+        "p50": 82,
+        "p95": 213
+      },
+      "signerSlots": {
+        "total": 116291696,
+        "p50": 7468,
+        "p95": 7468
+      },
+      "message": {
+        "total": 13036563,
+        "p50": 772,
+        "p95": 1922
+      },
+      "wire": {
+        "total": 129328259,
+        "p50": 8240,
+        "p95": 9390
+      },
+      "original": {
+        "total": 14106894,
+        "p50": 801,
+        "p95": 2038
+      }
+    }
+  },
+  "lookup": {
+    "count": 3269,
+    "over8192": 2855,
+    "over12288": 0,
+    "bytes": {
+      "framing": {
+        "total": 179094,
+        "p50": 58,
+        "p95": 58
+      },
+      "staticKeys": {
+        "total": 1452576,
+        "p50": 352,
+        "p95": 704
+      },
+      "loadedKeys": {
+        "total": 1249696,
+        "p50": 384,
+        "p95": 832
+      },
+      "instructionHeaders": {
+        "total": 92832,
+        "p50": 32,
+        "p95": 40
+      },
+      "instructionIndexes": {
+        "total": 206971,
+        "p50": 69,
+        "p95": 81
+      },
+      "instructionData": {
+        "total": 258173,
+        "p50": 68,
+        "p95": 208
+      },
+      "signerSlots": {
+        "total": 24412892,
+        "p50": 7468,
+        "p95": 7468
+      },
+      "message": {
+        "total": 3439342,
+        "p50": 1081,
+        "p95": 1542
+      },
+      "wire": {
+        "total": 27852234,
+        "p50": 8549,
+        "p95": 9010
+      },
+      "original": {
+        "total": 2818331,
+        "p50": 801,
+        "p95": 1070
+      }
+    }
+  },
+  "static": {
+    "count": 12303,
+    "over8192": 5101,
+    "over12288": 0,
+    "bytes": {
+      "framing": {
+        "total": 672774,
+        "p50": 58,
+        "p95": 58
+      },
+      "staticKeys": {
+        "total": 6954624,
+        "p50": 320,
+        "p95": 1632
+      },
+      "loadedKeys": {
+        "total": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "instructionHeaders": {
+        "total": 183832,
+        "p50": 12,
+        "p95": 32
+      },
+      "instructionIndexes": {
+        "total": 356601,
+        "p50": 10,
+        "p95": 93
+      },
+      "instructionData": {
+        "total": 1429390,
+        "p50": 105,
+        "p95": 225
+      },
+      "signerSlots": {
+        "total": 91878804,
+        "p50": 7468,
+        "p95": 7468
+      },
+      "message": {
+        "total": 9597221,
+        "p50": 517,
+        "p95": 2029
+      },
+      "wire": {
+        "total": 101476025,
+        "p50": 7985,
+        "p95": 9497
+      },
+      "original": {
+        "total": 11288563,
+        "p50": 674,
+        "p95": 2157
+      }
+    }
+  },
+  "attribution": "Helius JSON-RPC. Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results.",
+  "support": {
+    "providerId": "helius",
+    "serviceId": "byte-study",
+    "category": "complimentary",
+    "label": "Infrastructure support",
+    "statement": "Helius provided complimentary infrastructure access for this research.",
+    "disclosure": "Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results."
+  }
+}

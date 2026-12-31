@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "signerBytes": 3734,
+  "wireLimit": 12288,
+  "sampleCommit": "22e6c9e",
+  "selection": "Top ten Helius LaserStream slots from 486298511 through 486439999 by direct Token-2022-attributed modeled over-12-KiB rows, descending count then ascending slot.",
+  "source": "Finalized public mainnet RPC blocks decoded with the SolPQ TxV2 model.",
+  "scope": "Each observation has a direct Token-2022 instruction and modeled wire size over 12,288 bytes. Program attribution overlaps and cannot assign causal responsibility.",
+  "slots": [
+    {
+      "slot": 486386881,
+      "measured": 234,
+      "oversized": 216,
+      "blockhash": "b1jW5FzpfrjBQLpUysjp4SHBKLdm57onJaegbwQYMZy"
+    },
+    {
+      "slot": 486378397,
+      "measured": 224,
+      "oversized": 194,
+      "blockhash": "BmZk8S3RWo42BozzixCnhGu2fad9TQtka7nmWrKEsCoM"
+    },
+    {
+      "slot": 486354890,
+      "measured": 197,
+      "oversized": 185,
+      "blockhash": "HRn3CD6c5drooCQFdu7MpLsn97Xb2goBKnK244Gh7wTd"
+    },
+    {
+      "slot": 486373545,
+      "measured": 231,
+      "oversized": 176,
+      "blockhash": "CcW2RHB9u32poJqfNV2PY2oGTGvzfBsAQFb2xrsrZ8dB"
+    },
+    {
+      "slot": 486333526,
+      "measured": 194,
+      "oversized": 171,
+      "blockhash": "4RGHbh1xJJAtTn6uYpxYZPi567yXqiGEACvwwXwCqyek"
+    },
+    {
+      "slot": 486364932,
+      "measured": 202,
+      "oversized": 171,
+      "blockhash": "8EejTbN9APFWU9kwQLjYQZvpGYoS2saKmsqNEyxyKw1s"
+    },
+    {
+      "slot": 486379261,
+      "measured": 177,
+      "oversized": 170,
+      "blockhash": "46NZx67HVTnHJ5ydu2SqjjEJHW1PSa2498q7i84sWAwP"
+    },
+    {
+      "slot": 486337171,
+      "measured": 180,
+      "oversized": 162,
+      "blockhash": "EZCoj4UPXUYfLDpoYiAH48xSmmZBRi9ryoG1U4dWSmX7"
+    },
+    {
+      "slot": 486420712,
+      "measured": 217,
+      "oversized": 161,
+      "blockhash": "CXscFpqNXmVjr98HndTbkVAjpkUR1MFQchC8rwtsEG74"
+    },
+    {
+      "slot": 486355401,
+      "measured": 168,
+      "oversized": 157,
+      "blockhash": "Z8maTcQxWd7LjWEzWNqSaKukZo6LJ9LYHTXFiYH7J9H"
+    }
+  ],
+  "over12288": 1763,
+  "mixed": {
+    "scope": "Keep message bytes and all signers fixed. Each remaining Ed25519 slot costs 65 bytes. Balance scenarios apply to non-payers only and overlap.",
+    "newlyFundedFit": 1,
+    "zeroPreBalanceFit": 162,
+    "capacity": [
+      {
+        "signers": 3,
+        "maxPQ": 2,
+        "count": 1
+      },
+      {
+        "signers": 4,
+        "maxPQ": 3,
+        "count": 162
+      },
+      {
+        "signers": 5,
+        "maxPQ": 3,
+        "count": 1
+      },
+      {
+        "signers": 8,
+        "maxPQ": 2,
+        "count": 1
+      },
+      {
+        "signers": 11,
+        "maxPQ": 2,
+        "count": 2
+      },
+      {
+        "signers": 12,
+        "maxPQ": 2,
+        "count": 1596
+      }
+    ]
+  },
+  "signerCounts": [
+    {
+      "signers": 3,
+      "count": 1,
+      "successful": 1
+    },
+    {
+      "signers": 4,
+      "count": 162,
+      "successful": 162
+    },
+    {
+      "signers": 5,
+      "count": 1,
+      "successful": 1
+    },
+    {
+      "signers": 8,
+      "count": 1,
+      "successful": 1
+    },
+    {
+      "signers": 11,
+      "count": 2,
+      "successful": 2
+    },
+    {
+      "signers": 12,
+      "count": 1596,
+      "successful": 866
+    }
+  ],
+  "firstTokenInstruction": [
+    {
+      "tag": 8,
+      "count": 161
+    },
+    {
+      "tag": 9,
+      "count": 189
+    },
+    {
+      "tag": 12,
+      "count": 1413
+    }
+  ],
+  "outcomes": {
+    "successful": 1033,
+    "failed": 730
+  }
+}

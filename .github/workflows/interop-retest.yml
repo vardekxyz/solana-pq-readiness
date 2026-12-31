@@ -1,0 +1,149 @@
+name: Advisory interop release retest
+on:
+  repository_dispatch:
+    types: [solpq-sdk-release]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Optional exact package, @solana/web3.js or @solana/kit"
+        required: false
+        type: string
+      unreviewed:
+        description: "Include locked versions without reviewed results. Leave version and locked unset."
+        required: false
+        type: boolean
+        default: false
+      locked:
+        description: "Include all exact lockfile versions for the selected SDKs. Leave version blank."
+        required: false
+        type: boolean
+        default: false
+      version:
+        description: "Optional exact version to test alongside the pinned baseline and preview"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: interop-retest
+  cancel-in-progress: false
+jobs:
+  retest:
+    if: github.repository == 'vardekxyz/solpq-research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Retest released SDKs against saved V2 wires
+        id: retest
+        continue-on-error: true
+        env:
+          INPUT_PACKAGE: ${{ inputs.package || github.event.client_payload.package }}
+          INPUT_LOCKED: ${{ inputs.locked || github.event.client_payload.locked }}
+          INPUT_UNREVIEWED: ${{ inputs.unreviewed || github.event.client_payload.unreviewed }}
+          INPUT_VERSION: ${{ inputs.version || github.event.client_payload.version }}
+        run: |
+          if [[ "$INPUT_LOCKED" == true && "$INPUT_UNREVIEWED" == true ]] ||
+             [[ -n "$INPUT_VERSION" && ( "$INPUT_LOCKED" == true || "$INPUT_UNREVIEWED" == true ) ]]; then
+            echo "::error::Choose just one of version, locked or unreviewed."
+            exit 1
+          fi
+          args=(--output "$RUNNER_TEMP/interop-retest.json")
+          if [ -n "$INPUT_PACKAGE" ]; then args+=("--package=$INPUT_PACKAGE"); fi
+          if [ "$INPUT_LOCKED" = "true" ]; then args+=(--locked); fi
+          if [ "$INPUT_UNREVIEWED" = "true" ]; then args+=(--unreviewed); fi
+          if [ -n "$INPUT_VERSION" ]; then args+=("--version=$INPUT_VERSION"); fi
+          python3 scripts/interop_retest.py --fail-on-regression "${args[@]}"
+      - name: Check report before sharing
+        id: privacy
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/interop-retest.json"; then
+            python3 scripts/check_public.py --export "$RUNNER_TEMP/interop-retest.json"
+          fi
+      - name: Export reviewed SDK channel snapshot
+        id: channels
+        if: >-
+          github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+          inputs.unreviewed && !inputs.package && !inputs.version && !inputs.locked &&
+          steps.privacy.outcome == 'success'
+        run: |
+          python3 scripts/export_channels.py \
+            --report "$RUNNER_TEMP/interop-retest.json" \
+            --output "$RUNNER_TEMP/sdk-channels.json"
+          python3 scripts/check_public.py --export "$RUNNER_TEMP/sdk-channels.json"
+      - name: Retain reviewed SDK channel snapshot
+        if: steps.channels.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-channels
+          path: ${{ runner.temp }}/sdk-channels.json
+          retention-days: 30
+      - name: Summarize advisory results
+        if: always() && steps.privacy.outcome == 'success'
+        run: |
+          python3 - "$RUNNER_TEMP/interop-retest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          from urllib.parse import quote
+          from pathlib import Path
+          if not Path(sys.argv[1]).is_file():
+              print("### No retest artifact\n\nCheck the replay step for input or evidence errors.")
+              sys.exit(0)
+          report=json.load(open(sys.argv[1]))
+          print("### Advisory interop retest\n")
+          print("The replay checks saved legacy, V0, V1 and V2 transactions. Published scores stay unchanged.\n")
+          for target in report["runs"]:
+              if "unreviewed_versions" in target:
+                  versions = ", ".join(target["unreviewed_versions"]) or "none"
+                  print(f'- Unreviewed locks for `{target["package"]}` · {versions}')
+          print()
+          print("| Package | Version | Channel | Legacy/V0/V1 | V2 | Exact lockfile leads |")
+          print("| --- | --- | --- | ---: | ---: | ---: |")
+          lead_sections = []
+          for target in report["runs"]:
+              if not target.get("runs"):
+                  print(f'| {target["package"]} | npm metadata | — | Incomplete | Incomplete | — |')
+              for run in target.get("runs", []):
+                  leads = run.get("exact_retest_leads", [])
+                  channels = ", ".join(
+                      item["tag"] for item in run.get("channels", [])
+                  ) or "exact"
+                  if run["version"] in target.get("incomplete", []):
+                      print(f'| {target["package"]} | {run["version"]} | {channels} | Incomplete | Incomplete | {len(leads)} |')
+                  else:
+                      print(f'| {target["package"]} | {run["version"]} | {channels} | {run.get("controls_passed", 0)}/3 | {run.get("v2_passed", 0)}/4 | {len(leads)} |')
+                  if leads:
+                      lines = [f'#### Exact lockfile leads · `{target["package"]}` `{run["version"]}`']
+                      for lead in leads:
+                          url = "https://solpq.xyz/interop/?repo=" + quote(lead["repo"], safe="") + "#retest-plan"
+                          versions = ", ".join(lead["versions"])
+                          lines.append(f'- [{lead["repo"]}]({url}) at `{lead["commit"]}` in `{lead["lockfile"]}`. Locked versions: `{versions}`. Evidence: {lead["status"]}.')
+                      lead_sections.append("\n".join(lines))
+          if lead_sections:
+              print("\n" + "\n\n".join(lead_sections))
+          for target in report["runs"]:
+              if target.get("error"):
+                  print(f'- `{target["package"]}` npm metadata was unavailable. No probe was run.')
+          print()
+          for target in report["runs"]:
+              for regression in target.get("regressions", []):
+                  label = "Lost recorded pass" if regression["kind"] == "reviewed_loss" else "Reference gap"
+                  print(f'- **{label}** · `{target["package"]}@{regression["version"]}` · {regression["format"]} · `{regression["transaction"]}`')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.privacy.outcome == 'success'
+        with:
+          name: interop-retest
+          path: ${{ runner.temp }}/interop-retest.json
+          retention-days: 30
+      - name: Fail after retaining regression evidence
+        if: steps.retest.outcome == 'failure'
+        run: exit 1

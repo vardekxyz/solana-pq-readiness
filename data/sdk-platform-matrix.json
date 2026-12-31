@@ -1,0 +1,1454 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30",
+  "title": "SolPQ SDK Platform Compatibility Matrix",
+  "methodology": "Each cell separates independent SolPQ harness results from upstream reports, documented platform limits, untested combinations, and non-applicable targets. Pinned source and experimental builds are listed separately from published package releases and never alter published repository scores without reviewed release verification.",
+  "simdContext": {
+    "id": "SIMD-0759",
+    "title": "Typed Transaction Signers",
+    "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md",
+    "summary": "Introduces TxV2 (0x82) with inline typed signatures, starting with ML-DSA-44 (scheme byte 0x01, 1,312 B public key, 2,420 B signature, bump-derived 32 B System Program address) alongside Ed25519 (scheme byte 0x00, 64 B signature)."
+  },
+  "platforms": [
+    {
+      "id": "macos",
+      "label": "macOS",
+      "shortLabel": "macOS"
+    },
+    {
+      "id": "linux",
+      "label": "Linux",
+      "shortLabel": "Linux"
+    },
+    {
+      "id": "windows",
+      "label": "Windows",
+      "shortLabel": "Windows"
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "shortLabel": "Browser"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile (iOS / Android)",
+      "shortLabel": "Mobile"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "decode",
+      "label": "Decode TxV2",
+      "shortLabel": "Decode"
+    },
+    {
+      "id": "serialize",
+      "label": "Serialize TxV2",
+      "shortLabel": "Serialize"
+    },
+    {
+      "id": "address_derivation",
+      "label": "Address derivation",
+      "shortLabel": "Address"
+    },
+    {
+      "id": "keygen",
+      "label": "ML-DSA-44 keygen",
+      "shortLabel": "Keygen"
+    },
+    {
+      "id": "sign",
+      "label": "ML-DSA-44 sign",
+      "shortLabel": "Sign"
+    },
+    {
+      "id": "verify",
+      "label": "ML-DSA-44 verify",
+      "shortLabel": "Verify"
+    },
+    {
+      "id": "mixed_signers",
+      "label": "Mixed signers",
+      "shortLabel": "Mixed"
+    },
+    {
+      "id": "edgenet_finalization",
+      "label": "Edgenet finalization",
+      "shortLabel": "Edgenet"
+    }
+  ],
+  "statuses": {
+    "tested_pass": {
+      "label": "Tested · Pass",
+      "shortLabel": "Tested pass",
+      "symbol": "✓",
+      "tone": "pass",
+      "description": "Independently executed and passed in a SolPQ verification harness on this platform."
+    },
+    "tested_fail": {
+      "label": "Tested · Fail",
+      "shortLabel": "Tested fail",
+      "symbol": "×",
+      "tone": "fail",
+      "description": "Independently executed in a SolPQ harness on this platform and rejected or failed."
+    },
+    "tested_blocked": {
+      "label": "Tested · Env blocker",
+      "shortLabel": "Env blocker",
+      "symbol": "!",
+      "tone": "warn",
+      "description": "Independently executed on this platform; blocked by a missing OS or runtime cryptographic provider (for example PlatformNotSupportedException when MLDsa.IsSupported is false), not a parser rejection."
+    },
+    "upstream_reported": {
+      "label": "Upstream reported",
+      "shortLabel": "Upstream",
+      "symbol": "○",
+      "tone": "info",
+      "description": "Reported in pinned upstream source or documentation; not independently re-executed by SolPQ."
+    },
+    "documented_unsupported": {
+      "label": "Documented unsupported",
+      "shortLabel": "Unsupported",
+      "symbol": "⊘",
+      "tone": "muted",
+      "description": "Explicitly unsupported by official platform, runtime, or release documentation."
+    },
+    "untested": {
+      "label": "Untested",
+      "shortLabel": "Untested",
+      "symbol": "?",
+      "tone": "neutral",
+      "description": "Not independently tested by SolPQ on this platform and capability."
+    },
+    "na": {
+      "label": "N/A",
+      "shortLabel": "N/A",
+      "symbol": "—",
+      "tone": "neutral",
+      "description": "Not applicable to this SDK, language runtime, or platform target."
+    }
+  },
+  "entries": [
+    {
+      "id": "solnet-source-545c32b4",
+      "sdk": "Solnet",
+      "displayName": "Solnet (pinned default branch)",
+      "repo": "bmresearch/Solnet",
+      "language": "C# (.NET 10+)",
+      "channel": "source",
+      "channelLabel": "Pinned source (unscored)",
+      "revision": "545c32b4169cc24226dd87157db887cf9e2a6e05",
+      "revisionLabel": "master@545c32b4",
+      "revisionUrl": "https://github.com/bmresearch/Solnet/commit/545c32b4169cc24226dd87157db887cf9e2a6e05",
+      "verifiedAt": "2026-12-30",
+      "scoreImpact": "Unscored pinned source. Published Solnet score (30/100) still tracks NuGet Solana.Rpc 10.0.0.",
+      "summary": "Independent SolPQ sandbox runs verified 4/4 TxV2 Edgenet decode, decoded fields, ML-DSA-44 address derivation, and exact byte-for-byte reserialization on both macOS and Linux, plus 4/4 Edgenet signature verification, 6/6 FIPS 204 PQ vectors (including 8,730 B 12 KiB two-signer), offline keygen, signing, and mixed signers on Linux with OpenSSL 3.5.10 (MLDsa.IsSupported=true). Native ML-DSA operations fail with PlatformNotSupportedException on macOS and Linux OpenSSL 3.0.13 (MLDsa.IsSupported=false).",
+      "providerContext": "Solnet delegates FIPS 204 ML-DSA-44 to .NET 10 System.Security.Cryptography.MLDsa (checked via MlDsa44Account.IsSupported / MLDsa.IsSupported). Microsoft cross-platform cryptography docs require OpenSSL 3.5.0+ on Linux or Windows 11 Insiders (Latest) CNG on Windows, and document ML-DSA as unsupported on Apple (macOS/iOS/MacCatalyst), Android, and Browser WASM.",
+      "receiptHref": "/solnet-txv2-receipt.json",
+      "reportHref": "/repositories/bmresearch/solnet/#platform-compatibility",
+      "reproduceCommand": "python3 scripts/verify_solnet_txv2.py --commit 545c32b4169cc24226dd87157db887cf9e2a6e05 --docker-image mcr.microsoft.com/dotnet/sdk:10.0-alpine --target-framework net10.0",
+      "references": [
+        {
+          "label": "SolPQ dated Solnet receipt (JSON)",
+          "url": "/solnet-txv2-receipt.json"
+        },
+        {
+          "label": "bmresearch/Solnet commit 545c32b4",
+          "url": "https://github.com/bmresearch/Solnet/commit/545c32b4169cc24226dd87157db887cf9e2a6e05"
+        },
+        {
+          "label": "Solnet transaction_v2.md",
+          "url": "https://github.com/bmresearch/Solnet/blob/545c32b4169cc24226dd87157db887cf9e2a6e05/docs/articles/transaction_v2.md"
+        },
+        {
+          "label": "Microsoft .NET ML-DSA platform matrix",
+          "url": "https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography#ml-dsa"
+        },
+        {
+          "label": "Microsoft MLDsa.IsSupported docs",
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa.issupported"
+        },
+        {
+          "label": "SIMD-0759 Typed Transaction Signers",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Tested on macOS 27.2 (osx-arm64), .NET 11.0.1 (SDK 11.0.101); MLDsa.IsSupported=false. Microsoft documents Apple platforms as unsupported for .NET MLDsa.",
+          "capabilities": {
+            "decode": {
+              "status": "tested_pass",
+              "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls + 6/6 PQ vectors decoded with verified header, config, accounts, and typed slots."
+            },
+            "serialize": {
+              "status": "tested_pass",
+              "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls + 6/6 PQ vectors reserialized byte-for-byte (SHA-256 matched)."
+            },
+            "address_derivation": {
+              "status": "tested_pass",
+              "note": "MlDsa44Account.TryDeriveAddress matched all ML-DSA-44 signer account keys across 4/4 Edgenet fixtures without native ML-DSA."
+            },
+            "keygen": {
+              "status": "tested_blocked",
+              "note": "Throws PlatformNotSupportedException (MLDsa.IsSupported=false; Microsoft documents Apple ML-DSA unsupported)."
+            },
+            "sign": {
+              "status": "tested_blocked",
+              "note": "ML-DSA-44 BuildV2 throws PlatformNotSupportedException (MLDsa.IsSupported=false). Ed25519-only V2 Build passed offline (229 B)."
+            },
+            "verify": {
+              "status": "tested_blocked",
+              "note": "VerifySignatures throws PlatformNotSupportedException on 4/4 TxV2 fixtures and 6/6 PQ vectors (MLDsa.IsSupported=false)."
+            },
+            "mixed_signers": {
+              "status": "tested_blocked",
+              "note": "Mixed Ed25519 + ML-DSA-44 BuildV2 throws PlatformNotSupportedException on macOS; decoding the mixed 4,013 B Edgenet fixture passed."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Cannot sign ML-DSA-44 transactions natively on macOS (MLDsa.IsSupported=false); SolPQ does not broadcast."
+            }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Tested in two isolated --network=none containers on .NET 10.0.16: Alpine 3.24 (OpenSSL 3.5.10, MLDsa.IsSupported=true) passed all offline checks; Ubuntu 24.04.5 LTS (OpenSSL 3.0.13, MLDsa.IsSupported=false) hit PlatformNotSupportedException on native ML-DSA operations.",
+          "capabilities": {
+            "decode": {
+              "status": "tested_pass",
+              "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls + 6/6 PQ vectors decoded with verified fields on both OpenSSL 3.5.10 and 3.0.13."
+            },
+            "serialize": {
+              "status": "tested_pass",
+              "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls + 6/6 PQ vectors (including 8,730 B 12 KiB vector) reserialized byte-for-byte."
+            },
+            "address_derivation": {
+              "status": "tested_pass",
+              "note": "MlDsa44Account.TryDeriveAddress matched every ML-DSA-44 signer slot across 4/4 Edgenet fixtures on both OpenSSL 3.5.10 and 3.0.13."
+            },
+            "keygen": {
+              "status": "tested_pass",
+              "note": "Passed on Alpine 3.24 / OpenSSL 3.5.10 (wallet BAwFLLh... bump 255, FIPS 204 seed 3G1wNTb... bump 254). Blocked on Ubuntu 24.04 / OpenSSL 3.0.13 (PlatformNotSupportedException)."
+            },
+            "sign": {
+              "status": "tested_pass",
+              "note": "Passed offline on Alpine 3.24 / OpenSSL 3.5.10 (3,898 B ML-DSA-44 BuildV2 + 229 B Ed25519 V2, round-trip, verify, tamper reject). Blocked on OpenSSL 3.0.13."
+            },
+            "verify": {
+              "status": "tested_pass",
+              "note": "4/4 TxV2 Edgenet fixtures verified (+1-bit tamper rejected) and 6/6 PQ vectors matched expected verify/reject on Alpine 3.24 / OpenSSL 3.5.10. Blocked on OpenSSL 3.0.13."
+            },
+            "mixed_signers": {
+              "status": "tested_pass",
+              "note": "Passed both payer orders (3,995 B each) with BuildV2, PartialSignV2, exact round-trip, and VerifySignatures on Alpine 3.24 / OpenSSL 3.5.10. Blocked on OpenSSL 3.0.13."
+            },
+            "edgenet_finalization": {
+              "status": "upstream_reported",
+              "note": "Upstream transaction_v2.md reports finalized Edgenet 5.0.0-alpha.2 mixed transfer 906deb38... at slot 3,152,557 (3,963 B, 1,000,000 lamports, 10,000 fee). Not independently rebroadcast by SolPQ."
+            }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Not independently executed by SolPQ on Windows. Microsoft documents .NET MLDsa on Windows 11 Insiders (Latest) via CNG (MLDsaCng); earlier Windows builds report MLDsa.IsSupported=false.",
+          "capabilities": {
+            "decode": {
+              "status": "untested",
+              "note": "Managed C# TxV2 decoder has no native crypto dependency, but SolPQ has not run a Windows sandbox."
+            },
+            "serialize": {
+              "status": "untested",
+              "note": "Managed C# TxV2 serializer has no native crypto dependency, but SolPQ has not run a Windows sandbox."
+            },
+            "address_derivation": {
+              "status": "untested",
+              "note": "Uses managed SHA-256 and PDA derivation, but SolPQ has not run a Windows sandbox."
+            },
+            "keygen": {
+              "status": "untested",
+              "note": "Requires Windows 11 Insiders (Latest) CNG provider per Microsoft docs; untested by SolPQ on Windows."
+            },
+            "sign": {
+              "status": "untested",
+              "note": "Requires Windows 11 Insiders (Latest) CNG provider per Microsoft docs; untested by SolPQ on Windows."
+            },
+            "verify": {
+              "status": "untested",
+              "note": "Requires Windows 11 Insiders (Latest) CNG provider per Microsoft docs; untested by SolPQ on Windows."
+            },
+            "mixed_signers": {
+              "status": "untested",
+              "note": "Requires Windows 11 Insiders (Latest) CNG provider per Microsoft docs; untested by SolPQ on Windows."
+            },
+            "edgenet_finalization": {
+              "status": "untested",
+              "note": "Not independently tested on Windows; SolPQ does not broadcast."
+            }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Microsoft cross-platform cryptography docs mark Browser (WebAssembly) unsupported (×) for .NET MLDsa. Managed decode/serialize on Blazor WASM is untested by SolPQ.",
+          "capabilities": {
+            "decode": {
+              "status": "untested",
+              "note": "Managed C# TxV2 parser is untested on .NET Browser WASM."
+            },
+            "serialize": {
+              "status": "untested",
+              "note": "Managed C# TxV2 serializer is untested on .NET Browser WASM."
+            },
+            "address_derivation": {
+              "status": "untested",
+              "note": "Managed PDA derivation is untested on .NET Browser WASM."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Browser WASM unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Browser WASM unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Browser WASM unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "ML-DSA-44 signing and verification are documented unsupported on .NET Browser WASM."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Native ML-DSA-44 signing is unsupported on .NET Browser WASM."
+            }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Microsoft cross-platform cryptography docs mark Apple (iOS/MacCatalyst) and Android unsupported (×) for .NET MLDsa. Managed decode/serialize on .NET MAUI is untested by SolPQ.",
+          "capabilities": {
+            "decode": {
+              "status": "untested",
+              "note": "Managed C# TxV2 parser is untested on iOS / Android (.NET MAUI)."
+            },
+            "serialize": {
+              "status": "untested",
+              "note": "Managed C# TxV2 serializer is untested on iOS / Android (.NET MAUI)."
+            },
+            "address_derivation": {
+              "status": "untested",
+              "note": "Managed PDA derivation is untested on iOS / Android (.NET MAUI)."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Apple (iOS) and Android unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Apple (iOS) and Android unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "Microsoft docs mark Apple (iOS) and Android unsupported for System.Security.Cryptography.MLDsa."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "ML-DSA-44 signing and verification are documented unsupported on iOS and Android in .NET."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Native ML-DSA-44 signing is unsupported on iOS and Android in .NET."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "solnet-release-10.0.0",
+      "sdk": "Solnet",
+      "displayName": "Solana.Rpc (latest stable NuGet)",
+      "repo": "bmresearch/Solnet",
+      "language": "C# (.NET)",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "10.0.0",
+      "revisionLabel": "NuGet 10.0.0",
+      "revisionUrl": "https://www.nuget.org/packages/Solana.Rpc/10.0.0",
+      "verifiedAt": "2026-12-30",
+      "scoreImpact": "Active scored release for bmresearch/Solnet (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Latest stable NuGet package Solana.Rpc 10.0.0 rejects all 4 TxV2 Edgenet fixtures with ArgumentOutOfRangeException on both macOS (.NET 11.0.1) and Linux Alpine (.NET 10.0.16 with OpenSSL 3.5.10 / MLDsa.IsSupported=true), modifies bytes on the V0 control, and does not ship MlDsa44Account or BuildV2.",
+      "providerContext": "TxV2 rejection in Solana.Rpc 10.0.0 is a package parser limitation, not an OS crypto blocker: it fails identically even when MLDsa.IsSupported is true on Alpine Linux OpenSSL 3.5.10.",
+      "receiptHref": "/solnet-txv2-receipt.json",
+      "reportHref": "/repositories/bmresearch/solnet/#platform-compatibility",
+      "reproduceCommand": "python3 scripts/verify_solnet_txv2.py --docker-image mcr.microsoft.com/dotnet/sdk:10.0-alpine --target-framework net10.0",
+      "references": [
+        {
+          "label": "NuGet Solana.Rpc 10.0.0",
+          "url": "https://www.nuget.org/packages/Solana.Rpc/10.0.0"
+        },
+        {
+          "label": "SolPQ dated Solnet receipt (JSON)",
+          "url": "/solnet-txv2-receipt.json"
+        },
+        {
+          "label": "SolPQ compat/dotnet probe",
+          "url": "https://github.com/vardekxyz/solpq-research/blob/main/compat/dotnet/probe.csproj"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Tested on macOS 27.2 (osx-arm64), .NET 11.0.1. Rejected all 4 TxV2 fixtures during deserialization.",
+          "capabilities": {
+            "decode": {
+              "status": "tested_fail",
+              "note": "0/4 TxV2 fixtures decoded (ArgumentOutOfRangeException). V0 control returned different bytes on reserialization."
+            },
+            "serialize": {
+              "status": "tested_fail",
+              "note": "Cannot serialize TxV2; 0/4 fixtures reached serialization."
+            },
+            "address_derivation": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account.TryDeriveAddress does not exist in Solana.Rpc 10.0.0."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "BuildV2 and ML-DSA-44 signing do not exist in Solana.Rpc 10.0.0."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "TxV2 ML-DSA-44 verification does not exist in Solana.Rpc 10.0.0."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "Typed V2 signer slots do not exist in Solana.Rpc 10.0.0."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Release 10.0.0 cannot construct or encode TxV2 transactions."
+            }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Tested on Alpine 3.24 (OpenSSL 3.5.10, MLDsa.IsSupported=true), .NET 10.0.16. Still rejected 4/4 TxV2 fixtures.",
+          "capabilities": {
+            "decode": {
+              "status": "tested_fail",
+              "note": "0/4 TxV2 fixtures decoded (ArgumentOutOfRangeException) even with MLDsa.IsSupported=true."
+            },
+            "serialize": {
+              "status": "tested_fail",
+              "note": "Cannot serialize TxV2; 0/4 fixtures reached serialization."
+            },
+            "address_derivation": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account.TryDeriveAddress does not exist in Solana.Rpc 10.0.0."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "BuildV2 and ML-DSA-44 signing do not exist in Solana.Rpc 10.0.0."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "TxV2 ML-DSA-44 verification does not exist in Solana.Rpc 10.0.0."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "Typed V2 signer slots do not exist in Solana.Rpc 10.0.0."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Release 10.0.0 cannot construct or encode TxV2 transactions."
+            }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Same published package Solana.Rpc 10.0.0 lacks TxV2 APIs; not separately executed on Windows.",
+          "capabilities": {
+            "decode": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2 deserialization."
+            },
+            "serialize": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2 serialization."
+            },
+            "address_derivation": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "BuildV2 does not exist in Solana.Rpc 10.0.0."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "TxV2 verification does not exist in Solana.Rpc 10.0.0."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "Typed V2 signers do not exist in Solana.Rpc 10.0.0."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Release 10.0.0 cannot construct or encode TxV2 transactions."
+            }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Published package Solana.Rpc 10.0.0 has no TxV2 support, and .NET Browser WASM lacks MLDsa.",
+          "capabilities": {
+            "decode": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2."
+            },
+            "serialize": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2."
+            },
+            "address_derivation": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET Browser WASM."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET Browser WASM."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET Browser WASM."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0."
+            }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Published package Solana.Rpc 10.0.0 has no TxV2 support, and .NET mobile runtimes lack MLDsa.",
+          "capabilities": {
+            "decode": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2."
+            },
+            "serialize": {
+              "status": "documented_unsupported",
+              "note": "Solana.Rpc 10.0.0 does not implement TxV2."
+            },
+            "address_derivation": {
+              "status": "documented_unsupported",
+              "note": "MlDsa44Account does not exist in Solana.Rpc 10.0.0."
+            },
+            "keygen": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET iOS/Android."
+            },
+            "sign": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET iOS/Android."
+            },
+            "verify": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0 and unsupported in .NET iOS/Android."
+            },
+            "mixed_signers": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0."
+            },
+            "edgenet_finalization": {
+              "status": "documented_unsupported",
+              "note": "Absent in Solana.Rpc 10.0.0."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kit-experimental-8.7.0",
+      "sdk": "@solana/kit",
+      "displayName": "@solana/kit (experimental preview)",
+      "repo": "anza-xyz/kit",
+      "language": "TypeScript / JS",
+      "channel": "experimental",
+      "channelLabel": "Experimental preview (unscored)",
+      "revision": "8.7.0-experimental-20261222145545",
+      "revisionLabel": "8.7.0-experimental-20261222145545",
+      "revisionUrl": "https://www.npmjs.com/package/@solana/kit/v/8.7.0-experimental-20261222145545",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Experimental preview is unscored; anza-xyz/kit published score (30/100) tracks stable @solana/kit 8.7.0.",
+      "summary": "SolPQ Node.js harnesses verified 4/4 TxV2 Edgenet decode and exact reserialization, single-signer boundary round trips up to 8,192 B (assertIsTransactionWithinSizeLimit refuses >8,192 B; 0/3 at 12,288 B), offline decoding and round-tripping of 4/4 mixed Ed25519 + ML-DSA-44 nonce wires (4,062 B each in nonce-reader.json), and offline replay of saved Edgenet transfer 48816401... at slot 1,119,607. ML-DSA-44 keygen, signing, and verification in nonce-reader.json ran in SolPQ's ReferencePqWallet and lib/sdk/txv2 rather than inside @solana/kit.",
+      "providerContext": "Pure JavaScript/TypeScript codec verified in Node.js 22 on Linux CI. Independent SolPQ harnesses tested wire decode, 8 KiB size limits, round-trip serialization, and lifetime decoding; ML-DSA-44 cryptographic operations inside @solana/kit were not independently exercised.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/anza-xyz/kit/#platform-compatibility",
+      "reproduceCommand": "python3 scripts/interop_retest.py --package @solana/kit --fail-on-regression",
+      "references": [
+        {
+          "label": "SolPQ payment receipt (Edgenet slot 1,119,607)",
+          "url": "/payment.json"
+        },
+        {
+          "label": "SolPQ nonce & mixed-signer receipt",
+          "url": "/nonce-reader.json"
+        },
+        {
+          "label": "SolPQ Interop JSON",
+          "url": "/interop.json"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Not recorded in a dedicated macOS SolPQ receipt for this npm preview.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "serialize": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "address_derivation": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "keygen": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "sign": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "verify": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "mixed_signers": { "status": "untested", "note": "Verified on Linux Node.js CI; no separate macOS receipt recorded." },
+            "edgenet_finalization": { "status": "untested", "note": "Saved Edgenet payment receipt is recorded under Linux Node.js verification." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ Node.js 22 CI harnesses (compat/results.json, compat/boundaries.json, public/nonce-reader.json, data/interop-payment.json). Codec decode and 8 KiB round-trip are verified; 12 KiB fails size check (0/3); ReferencePqWallet supplied ML-DSA-44 crypto in nonce-reader.json.",
+          "capabilities": {
+            "decode": { "status": "tested_pass", "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls decoded (compat/results.json), plus 3,965 B and 4,062 B nonce wires in nonce-reader.json." },
+            "serialize": { "status": "tested_pass", "note": "4/4 TxV2 fixtures and single-signer boundaries round-tripped byte-for-byte up to 8,192 B; assertIsTransactionWithinSizeLimit refuses >8,192 B (0/3 at 12,288 B)." },
+            "address_derivation": { "status": "untested", "note": "ML-DSA-44 address derivation in nonce-reader.json and payment replay ran in SolPQ's ReferencePqWallet / lib/sdk/txv2, not inside @solana/kit." },
+            "keygen": { "status": "untested", "note": "ML-DSA-44 key generation in nonce-reader.json ran in SolPQ's ReferencePqWallet, not @solana/kit." },
+            "sign": { "status": "untested", "note": "ML-DSA-44 signing for the 3,965 B nonce wire in nonce-reader.json ran in SolPQ's ReferencePqWallet, not @solana/kit." },
+            "verify": { "status": "untested", "note": "Typed signature verification in nonce-reader.json and payment replay ran in SolPQ's lib/sdk/txv2, not @solana/kit." },
+            "mixed_signers": { "status": "tested_pass", "note": "Decoded and round-tripped 4/4 mixed Ed25519 + ML-DSA-44 nonce wires (4,062 B each in nonce-reader.json) and Edgenet fixture 35f8d93e... (4,013 B); signing ran in ReferencePqWallet." },
+            "edgenet_finalization": { "status": "untested", "note": "Offline replay matched saved finalized Edgenet transfer 48816401... at slot 1,119,607 (/payment.json); Kit signing and submission were not independently tested." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Not independently tested by SolPQ on Windows.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "serialize": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "address_derivation": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "keygen": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "sign": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "verify": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "mixed_signers": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." },
+            "edgenet_finalization": { "status": "untested", "note": "No SolPQ Windows harness receipt recorded." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "SolPQ Playwright browser tests verify @noble/post-quantum TxV2 replay in /interop/ and /demo/, not the bundled @solana/kit preview directly.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser; SolPQ browser demo uses lib/sdk/txv2." },
+            "serialize": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "address_derivation": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "keygen": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "sign": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "verify": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "mixed_signers": { "status": "untested", "note": "Kit preview npm bundle not directly tested in browser." },
+            "edgenet_finalization": { "status": "untested", "note": "No browser-submitted Edgenet receipt recorded." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Not independently tested by SolPQ on mobile WebView or React Native.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "serialize": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "address_derivation": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "keygen": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "sign": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "verify": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "mixed_signers": { "status": "untested", "note": "Not tested on iOS/Android." },
+            "edgenet_finalization": { "status": "untested", "note": "Not tested on iOS/Android." }
+          }
+        }
+      }
+    },
+    {
+      "id": "kit-release-8.7.0",
+      "sdk": "@solana/kit",
+      "displayName": "@solana/kit (latest stable npm)",
+      "repo": "anza-xyz/kit",
+      "language": "TypeScript / JS",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "8.7.0",
+      "revisionLabel": "npm 8.7.0",
+      "revisionUrl": "https://www.npmjs.com/package/@solana/kit/v/8.7.0",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for anza-xyz/kit (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Stable @solana/kit 8.7.0 sets MAX_SUPPORTED_TRANSACTION_VERSION = 1 and fixed 64-byte signature codecs, failing all 4 TxV2 Edgenet fixtures.",
+      "providerContext": "TxV2 failure is caused by stable package version ceiling (V0/V1 max) and fixed 64 B signatures rather than OS crypto limits.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/anza-xyz/kit/#platform-compatibility",
+      "reproduceCommand": "python3 compat/run.py --check",
+      "references": [
+        {
+          "label": "npm @solana/kit 8.7.0",
+          "url": "https://www.npmjs.com/package/@solana/kit/v/8.7.0"
+        },
+        {
+          "label": "SolPQ release matrix",
+          "url": "/interop/#release-matrix"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Stable package lacks TxV2 support (MAX_SUPPORTED_TRANSACTION_VERSION = 1).",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "MAX_SUPPORTED_TRANSACTION_VERSION = 1 in @solana/transaction-messages@8.7.0." },
+            "serialize": { "status": "documented_unsupported", "note": "Fixed 64 B signature codec; no TxV2 encoder." },
+            "address_derivation": { "status": "documented_unsupported", "note": "No SIMD-0759 typed signer derivation in stable 8.7.0." },
+            "keygen": { "status": "documented_unsupported", "note": "No ML-DSA-44 signer in stable 8.7.0." },
+            "sign": { "status": "documented_unsupported", "note": "No ML-DSA-44 signer in stable 8.7.0." },
+            "verify": { "status": "documented_unsupported", "note": "No ML-DSA-44 verifier in stable 8.7.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "No typed V2 signature slots in stable 8.7.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Stable 8.7.0 cannot build TxV2 transactions." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/results.json on Node.js 22 Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded; MAX_SUPPORTED_TRANSACTION_VERSION = 1." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized; 64 B signature codec only." },
+            "address_derivation": { "status": "documented_unsupported", "note": "No SIMD-0759 typed signer derivation in stable 8.7.0." },
+            "keygen": { "status": "documented_unsupported", "note": "No ML-DSA-44 signer in stable 8.7.0." },
+            "sign": { "status": "documented_unsupported", "note": "No ML-DSA-44 signer in stable 8.7.0." },
+            "verify": { "status": "documented_unsupported", "note": "No ML-DSA-44 verifier in stable 8.7.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "No typed V2 signature slots in stable 8.7.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Stable 8.7.0 cannot build TxV2 transactions." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "MAX_SUPPORTED_TRANSACTION_VERSION = 1." },
+            "serialize": { "status": "documented_unsupported", "note": "No TxV2 encoder in stable 8.7.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "MAX_SUPPORTED_TRANSACTION_VERSION = 1." },
+            "serialize": { "status": "documented_unsupported", "note": "No TxV2 encoder in stable 8.7.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "MAX_SUPPORTED_TRANSACTION_VERSION = 1." },
+            "serialize": { "status": "documented_unsupported", "note": "No TxV2 encoder in stable 8.7.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 8.7.0." }
+          }
+        }
+      }
+    },
+    {
+      "id": "web3js-experimental-4.0.0",
+      "sdk": "@solana/web3.js",
+      "displayName": "@solana/web3.js (experimental preview)",
+      "repo": "solana-foundation/solana-web3.js",
+      "language": "TypeScript / JS",
+      "channel": "experimental",
+      "channelLabel": "Experimental preview (unscored)",
+      "revision": "4.0.0-experimental-20261223183733",
+      "revisionLabel": "4.0.0-experimental-20261223183733",
+      "revisionUrl": "https://www.npmjs.com/package/@solana/web3.js/v/4.0.0-experimental-20261223183733",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Experimental preview is unscored; solana-foundation/solana-web3.js published score (30/100) tracks stable 3.2.1.",
+      "summary": "SolPQ verified 4/4 TxV2 Edgenet fixture decode and exact reserialization plus single-signer boundary round trips up to 8,192 B (8 KiB) on Linux Node.js CI; payloads above 8,192 B fail at read (0/3 at 12,288 B). Source inspection of branch experimental/pq@a4822805 also shows an ML-DSA-44 keypair and typed address derivation (untested by SolPQ).",
+      "providerContext": "JavaScript implementation; independent SolPQ runtime verification currently covers wire decode/reserialize and 8 KiB boundary sizes on Linux Node.js (reads above 8,192 B fail).",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/solana-foundation/solana-web3.js/#platform-compatibility",
+      "reproduceCommand": "python3 scripts/interop_retest.py --package @solana/web3.js --fail-on-regression",
+      "references": [
+        {
+          "label": "SolPQ release matrix",
+          "url": "/interop/#release-matrix"
+        },
+        {
+          "label": "Experimental branch source note (a4822805)",
+          "url": "/interop/#branch-solana-foundation_solana-web3.js"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Not independently verified by SolPQ on macOS.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "No separate macOS SolPQ receipt recorded." },
+            "serialize": { "status": "untested", "note": "No separate macOS SolPQ receipt recorded." },
+            "address_derivation": { "status": "untested", "note": "No macOS SolPQ receipt recorded." },
+            "keygen": { "status": "untested", "note": "No macOS SolPQ receipt recorded." },
+            "sign": { "status": "untested", "note": "No macOS SolPQ receipt recorded." },
+            "verify": { "status": "untested", "note": "No macOS SolPQ receipt recorded." },
+            "mixed_signers": { "status": "untested", "note": "No macOS SolPQ receipt recorded." },
+            "edgenet_finalization": { "status": "untested", "note": "No macOS SolPQ receipt recorded." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/results.json and compat/boundaries.json on Node.js 22 Linux CI.",
+          "capabilities": {
+            "decode": { "status": "tested_pass", "note": "4/4 TxV2 Edgenet fixtures + 3/3 controls decoded (compat/results.json)." },
+            "serialize": { "status": "tested_pass", "note": "4/4 TxV2 fixtures and single-signer boundaries round-tripped byte-for-byte up to 8,192 B; inputs above 8,192 B fail at read (0/3 at 12,288 B)." },
+            "address_derivation": { "status": "upstream_reported", "note": "Observed in experimental/pq@a4822805 ml-dsa-44-keypair.ts; source-only inspection, not runtime-tested." },
+            "keygen": { "status": "upstream_reported", "note": "Observed in experimental/pq@a4822805; source-only inspection, not runtime-tested." },
+            "sign": { "status": "upstream_reported", "note": "Observed in experimental/pq@a4822805 v2-transaction.ts example; not runtime-tested by SolPQ." },
+            "verify": { "status": "untested", "note": "Not independently verified by SolPQ PQ vector runner." },
+            "mixed_signers": { "status": "untested", "note": "Not independently verified by SolPQ harness." },
+            "edgenet_finalization": { "status": "untested", "note": "No SolPQ Edgenet finalization receipt recorded for web3.js." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Not independently tested by SolPQ on Windows.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Untested on Windows." },
+            "serialize": { "status": "untested", "note": "Untested on Windows." },
+            "address_derivation": { "status": "untested", "note": "Untested on Windows." },
+            "keygen": { "status": "untested", "note": "Untested on Windows." },
+            "sign": { "status": "untested", "note": "Untested on Windows." },
+            "verify": { "status": "untested", "note": "Untested on Windows." },
+            "mixed_signers": { "status": "untested", "note": "Untested on Windows." },
+            "edgenet_finalization": { "status": "untested", "note": "Untested on Windows." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Not independently tested by SolPQ in a browser.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Untested in browser." },
+            "serialize": { "status": "untested", "note": "Untested in browser." },
+            "address_derivation": { "status": "untested", "note": "Untested in browser." },
+            "keygen": { "status": "untested", "note": "Untested in browser." },
+            "sign": { "status": "untested", "note": "Untested in browser." },
+            "verify": { "status": "untested", "note": "Untested in browser." },
+            "mixed_signers": { "status": "untested", "note": "Untested in browser." },
+            "edgenet_finalization": { "status": "untested", "note": "Untested in browser." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Not independently tested by SolPQ on mobile.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Untested on mobile." },
+            "serialize": { "status": "untested", "note": "Untested on mobile." },
+            "address_derivation": { "status": "untested", "note": "Untested on mobile." },
+            "keygen": { "status": "untested", "note": "Untested on mobile." },
+            "sign": { "status": "untested", "note": "Untested on mobile." },
+            "verify": { "status": "untested", "note": "Untested on mobile." },
+            "mixed_signers": { "status": "untested", "note": "Untested on mobile." },
+            "edgenet_finalization": { "status": "untested", "note": "Untested on mobile." }
+          }
+        }
+      }
+    },
+    {
+      "id": "web3js-release-3.2.1",
+      "sdk": "@solana/web3.js",
+      "displayName": "@solana/web3.js (latest stable npm)",
+      "repo": "solana-foundation/solana-web3.js",
+      "language": "TypeScript / JS",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "3.2.1",
+      "revisionLabel": "npm 3.2.1",
+      "revisionUrl": "https://www.npmjs.com/package/@solana/web3.js/v/3.2.1",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for solana-foundation/solana-web3.js (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Stable @solana/web3.js 3.2.1 fixes signatures at 64 bytes and fails all 4 TxV2 Edgenet fixtures.",
+      "providerContext": "Package codec limitation (64 B Ed25519 only; no TxV2 parser).",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/solana-foundation/solana-web3.js/#platform-compatibility",
+      "reproduceCommand": "python3 compat/run.py --check",
+      "references": [
+        {
+          "label": "npm @solana/web3.js 3.2.1",
+          "url": "https://www.npmjs.com/package/@solana/web3.js/v/3.2.1"
+        },
+        {
+          "label": "SolPQ release matrix",
+          "url": "/interop/#release-matrix"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "No TxV2 decoder in stable 3.2.1." },
+            "serialize": { "status": "documented_unsupported", "note": "64 B signature length only." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/results.json on Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized; 64 B signatures only." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Stable package lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in stable 3.2.1." }
+          }
+        }
+      }
+    },
+    {
+      "id": "agave-sdk-source-c166a83a",
+      "sdk": "agave-transaction-view",
+      "displayName": "blueshift-gg/agave-sdk (pinned Edgenet source)",
+      "repo": "apfitzge/agave",
+      "language": "Rust",
+      "channel": "source",
+      "channelLabel": "Pinned source (Edgenet reader)",
+      "revision": "c166a83aac9916df582248527c81256b0e2aec05",
+      "revisionLabel": "source@c166a83a",
+      "revisionUrl": "https://github.com/blueshift-gg/agave-sdk/tree/c166a83aac9916df582248527c81256b0e2aec05",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Pinned Cargo.lock reader for apfitzge/agave (65/100 MODERATE; 4/4 TxV2 fixtures passed; no stable crates.io release).",
+      "summary": "Verified in SolPQ compat/edgenet on Linux CI: 4/4 TxV2 Edgenet fixtures decoded and matched saved Edgenet payment accounts and signed message independently of JS Kit.",
+      "providerContext": "Rust native crate targeting validator/server platforms; browser and mobile targets are outside the validator transaction-view scope.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/apfitzge/agave/#platform-compatibility",
+      "reproduceCommand": "cargo run --quiet --locked --manifest-path compat/edgenet/Cargo.toml",
+      "references": [
+        {
+          "label": "blueshift-gg/agave-sdk@c166a83a",
+          "url": "https://github.com/blueshift-gg/agave-sdk/tree/c166a83aac9916df582248527c81256b0e2aec05"
+        },
+        {
+          "label": "SolPQ payment readers",
+          "url": "/interop/#payment-readers"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Not independently verified by SolPQ on macOS.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Verified on Linux CI; no separate macOS receipt recorded." },
+            "serialize": { "status": "na", "note": "Read-only zero-copy TransactionView parser; crate parses wires rather than serializing." },
+            "address_derivation": { "status": "untested", "note": "No macOS receipt recorded." },
+            "keygen": { "status": "na", "note": "agave-transaction-view is a parser/view crate, not a wallet keygen SDK." },
+            "sign": { "status": "na", "note": "Transaction-view crate parses wires rather than signing." },
+            "verify": { "status": "untested", "note": "Not independently tested on macOS." },
+            "mixed_signers": { "status": "untested", "note": "Not independently tested on macOS." },
+            "edgenet_finalization": { "status": "untested", "note": "Not tested on macOS." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/edgenet and compat/apps/payment.mjs on Linux CI via TransactionView::try_new_sanitized.",
+          "capabilities": {
+            "decode": { "status": "tested_pass", "note": "4/4 TxV2 Edgenet fixtures + saved payment decoded and matched message & accounts." },
+            "serialize": { "status": "na", "note": "Read-only zero-copy TransactionView parser (compat/edgenet calls try_new_sanitized and does not serialize)." },
+            "address_derivation": { "status": "untested", "note": "Not separately probed outside payment message check." },
+            "keygen": { "status": "na", "note": "agave-transaction-view is a transaction parser/view crate, not a wallet keygen crate." },
+            "sign": { "status": "na", "note": "Transaction-view crate parses wires rather than signing." },
+            "verify": { "status": "untested", "note": "Not yet run against compat/pq-vectors.json in SolPQ." },
+            "mixed_signers": { "status": "tested_pass", "note": "Decoded mixed ML-DSA-44 + Ed25519 Edgenet fixture 35f8d93e... (4,013 B)." },
+            "edgenet_finalization": { "status": "untested", "note": "Validated saved finalized Edgenet payment offline." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Not tested by SolPQ on Windows.",
+          "capabilities": {
+            "decode": { "status": "untested", "note": "Untested on Windows." },
+            "serialize": { "status": "na", "note": "Read-only zero-copy parser/view crate." },
+            "address_derivation": { "status": "untested", "note": "Untested on Windows." },
+            "keygen": { "status": "na", "note": "Parser/view crate." },
+            "sign": { "status": "na", "note": "Parser/view crate." },
+            "verify": { "status": "untested", "note": "Untested on Windows." },
+            "mixed_signers": { "status": "untested", "note": "Untested on Windows." },
+            "edgenet_finalization": { "status": "untested", "note": "Untested on Windows." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Server/validator Rust crate; browser target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Validator/server Rust crate." },
+            "serialize": { "status": "na", "note": "Validator/server Rust crate." },
+            "address_derivation": { "status": "na", "note": "Validator/server Rust crate." },
+            "keygen": { "status": "na", "note": "Validator/server Rust crate." },
+            "sign": { "status": "na", "note": "Validator/server Rust crate." },
+            "verify": { "status": "na", "note": "Validator/server Rust crate." },
+            "mixed_signers": { "status": "na", "note": "Validator/server Rust crate." },
+            "edgenet_finalization": { "status": "na", "note": "Validator/server Rust crate." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Server/validator Rust crate; mobile target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Validator/server Rust crate." },
+            "serialize": { "status": "na", "note": "Validator/server Rust crate." },
+            "address_derivation": { "status": "na", "note": "Validator/server Rust crate." },
+            "keygen": { "status": "na", "note": "Validator/server Rust crate." },
+            "sign": { "status": "na", "note": "Validator/server Rust crate." },
+            "verify": { "status": "na", "note": "Validator/server Rust crate." },
+            "mixed_signers": { "status": "na", "note": "Validator/server Rust crate." },
+            "edgenet_finalization": { "status": "na", "note": "Validator/server Rust crate." }
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-transaction-release-6.0.0",
+      "sdk": "solana-transaction",
+      "displayName": "solana-transaction (latest stable crates.io)",
+      "repo": "anza-xyz/solana-sdk",
+      "language": "Rust",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "6.0.0",
+      "revisionLabel": "crates.io 6.0.0",
+      "revisionUrl": "https://crates.io/crates/solana-transaction/6.0.0",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for anza-xyz/solana-sdk (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Stable solana-transaction 6.0.0 rejects TxV2 version tags (invalid_tag_encoding), uses 64-byte Signature, and caps V1 at 4,096 B.",
+      "providerContext": "Published crate limitation; fails TxV2 deserialization on Linux CI.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/anza-xyz/solana-sdk/#platform-compatibility",
+      "reproduceCommand": "cargo run --quiet --locked --manifest-path compat/rust/Cargo.toml",
+      "references": [
+        {
+          "label": "crates.io solana-transaction 6.0.0",
+          "url": "https://crates.io/crates/solana-transaction/6.0.0"
+        },
+        {
+          "label": "SolPQ SDK code matrix",
+          "url": "/transactions/#code-matrix"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Published crate lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Rejects TxV2 version tag in message/src/versions/mod.rs." },
+            "serialize": { "status": "documented_unsupported", "note": "64 B Signature only." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 6.0.0." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/rust on Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 6.0.0." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Published crate lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 6.0.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 6.0.0." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Rust crate; no WASM browser package tested by SolPQ.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Native Rust crate target." },
+            "serialize": { "status": "na", "note": "Native Rust crate target." },
+            "address_derivation": { "status": "na", "note": "Native Rust crate target." },
+            "keygen": { "status": "na", "note": "Native Rust crate target." },
+            "sign": { "status": "na", "note": "Native Rust crate target." },
+            "verify": { "status": "na", "note": "Native Rust crate target." },
+            "mixed_signers": { "status": "na", "note": "Native Rust crate target." },
+            "edgenet_finalization": { "status": "na", "note": "Native Rust crate target." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Rust crate; mobile bindings outside SolPQ scope.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Native Rust crate target." },
+            "serialize": { "status": "na", "note": "Native Rust crate target." },
+            "address_derivation": { "status": "na", "note": "Native Rust crate target." },
+            "keygen": { "status": "na", "note": "Native Rust crate target." },
+            "sign": { "status": "na", "note": "Native Rust crate target." },
+            "verify": { "status": "na", "note": "Native Rust crate target." },
+            "mixed_signers": { "status": "na", "note": "Native Rust crate target." },
+            "edgenet_finalization": { "status": "na", "note": "Native Rust crate target." }
+          }
+        }
+      }
+    },
+    {
+      "id": "sava-release-25.13.6",
+      "sdk": "sava",
+      "displayName": "sava-core (latest stable Maven)",
+      "repo": "sava-software/sava",
+      "language": "Java (JVM)",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "25.13.6",
+      "revisionLabel": "Maven 25.13.6",
+      "revisionUrl": "https://github.com/sava-software/sava/releases/tag/25.13.6",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for sava-software/sava (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures). Experimental branch feat/simd-0759-v2-transactions@5e70dd15 is source-inspected only.",
+      "summary": "Published Maven artifact software.sava:sava-core:25.13.6 passed 3/3 controls and failed 0/4 TxV2 Edgenet fixtures on Linux JVM CI.",
+      "providerContext": "JVM library (desktop/server); separate experimental branch adds MlDsa44Signer and V2Transaction in source only.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/sava-software/sava/#platform-compatibility",
+      "reproduceCommand": "gradle -p compat/jvm --console=plain --quiet probe_sava",
+      "references": [
+        {
+          "label": "sava-software/sava 25.13.6",
+          "url": "https://github.com/sava-software/sava/releases/tag/25.13.6"
+        },
+        {
+          "label": "Experimental branch source note (5e70dd15)",
+          "url": "/interop/#branch-sava-software_sava"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Published Maven 25.13.6 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "TxV2 absent in Maven 25.13.6." },
+            "serialize": { "status": "documented_unsupported", "note": "TxV2 absent in Maven 25.13.6." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 25.13.6." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/jvm on Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 25.13.6." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Published Maven 25.13.6 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 25.13.6." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 25.13.6." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "JVM SDK; browser target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "JVM library." },
+            "serialize": { "status": "na", "note": "JVM library." },
+            "address_derivation": { "status": "na", "note": "JVM library." },
+            "keygen": { "status": "na", "note": "JVM library." },
+            "sign": { "status": "na", "note": "JVM library." },
+            "verify": { "status": "na", "note": "JVM library." },
+            "mixed_signers": { "status": "na", "note": "JVM library." },
+            "edgenet_finalization": { "status": "na", "note": "JVM library." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Modern JDK server library; Android mobile target is untested/N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Server JVM library." },
+            "serialize": { "status": "na", "note": "Server JVM library." },
+            "address_derivation": { "status": "na", "note": "Server JVM library." },
+            "keygen": { "status": "na", "note": "Server JVM library." },
+            "sign": { "status": "na", "note": "Server JVM library." },
+            "verify": { "status": "na", "note": "Server JVM library." },
+            "mixed_signers": { "status": "na", "note": "Server JVM library." },
+            "edgenet_finalization": { "status": "na", "note": "Server JVM library." }
+          }
+        }
+      }
+    },
+    {
+      "id": "solana-go-release-2.4.0",
+      "sdk": "solana-go",
+      "displayName": "solana-go (latest stable Go module)",
+      "repo": "solana-foundation/solana-go",
+      "language": "Go",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "2.4.0",
+      "revisionLabel": "v2.4.0",
+      "revisionUrl": "https://github.com/solana-foundation/solana-go/releases/tag/v2.4.0",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for solana-foundation/solana-go (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Published Go module v2.4.0 fixes SignatureLength = 64 and MaxTransactionSizeV1 = 4096, passing 3/3 controls and failing 0/4 TxV2 Edgenet fixtures on Linux CI.",
+      "providerContext": "Published Go package limitation; no TxV2 parser in v2.4.0.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/solana-foundation/solana-go/#platform-compatibility",
+      "reproduceCommand": "go run -C compat/go -mod=readonly .",
+      "references": [
+        {
+          "label": "solana-foundation/solana-go v2.4.0",
+          "url": "https://github.com/solana-foundation/solana-go/releases/tag/v2.4.0"
+        },
+        {
+          "label": "SolPQ SDK code matrix",
+          "url": "/transactions/#code-matrix"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Published v2.4.0 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "No TxV2 decoder in v2.4.0." },
+            "serialize": { "status": "documented_unsupported", "note": "64 B signature length only." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in v2.4.0." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/go on Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in v2.4.0." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Published v2.4.0 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in v2.4.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in v2.4.0." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Go server/CLI SDK; browser target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Go native library." },
+            "serialize": { "status": "na", "note": "Go native library." },
+            "address_derivation": { "status": "na", "note": "Go native library." },
+            "keygen": { "status": "na", "note": "Go native library." },
+            "sign": { "status": "na", "note": "Go native library." },
+            "verify": { "status": "na", "note": "Go native library." },
+            "mixed_signers": { "status": "na", "note": "Go native library." },
+            "edgenet_finalization": { "status": "na", "note": "Go native library." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Go server/CLI SDK; mobile target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "Go native library." },
+            "serialize": { "status": "na", "note": "Go native library." },
+            "address_derivation": { "status": "na", "note": "Go native library." },
+            "keygen": { "status": "na", "note": "Go native library." },
+            "sign": { "status": "na", "note": "Go native library." },
+            "verify": { "status": "na", "note": "Go native library." },
+            "mixed_signers": { "status": "na", "note": "Go native library." },
+            "edgenet_finalization": { "status": "na", "note": "Go native library." }
+          }
+        }
+      }
+    },
+    {
+      "id": "solders-release-0.29.0",
+      "sdk": "solders",
+      "displayName": "solders (latest stable PyPI)",
+      "repo": "kevinheavey/solders",
+      "language": "Python / Rust",
+      "channel": "release",
+      "channelLabel": "Published release (scored)",
+      "revision": "0.29.0",
+      "revisionLabel": "PyPI 0.29.0",
+      "revisionUrl": "https://pypi.org/project/solders/0.29.0/",
+      "verifiedAt": "2026-12-29",
+      "scoreImpact": "Active scored release for kevinheavey/solders (30/100 LIMITED; runtime FAILED 0/4 TxV2 fixtures).",
+      "summary": "Published Python package solders 0.29.0 passed 3/3 controls and failed 0/4 TxV2 Edgenet fixtures on Linux CI.",
+      "providerContext": "Python extension wrapping Rust solana-sdk without TxV2 support.",
+      "receiptHref": "/interop.json",
+      "reportHref": "/repositories/kevinheavey/solders/#platform-compatibility",
+      "reproduceCommand": "uv run --no-project --with solders==0.29.0 python compat/probe.py",
+      "references": [
+        {
+          "label": "PyPI solders 0.29.0",
+          "url": "https://pypi.org/project/solders/0.29.0/"
+        },
+        {
+          "label": "SolPQ SDK tests",
+          "url": "/transactions/#sdk-tests"
+        }
+      ],
+      "platforms": {
+        "macos": {
+          "runtimeNote": "Published solders 0.29.0 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "No TxV2 decoder in 0.29.0." },
+            "serialize": { "status": "documented_unsupported", "note": "No TxV2 encoder in 0.29.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 0.29.0." }
+          }
+        },
+        "linux": {
+          "runtimeNote": "Verified in SolPQ compat/probe.py on Linux CI: 0/4 TxV2 fixtures decoded, 3/3 controls passed.",
+          "capabilities": {
+            "decode": { "status": "tested_fail", "note": "0/4 TxV2 Edgenet fixtures decoded." },
+            "serialize": { "status": "tested_fail", "note": "0/4 TxV2 fixtures serialized." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 0.29.0." }
+          }
+        },
+        "windows": {
+          "runtimeNote": "Published solders 0.29.0 lacks TxV2 support.",
+          "capabilities": {
+            "decode": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "serialize": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "address_derivation": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "keygen": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "sign": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "verify": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "mixed_signers": { "status": "documented_unsupported", "note": "Absent in 0.29.0." },
+            "edgenet_finalization": { "status": "documented_unsupported", "note": "Absent in 0.29.0." }
+          }
+        },
+        "browser": {
+          "runtimeNote": "Python native wheel; browser target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "CPython native wheel." },
+            "serialize": { "status": "na", "note": "CPython native wheel." },
+            "address_derivation": { "status": "na", "note": "CPython native wheel." },
+            "keygen": { "status": "na", "note": "CPython native wheel." },
+            "sign": { "status": "na", "note": "CPython native wheel." },
+            "verify": { "status": "na", "note": "CPython native wheel." },
+            "mixed_signers": { "status": "na", "note": "CPython native wheel." },
+            "edgenet_finalization": { "status": "na", "note": "CPython native wheel." }
+          }
+        },
+        "mobile": {
+          "runtimeNote": "Python native wheel; mobile target is N/A.",
+          "capabilities": {
+            "decode": { "status": "na", "note": "CPython native wheel." },
+            "serialize": { "status": "na", "note": "CPython native wheel." },
+            "address_derivation": { "status": "na", "note": "CPython native wheel." },
+            "keygen": { "status": "na", "note": "CPython native wheel." },
+            "sign": { "status": "na", "note": "CPython native wheel." },
+            "verify": { "status": "na", "note": "CPython native wheel." },
+            "mixed_signers": { "status": "na", "note": "CPython native wheel." },
+            "edgenet_finalization": { "status": "na", "note": "CPython native wheel." }
+          }
+        }
+      }
+    }
+  ]
+}

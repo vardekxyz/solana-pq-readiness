@@ -1,0 +1,57 @@
+{
+  "samples": {
+    "early": {
+      "blocksWithShapeOverflow": 0,
+      "direct": 1866,
+      "fourSignerFirstBurnOverflows": 0,
+      "leaveOneBlockOutRate": {
+        "max": 0.01978021978021978,
+        "min": 0.016820401519262073
+      },
+      "over12288": 36,
+      "overflowRate": 0.01929260450160772,
+      "overflowsInTopBlocks": {
+        "1": 5,
+        "10": 21,
+        "5": 16
+      },
+      "sampledBlocks": 100
+    },
+    "late": {
+      "blocksWithShapeOverflow": 21,
+      "direct": 1897,
+      "fourSignerFirstBurnOverflows": 311,
+      "leaveOneBlockOutRate": {
+        "max": 0.2105546580506193,
+        "min": 0.1891304347826087
+      },
+      "over12288": 391,
+      "overflowRate": 0.20611491829204007,
+      "overflowsInTopBlocks": {
+        "1": 43,
+        "10": 244,
+        "5": 149
+      },
+      "sampledBlocks": 100
+    },
+    "third": {
+      "blocksWithShapeOverflow": 10,
+      "direct": 1994,
+      "fourSignerFirstBurnOverflows": 132,
+      "leaveOneBlockOutRate": {
+        "max": 0.07898812596799173,
+        "min": 0.05434782608695652
+      },
+      "over12288": 153,
+      "overflowRate": 0.07673019057171515,
+      "overflowsInTopBlocks": {
+        "1": 48,
+        "10": 139,
+        "5": 102
+      },
+      "sampledBlocks": 100
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Fixed samples of direct Token-2022 calls. Omission ranges are descriptive, not confidence intervals."
+}

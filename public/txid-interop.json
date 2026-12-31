@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "title": "TxV2 RPC and indexer format matrix",
+  "scope": "Offline parser and storage compatibility against a pinned TxV2 prototype. This is not a deployed RPC contract or validator result.",
+  "source": {
+    "agaveCommit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+    "agavePath": "transaction-status-client-types/src/lib.rs",
+    "agaveUrl": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/transaction-status-client-types/src/lib.rs",
+    "sdkCommit": "68650ae75301f169e060698457594c9339b1bb4f",
+    "sdkPath": "transaction/src/txid.rs",
+    "sdkUrl": "https://github.com/blueshift-gg/solana-sdk/blob/68650ae75301f169e060698457594c9339b1bb4f/transaction/src/txid.rs",
+    "pinnedAt": "2026-12-26"
+  },
+  "parser": {
+    "v2TransactionId": "64 hexadecimal characters, accepted case-insensitively and displayed lowercase",
+    "lookupKey": "64 decoded bytes. A trailing 32-byte 0xff suffix identifies a V2 message hash.",
+    "base58": "An encoded 64-byte lookup key has variable character width. Do not require exactly 88 characters. Its decoded padding, not the input encoding, distinguishes a V2 transaction ID from a legacy signature.",
+    "legacyTransactionId": "The pinned encoder displays pre-V2 IDs as 128 lowercase hexadecimal characters. Its lookup parser accepts only 64-character V2 hex or Base58 signature input, so it rejects the 128-character display form."
+  },
+  "storage": [
+    {
+      "representation": "V2 message hash",
+      "logicalBytes": 32,
+      "canonicalText": "64 lowercase hexadecimal characters",
+      "binaryColumnBytes": 32,
+      "textColumnCharacters": 64
+    },
+    {
+      "representation": "Signature-shaped lookup key",
+      "logicalBytes": 64,
+      "canonicalText": "Base58 parser input or 64-byte binary key",
+      "binaryColumnBytes": 64,
+      "observedBase58Characters": [86, 88],
+      "maximumBase58CharactersFor64Bytes": 88
+    },
+    {
+      "representation": "Pre-V2 signature-derived transaction ID",
+      "logicalBytes": 64,
+      "canonicalText": "128 lowercase hexadecimal characters in the pinned RPC prototype",
+      "binaryColumnBytes": 64,
+      "textColumnCharacters": 128
+    }
+  ],
+  "cases": [
+    {
+      "name": "edgenet-v2-message-hash",
+      "kind": "v2MessageHash",
+      "transactionId": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+      "transactionIdCharacters": 64,
+      "indexKeyBase58": "45CJdUpR2TkVWZ6MRAUB6fdvonsuKfvHoERubd6LrkVubXuSnowYnrNrEiwwz33AqM5PYEaeng2VcBZA29S78Cbg",
+      "indexKeyBase58Characters": 88,
+      "indexKeyBytes": 64,
+      "hexInputEncoding": "hex",
+      "hexDecodedKind": "transactionId",
+      "base58InputEncoding": "base58",
+      "base58DecodedKind": "transactionId",
+      "lookupDisplay": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff"
+    },
+    {
+      "name": "leading-zero-v2-message-hash",
+      "kind": "v2MessageHash",
+      "transactionId": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "transactionIdCharacters": 64,
+      "indexKeyBase58": "1GMkH3brNXiNNs1tiFZHu4yZSRrzJwxi5wB9bHFtMj3j6YbRAwtUeS3Rb4sBMYJGVLPX7YjPF1LyUh9ZSJWaEr",
+      "indexKeyBase58Characters": 86,
+      "indexKeyBytes": 64,
+      "hexInputEncoding": "hex",
+      "hexDecodedKind": "transactionId",
+      "base58InputEncoding": "base58",
+      "base58DecodedKind": "transactionId",
+      "lookupDisplay": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    },
+    {
+      "name": "edgenet-legacy-ed25519-signature",
+      "kind": "legacySignature",
+      "signatureBase58": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+      "signatureBase58Characters": 88,
+      "signatureBytes": 64,
+      "base58InputEncoding": "base58",
+      "base58DecodedKind": "signature",
+      "transactionIdHex": "4c1abd9779654ee2ed6dc67a1611b57de1f62f3f81ad15f8f713c4290ea81a5be08cda9e8a22cb75c6d7685236fb342d09fd60d151b9c35c39c3ad444fce6205",
+      "transactionIdHexCharacters": 128,
+      "lookupDisplay": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx"
+    }
+  ],
+  "rejected": [
+    {
+      "input": "000000000000000000000000000000000000000000000000000000000000000",
+      "reason": "not a 64-character hexadecimal ID or a 64-byte Base58 key"
+    },
+    {
+      "input": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+      "reason": "not hexadecimal and not valid Base58"
+    },
+    {
+      "input": "111111111111111111111111111111111111111111111111111111111111111",
+      "reason": "Base58 decodes to 63 bytes"
+    },
+    {
+      "input": "4c1abd9779654ee2ed6dc67a1611b57de1f62f3f81ad15f8f713c4290ea81a5be08cda9e8a22cb75c6d7685236fb342d09fd60d151b9c35c39c3ad444fce6205",
+      "reason": "128-character legacy display ID is not a supported lookup input in the pinned parser"
+    }
+  ]
+}

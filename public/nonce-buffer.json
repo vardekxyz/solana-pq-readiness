@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "source": "SolPQ offline TxV2 reference implementation",
+  "kind": "synthetic_durable_nonce_wire_buffer",
+  "scope": "Synthetic byte-exact TxV2 messages signed with ephemeral in-memory ML-DSA-44 keys. No RPC, validator, nonce account or hardware device was used.",
+  "documentation": "https://solana.com/developers/guides/advanced/introduction-to-durable-nonces",
+  "method": "Durable-nonce variants put a synthetic AdvanceNonceAccount System instruction first, use a 32-byte durable-nonce lifetime value, then serialize, sign, deserialize, reserialize and verify typed signatures.",
+  "limitations": "Byte counts describe serialized message and signed wire buffers only. They do not establish durable-nonce execution, hardware-wallet RAM, clear-signing support, account state, fees or validator acceptance.",
+  "shapes": [
+    {
+      "name": "recent-hash / one ML-DSA-44 signer",
+      "authority": "none",
+      "messageBytes": 156,
+      "wireBytes": 3890,
+      "signerSlots": 3734,
+      "staticKeys": 3,
+      "instructions": 1,
+      "advanceFirst": false,
+      "nonceWritable": false,
+      "signaturesVerified": true,
+      "roundTripBytes": 3890
+    },
+    {
+      "name": "durable-nonce / fee payer is authority",
+      "authority": "fee-payer",
+      "messageBytes": 231,
+      "wireBytes": 3965,
+      "signerSlots": 3734,
+      "staticKeys": 5,
+      "instructions": 2,
+      "advanceFirst": true,
+      "nonceWritable": true,
+      "signaturesVerified": true,
+      "roundTripBytes": 3965
+    },
+    {
+      "name": "durable-nonce / separate ML-DSA-44 authority",
+      "authority": "separate",
+      "messageBytes": 263,
+      "wireBytes": 7731,
+      "signerSlots": 7468,
+      "staticKeys": 6,
+      "instructions": 2,
+      "advanceFirst": true,
+      "nonceWritable": true,
+      "signaturesVerified": true,
+      "roundTripBytes": 7731
+    }
+  ]
+}

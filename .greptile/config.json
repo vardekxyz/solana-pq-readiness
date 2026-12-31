@@ -1,0 +1,4 @@
+{
+  "strictness": 2,
+  "ignorePatterns": "**/package-lock.json\n**/pnpm-lock.yaml\n**/Cargo.lock\n**/go.sum\ndata/scoreboard.json\ndata/constellation.json\ndata/pulse-history.json\ndata/project-updates.json\npublic/source-refresh.json\npublic/branch-leads.json\ncompat/results.json\ncompat/boundaries.json\ncompat/wires.json\ncompat/invalid.json\nreplay/laserstream/fixtures/*.json"
+}

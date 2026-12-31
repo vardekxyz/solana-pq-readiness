@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius LaserStream",
+  "firstSlot": 486440000,
+  "lastSlot": 486454999,
+  "scope": "Direct Token-2022 transactions above a modeled 12,288 bytes when all signers use ML-DSA-44.",
+  "method": "Top ten by direct transaction count. In descending order choose the nearest unused remaining block by Euclidean distance on population-standardized log1p direct count, non-votes and observed CU plus slot divided by the slot span. Lower slot wins ties. No overflow measure enters selection.",
+  "all": {
+    "blocks": 15000,
+    "measured": 236586,
+    "over12288": 10023
+  },
+  "top": {
+    "blocks": 10,
+    "measured": 1139,
+    "over12288": 196
+  },
+  "peers": {
+    "blocks": 10,
+    "measured": 919,
+    "over12288": 10
+  },
+  "pairs": [
+    {
+      "top": {
+        "slot": 486446824,
+        "nonVotes": 738,
+        "observedCu": 22034545,
+        "measured": 140,
+        "over12288": 0
+      },
+      "peer": {
+        "slot": 486448636,
+        "nonVotes": 728,
+        "observedCu": 23244918,
+        "measured": 101,
+        "over12288": 0
+      },
+      "distance": 0.488162
+    },
+    {
+      "top": {
+        "slot": 486445752,
+        "nonVotes": 529,
+        "observedCu": 15819661,
+        "measured": 119,
+        "over12288": 100
+      },
+      "peer": {
+        "slot": 486445965,
+        "nonVotes": 549,
+        "observedCu": 16232753,
+        "measured": 94,
+        "over12288": 0
+      },
+      "distance": 0.350066
+    },
+    {
+      "top": {
+        "slot": 486448977,
+        "nonVotes": 875,
+        "observedCu": 15408627,
+        "measured": 117,
+        "over12288": 0
+      },
+      "peer": {
+        "slot": 486448990,
+        "nonVotes": 827,
+        "observedCu": 14725395,
+        "measured": 88,
+        "over12288": 0
+      },
+      "distance": 0.452833
+    },
+    {
+      "top": {
+        "slot": 486448988,
+        "nonVotes": 1002,
+        "observedCu": 15092891,
+        "measured": 117,
+        "over12288": 1
+      },
+      "peer": {
+        "slot": 486454131,
+        "nonVotes": 930,
+        "observedCu": 16727076,
+        "measured": 86,
+        "over12288": 0
+      },
+      "distance": 0.687986
+    },
+    {
+      "top": {
+        "slot": 486446540,
+        "nonVotes": 414,
+        "observedCu": 17372376,
+        "measured": 114,
+        "over12288": 0
+      },
+      "peer": {
+        "slot": 486447978,
+        "nonVotes": 429,
+        "observedCu": 17049969,
+        "measured": 101,
+        "over12288": 8
+      },
+      "distance": 0.233065
+    },
+    {
+      "top": {
+        "slot": 486446828,
+        "nonVotes": 599,
+        "observedCu": 21908082,
+        "measured": 110,
+        "over12288": 1
+      },
+      "peer": {
+        "slot": 486451323,
+        "nonVotes": 701,
+        "observedCu": 22055550,
+        "measured": 95,
+        "over12288": 0
+      },
+      "distance": 0.652367
+    },
+    {
+      "top": {
+        "slot": 486446843,
+        "nonVotes": 636,
+        "observedCu": 19693800,
+        "measured": 108,
+        "over12288": 0
+      },
+      "peer": {
+        "slot": 486441508,
+        "nonVotes": 626,
+        "observedCu": 19468342,
+        "measured": 82,
+        "over12288": 0
+      },
+      "distance": 0.514389
+    },
+    {
+      "top": {
+        "slot": 486447982,
+        "nonVotes": 365,
+        "observedCu": 18788013,
+        "measured": 108,
+        "over12288": 0
+      },
+      "peer": {
+        "slot": 486448643,
+        "nonVotes": 380,
+        "observedCu": 18579665,
+        "measured": 87,
+        "over12288": 1
+      },
+      "distance": 0.324336
+    },
+    {
+      "top": {
+        "slot": 486446873,
+        "nonVotes": 704,
+        "observedCu": 20996079,
+        "measured": 103,
+        "over12288": 1
+      },
+      "peer": {
+        "slot": 486453336,
+        "nonVotes": 743,
+        "observedCu": 20609645,
+        "measured": 98,
+        "over12288": 1
+      },
+      "distance": 0.478523
+    },
+    {
+      "top": {
+        "slot": 486447459,
+        "nonVotes": 428,
+        "observedCu": 10312040,
+        "measured": 103,
+        "over12288": 93
+      },
+      "peer": {
+        "slot": 486451294,
+        "nonVotes": 463,
+        "observedCu": 10804507,
+        "measured": 87,
+        "over12288": 0
+      },
+      "distance": 0.463499
+    }
+  ],
+  "maxAbsoluteGaps": {
+    "measured": 39,
+    "nonVotes": 102,
+    "observedCu": 1634185,
+    "slot": 6463
+  },
+  "bins": [
+    {
+      "minimum": 0,
+      "blocks": 57,
+      "measured": 0,
+      "over12288": 0
+    },
+    {
+      "minimum": 1,
+      "blocks": 5377,
+      "measured": 29363,
+      "over12288": 1286
+    },
+    {
+      "minimum": 10,
+      "blocks": 9209,
+      "measured": 184143,
+      "over12288": 7561
+    },
+    {
+      "minimum": 50,
+      "blocks": 343,
+      "measured": 21536,
+      "over12288": 971
+    },
+    {
+      "minimum": 100,
+      "blocks": 14,
+      "measured": 1544,
+      "over12288": 205
+    },
+    {
+      "minimum": 168,
+      "blocks": 0,
+      "measured": 0,
+      "over12288": 0
+    }
+  ],
+  "inputSha256": "f04daba5656d0de87ea764b28fc55850374a721585328899ccf03c25e0cc508a"
+}

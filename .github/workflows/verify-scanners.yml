@@ -1,0 +1,301 @@
+name: Verify scanner decisions
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new commit on a pull request cancels the older run. Every other run gets a group per commit, so
+# pushes to main and manual runs are never cancelled or dropped from the queue.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Use standard public-repository VMs until included Blacksmith capacity is verified.
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check tracked publication inputs
+        run: python3 scripts/check_public.py
+      - name: Install Elan and the replay libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan python3-numpy python3-requests python3-yaml
+      - name: Read pinned Lean toolchain
+        id: lean
+        run: |
+          python3 -c 'import re, verification.check as c; print("toolchain=" + re.sub(r"[^A-Za-z0-9._-]+", "-", c.TOOLCHAIN))' >> "$GITHUB_OUTPUT"
+      - name: Cache Elan toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan
+          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ steps.lean.outputs.toolchain }}
+      - name: Replay both indexes with Lean
+        run: python3 verification/check.py
+      - name: Test scanner rules and refresh failures
+        run: |
+          python3 scripts/run_tests.py
+          python3 scripts/resolve_dependencies.py --check
+          python3 scripts/validator_deployments.py --check
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: replay/laserstream/package-lock.json
+      - name: Check research tools and publication inputs without the browser dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm typecheck
+          pnpm reports
+          python3 scripts/check_public.py --export public
+          python3 scripts/web_export.py export "$GITHUB_SHA" "$RUNNER_TEMP/web-v1"
+          python3 scripts/web_export.py verify "$GITHUB_SHA" "$RUNNER_TEMP/web-v1"
+      - name: Check the locked PQ402 verification receipt
+        run: python3 compat/run.py --pq-verify pq402/pq402 --check
+      - name: Type-check and test the LaserStream harness
+        run: |
+          npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
+          npm run typecheck --prefix replay/laserstream
+          npm test --prefix replay/laserstream
+      - name: Compare offline TxV2 estimates with the Python replay model
+        working-directory: replay/laserstream
+        run: |
+          npm run bench:offline -- --rows
+          python3 fixtures/crosscheck.py --offline
+
+  payment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            compat/apps/package-lock.json
+            compat/js/package-lock.json
+      - name: Select Rust for locked Agave dependencies
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=1.100.1" >> "$GITHUB_ENV"
+      - name: Reproduce the payment evidence from clean installs
+        run: |
+          set -euo pipefail
+          apps_log="$RUNNER_TEMP/compat-apps-install.log"
+          js_log="$RUNNER_TEMP/compat-js-install.log"
+          edgenet_log="$RUNNER_TEMP/compat-edgenet-build.log"
+          npm ci --ignore-scripts --prefix compat/apps --no-audit --no-fund >"$apps_log" 2>&1 &
+          apps_pid=$!
+          npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund >"$js_log" 2>&1 &
+          js_pid=$!
+          cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml >"$edgenet_log" 2>&1 &
+          edgenet_pid=$!
+          cleanup() {
+            kill "$apps_pid" "$js_pid" "$edgenet_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          status=0
+          wait "$apps_pid" || status=1
+          wait "$js_pid" || status=1
+          wait "$edgenet_pid" || status=1
+          cat "$apps_log" "$js_log" "$edgenet_log"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          trap - EXIT
+          node compat/apps/payment.mjs
+      - name: Verify the pinned fee calculation and saved quotes without live RPC
+        run: |
+          node compat/apps/fee-rounding.mjs --check --json
+          node --test compat/apps/fee-rounding.test.mjs
+      - name: Check pinned source retries and offline verification
+        run: node --test compat/apps/pinned-source.test.mjs
+      - name: Compare the pinned Allbridge reader with the preview and V2 decoder
+        run: node compat/apps/allbridge.mjs --compare
+      - name: Check the pinned Squads request ceiling and isolated Kit decoders
+        run: |
+          node --test compat/apps/squads.test.mjs
+          node compat/apps/squads.mjs --compare --json > "$RUNNER_TEMP/squads-reader.json"
+          diff -u data/squads-reader.json "$RUNNER_TEMP/squads-reader.json"
+      - name: Compare pinned LI.FI reader operations across Kit builds
+        run: |
+          node --test compat/apps/lifi.test.mjs
+          node compat/apps/lifi.mjs --compare --json > "$RUNNER_TEMP/lifi-reader.json"
+          diff -u data/lifi-reader.json "$RUNNER_TEMP/lifi-reader.json"
+
+  site-first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      expected: ${{ steps.inventory.outputs.expected }}
+      first: ${{ steps.browser.outputs.first }}
+    env:
+      SHARD: "1"
+    steps: &browser-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # tests read the pinned scanner commit
+      - name: Record advisory job predictions
+        if: github.event_name == 'pull_request' && env.SHARD == '1'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! python3 -I scripts/ci_preflight.py "$BASE_SHA" --shadow; then
+            echo "::warning::Prediction unavailable. Assume all Verify and Downstream jobs."
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Require independent browser verification before release
+        run: |
+          echo "::error::Browser baseline is outside this research history. A reviewed parity gate is required."
+          exit 1
+      - name: Locate pinned pnpm store
+        id: pnpm
+        run: |
+          corepack enable
+          echo "store=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - name: Cache pnpm downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: pnpm-${{ runner.arch }}-${{ hashFiles('package.json', 'pnpm-lock.yaml') }}
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build and type-check the site alongside fixture checks and browser setup
+        run: |
+          set -euo pipefail
+          # Edgenet imports the nonce compilation. Keep these checks in order.
+          (
+            npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund
+            # Playwright loads edgenet-lab.test.mjs on both shards during discovery.
+            # Compile both imports everywhere, but run fixture assertions once.
+            if [ "$SHARD" = 1 ]; then
+              pnpm -s nonce:reader --check
+            else
+              pnpm exec tsc -p scripts/nonce-reader-tsconfig.json
+            fi
+            pnpm exec tsc -p scripts/current-edgenet-tsconfig.json
+            if [ "$SHARD" = 1 ]; then
+              node --test tests/edgenet-lab.test.mjs
+            fi
+          ) > "$RUNNER_TEMP/fixtures.log" 2>&1 < /dev/null &
+          fixtures_pid=$!
+          timeout -k 10 300 pnpm exec playwright install --with-deps --only-shell --no-progress chromium \
+            > "$RUNNER_TEMP/browser.log" 2>&1 < /dev/null &
+          browser_pid=$!
+          trap 'kill "$fixtures_pid" "$browser_pid" 2>/dev/null || true' EXIT
+          # Next generates .next/types but omits *.spec.ts diagnostics.
+          status=0
+          pnpm build &&
+            python3 scripts/check_public.py --export out &&
+            { [ "$SHARD" = 2 ] || pnpm exec tsc --noEmit; } || status=$?
+          wait "$fixtures_pid" || status=$?
+          wait "$browser_pid" || status=$?
+          trap - EXIT
+          cat "$RUNNER_TEMP/fixtures.log" "$RUNNER_TEMP/browser.log"
+          exit "$status"
+      - name: Select score history captures
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASE_SHA" HEAD -- app/ScoreHistory* lib/scoreHistory.ts tests/score-history.spec.ts; then
+            echo 'HISTORY_SCREENSHOTS=1' >> "$GITHUB_ENV"
+          fi
+      - name: Discover the full browser suite
+        if: env.SHARD == '1'
+        id: inventory
+        env:
+          SITE_INVENTORY: expected
+        run: pnpm exec playwright test --list --reporter=./scripts/site-timings.cjs
+      - name: Test the site in a browser
+        id: browser
+        env:
+          SITE_INVENTORY: ${{ env.SHARD == '1' && 'first' || 'second' }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$PR_BASE" ] && ! git diff --quiet "$PR_BASE" HEAD -- app/compare tests/compare.spec.ts; then
+            export COMPARE_SCREENSHOTS=1
+          fi
+          if [ -n "$PR_BASE" ] && ! git diff --quiet "$PR_BASE" HEAD -- app/ReadinessMap.tsx app/ReadinessMap.module.css tests/map-comparison.spec.ts; then
+            export MAP_SCREENSHOTS=1
+          fi
+          if [ -n "$PR_BASE" ] && ! git diff --quiet "$PR_BASE" HEAD -- app/afterglow lib/afterglow.ts data/afterglow.json tests/afterglow.spec.ts; then
+            export AFTERGLOW_SCREENSHOTS=1
+          fi
+          pnpm exec playwright test --shard="$SHARD/2" --reporter=dot,./scripts/site-timings.cjs
+      - name: Save comparison layouts for review
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('test-results/compare-*.png') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comparison-layouts-${{ env.SHARD }}
+          path: test-results/compare-*.png
+          retention-days: 1
+      - name: Save Afterglow layouts for review
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('test-results/afterglow-*.png') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: afterglow-layouts-${{ env.SHARD }}
+          path: test-results/afterglow-*.png
+          retention-days: 1
+      - name: Save score history layouts for review
+        if: ${{ !cancelled() && env.HISTORY_SCREENSHOTS == '1' && hashFiles('test-results/history-*.png') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: score-history-${{ env.SHARD }}
+          path: test-results/history-*.png
+          retention-days: 1
+
+  site-second:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      second: ${{ steps.browser.outputs.second }}
+    env:
+      SHARD: "2"
+    steps: *browser-steps
+
+  site:
+    needs: [site-first, site-second]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require both browser shards and exact test coverage
+        env:
+          FIRST_RESULT: ${{ needs.site-first.result }}
+          SECOND_RESULT: ${{ needs.site-second.result }}
+          EXPECTED: ${{ needs.site-first.outputs.expected }}
+          FIRST: ${{ needs.site-first.outputs.first }}
+          SECOND: ${{ needs.site-second.outputs.second }}
+        shell: python
+        run: |
+          import os, re
+          if any(os.environ[name] != "success" for name in ("FIRST_RESULT", "SECOND_RESULT")):
+              raise SystemExit("Browser shard failed or was cancelled")
+          def ids(name):
+              values = os.environ[name].split()
+              if not values or len(set(values)) != len(values) or any(
+                  not re.fullmatch(r"[a-f0-9]{20}-[a-f0-9]{20}", v) for v in values
+              ):
+                  raise SystemExit(f"Invalid or missing {name} inventory")
+              return values
+          expected = ids("EXPECTED")
+          if sorted(ids("FIRST") + ids("SECOND")) != sorted(expected):
+              raise SystemExit("Shards did not cover the full suite exactly once")
+          print(f"Verified {len(expected)} browser test IDs")

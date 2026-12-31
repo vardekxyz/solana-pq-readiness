@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "repo": "MetaMask/internal-snaps",
+  "commit": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+  "paths": {
+    "base64": "packages/solana-wallet-snap/src/core/fees/normalizers/normalizeBase64EncodedTransaction.ts",
+    "transaction": "packages/solana-wallet-snap/src/core/fees/normalizers/normalizeKitTransaction.ts",
+    "message": "packages/solana-wallet-snap/src/core/fees/normalizers/normalizeCompiledTransactionMessage.ts"
+  },
+  "hashes": {
+    "base64": "2a7381097230cd71e3f85ef6361f117a1197ecf13c42125f842fc253b630ba7b",
+    "transaction": "35e20f9b81cf00b4285752bfc9c36b30f512153b26e221a4455c6d79da9a4243",
+    "message": "e2b1eac383f933f4d3dbcf59151bb35e209064193a0e4aa42a5536ba73cc0e9e"
+  },
+  "sdk": "@solana/kit",
+  "method": "feeNormalization.transactionAndMessagePrefix",
+  "scope": "Transaction decoding, the exact legacy/V0 wallet version gate, and program-address indexing only. No signing, fee calculation, RPC, confirmation, UI, or wallet verdict.",
+  "variants": [
+    {
+      "id": "locked",
+      "version": "8.3.0",
+      "outcomes": [
+        {
+          "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+          "format": "legacy",
+          "bytes": 215,
+          "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "result": "passed_prefix",
+          "decodedVersion": "legacy",
+          "staticAccounts": 3
+        },
+        {
+          "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+          "format": "v0",
+          "bytes": 599,
+          "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "result": "passed_prefix",
+          "decodedVersion": 0,
+          "staticAccounts": 7
+        },
+        {
+          "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+          "format": "v1",
+          "bytes": 1019,
+          "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 1
+        },
+        {
+          "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+          "format": "v2",
+          "bytes": 3898,
+          "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "result": "failed",
+          "stage": "transaction_decoder"
+        },
+        {
+          "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+          "format": "v2",
+          "bytes": 3906,
+          "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "result": "failed",
+          "stage": "transaction_decoder"
+        },
+        {
+          "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+          "format": "v2",
+          "bytes": 4013,
+          "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "result": "failed",
+          "stage": "transaction_decoder"
+        },
+        {
+          "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+          "format": "v2",
+          "bytes": 8192,
+          "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "result": "failed",
+          "stage": "transaction_decoder"
+        }
+      ]
+    },
+    {
+      "id": "experimental",
+      "version": "8.7.0-experimental-20261222145545",
+      "outcomes": [
+        {
+          "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+          "format": "legacy",
+          "bytes": 215,
+          "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "result": "passed_prefix",
+          "decodedVersion": "legacy",
+          "staticAccounts": 3
+        },
+        {
+          "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+          "format": "v0",
+          "bytes": 599,
+          "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "result": "passed_prefix",
+          "decodedVersion": 0,
+          "staticAccounts": 7
+        },
+        {
+          "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+          "format": "v1",
+          "bytes": 1019,
+          "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 1
+        },
+        {
+          "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+          "format": "v2",
+          "bytes": 3898,
+          "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 2
+        },
+        {
+          "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+          "format": "v2",
+          "bytes": 3906,
+          "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 2
+        },
+        {
+          "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+          "format": "v2",
+          "bytes": 4013,
+          "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 2
+        },
+        {
+          "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+          "format": "v2",
+          "bytes": 8192,
+          "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "result": "rejected",
+          "stage": "wallet_version_gate",
+          "decodedVersion": 2
+        }
+      ]
+    }
+  ]
+}

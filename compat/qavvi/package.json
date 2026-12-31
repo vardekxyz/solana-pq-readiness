@@ -1,0 +1,8 @@
+{
+  "name": "pq-compat-qavvi",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@qavvi/capsules": "0.37.0"
+  }
+}

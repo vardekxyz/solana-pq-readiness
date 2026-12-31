@@ -1,0 +1,3571 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "https://solpq.xyz/pulse/#update-67e4101f5712953a90ae",
+      "subject": "BitGo/BitGoJS",
+      "title": "BitGo/BitGoJS · runtime evidence retested",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "@bitgo/sdk-coin-sol 8.23.1 (0/4 V2 fixtures) · 2026-12-24 20:16 → @bitgo/sdk-coin-sol 8.24.0 (0/4 V2 fixtures) · 2026-12-25 22:56",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f6cc9852f61c114c7492",
+      "subject": "bmresearch/Solnet",
+      "title": "bmresearch/Solnet · repository added",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · FAILED",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-78c03b937c913bfa01e5",
+      "subject": "gemwalletcom/wallet",
+      "title": "gemwalletcom/wallet · commit observed",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "75c07372 → 0d81e0e1",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7d429e1c901c916d2a4a",
+      "subject": "gemwalletcom/wallet",
+      "title": "gemwalletcom/wallet · runtime evidence retested",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "gem_solana 75c07372 (0/4 V2 fixtures) · 2026-12-24 20:16 → gem_solana 9226882a (0/4 V2 fixtures) · 2026-12-25 22:56",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-9c18def85c8b0e1a3239",
+      "subject": "sava-software/sava",
+      "title": "sava-software/sava · repository added",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · FAILED",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-414aa23b66417a13a9b4",
+      "subject": "solana-mobile/web3-core",
+      "title": "solana-mobile/web3-core · repository added",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · FAILED",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d019666004777b955b52",
+      "subject": "trustwallet/wallet-core",
+      "title": "trustwallet/wallet-core · repository added",
+      "at": "2026-12-25T23:37:37Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · FAILED",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2f4905e9eba14f577d8e",
+      "subject": "rakurai-io/rakurai-validator",
+      "title": "rakurai-io/rakurai-validator · release/v4.5.2-rakurai.0",
+      "at": "2026-12-25T18:08:09Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-69384428769dd702faab",
+      "subject": "SIMD-0791",
+      "title": "SIMD-0791 · Increase TxV1 and TxV2 Size Limit to 12 KiB",
+      "at": "2026-12-25T06:27:37Z",
+      "category": "protocol",
+      "detail": "Proposal PR updated (open). 12 KiB transaction size target.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0a4f7a043b548bf0d206",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Post Quantum Consensus Safety",
+      "at": "2026-12-24T21:37:03Z",
+      "category": "protocol",
+      "detail": "Proposal merged. Post-quantum finality and vote proof handling.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-708cc3294acd70486104",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Agave implementation",
+      "at": "2026-12-23T22:20:12Z",
+      "category": "protocol",
+      "detail": "Post Quantum Consensus Safety · Pull request draft",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6ec6eed12386ec997c03",
+      "subject": "jito-foundation/jito-solana",
+      "title": "jito-foundation/jito-solana · v4.5.2-jito",
+      "at": "2026-12-23T17:16:17Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-788a7c26e9ef791cce4b",
+      "subject": "harmonic/salsa",
+      "title": "harmonic/salsa · v4.5.2-harmonic",
+      "at": "2026-12-23T09:41:32Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-812c0a5e044437476997",
+      "subject": "harmonic/samba",
+      "title": "harmonic/samba · v26.11.5-harmonic",
+      "at": "2026-12-23T09:34:50Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d6068a3addb81c56e286",
+      "subject": "anza-xyz/agave",
+      "title": "anza-xyz/agave · v5.0.0-beta.0",
+      "at": "2026-12-23T03:12:18Z",
+      "category": "validators",
+      "detail": "Prerelease published. Check the target cluster before testing.",
+      "downstream": [
+        "0dotxyz/marginfi-v2",
+        "Astralane/iris-rs",
+        "Blockdaemon/solana-accountsdb-plugin-kafka",
+        "Bonasa-Tech/manifest",
+        "Kamino-Finance/kvault",
+        "Lightprotocol/light-protocol",
+        "LiteSVM/litesvm",
+        "OpenZeppelin/openzeppelin-relayer",
+        "anza-xyz/agave-block-production",
+        "anza-xyz/mollusk",
+        "anza-xyz/tpu-tools",
+        "apfitzge/agave",
+        "asymmetric-research/crucible",
+        "blockworks-foundation/mango-v4",
+        "firedancer-io/agave",
+        "gmsol-labs/gmx-solana",
+        "harmonic/salsa",
+        "helium/tuktuk",
+        "helius-labs/atlas-priority-fee-estimator",
+        "helius-labs/helius-rust-sdk",
+        "helius-labs/photon",
+        "igneous-labs/S",
+        "jito-foundation/geyser-grpc-plugin",
+        "jito-foundation/jito-solana",
+        "jito-foundation/restaking",
+        "jito-foundation/stakenet",
+        "jito-labs/shredstream-proxy",
+        "jup-ag/rfq-webhook-toolkit",
+        "kevinheavey/solders",
+        "lamports-dev/richat",
+        "magicblock-labs/magicblock-validator",
+        "metaplex-foundation/digital-asset-rpc-infrastructure",
+        "openbook-dex/openbook-v2",
+        "rakurai-io/rakurai-validator",
+        "regolith-labs/ore",
+        "rpcpool/yellowstone-grpc",
+        "rpcpool/yellowstone-jet",
+        "rpcpool/yellowstone-shield",
+        "rpcpool/yellowstone-whirligig-client",
+        "samuelvanderwaal/metaboss",
+        "sevenlabs-hq/carbon",
+        "solana-foundation/anchor",
+        "solana-foundation/kora",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl",
+        "solana-program/address-lookup-table",
+        "solana-program/pq-key-registry",
+        "solana-program/programmatic-signer",
+        "solana-program/secp256r1",
+        "solana-program/token-wrap",
+        "solana-rpc/cloudbreak",
+        "solana-rpc/shipstern",
+        "temporalxyz/nozomi-quic-client"
+      ],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-92ee91fad448fba16a88",
+      "subject": "SIMD-0723",
+      "title": "SIMD-0723 · Remove Durable Nonces",
+      "at": "2026-12-22T23:01:57Z",
+      "category": "protocol",
+      "detail": "Proposal merged. Durable nonce deprecation.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6752daae9092a739d123",
+      "subject": "jito-foundation/firebam",
+      "title": "jito-foundation/firebam · v26.11.5",
+      "at": "2026-12-22T19:06:58Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-066747b024d475c7b398",
+      "subject": "jito-foundation/firebam",
+      "title": "jito-foundation/firebam · v26.12.1",
+      "at": "2026-12-22T19:06:57Z",
+      "category": "validators",
+      "detail": "Prerelease published. Check the target cluster before testing.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d0cd9dd98d956d9ee00d",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · v26.11.5",
+      "at": "2026-12-22T19:04:21Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4c52b00d0e5ae6773195",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · v26.12.1",
+      "at": "2026-12-22T19:04:03Z",
+      "category": "validators",
+      "detail": "Prerelease published. Check the target cluster before testing.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5651cdb508215568641d",
+      "subject": "SIMD-0759",
+      "title": "SIMD-0759 · Firedancer implementation",
+      "at": "2026-12-22T18:06:27Z",
+      "category": "protocol",
+      "detail": "Typed Transaction Signers · Pull request open",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-95198dd7e4c21bf5d0e3",
+      "subject": "SIMD-0742",
+      "title": "SIMD-0742 · Firedancer implementation",
+      "at": "2026-12-22T16:50:19Z",
+      "category": "protocol",
+      "detail": "Increase TxV1 Size Limit to 8192 Bytes · Pull request open",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2ec0cbd1e83a7665a72e",
+      "subject": "anza-xyz/agave",
+      "title": "anza-xyz/agave · v4.5.2",
+      "at": "2026-12-22T06:35:41Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [
+        "0dotxyz/marginfi-v2",
+        "Astralane/iris-rs",
+        "Blockdaemon/solana-accountsdb-plugin-kafka",
+        "Bonasa-Tech/manifest",
+        "Kamino-Finance/kvault",
+        "Lightprotocol/light-protocol",
+        "LiteSVM/litesvm",
+        "OpenZeppelin/openzeppelin-relayer",
+        "anza-xyz/agave-block-production",
+        "anza-xyz/mollusk",
+        "anza-xyz/tpu-tools",
+        "apfitzge/agave",
+        "asymmetric-research/crucible",
+        "blockworks-foundation/mango-v4",
+        "firedancer-io/agave",
+        "gmsol-labs/gmx-solana",
+        "harmonic/salsa",
+        "helium/tuktuk",
+        "helius-labs/atlas-priority-fee-estimator",
+        "helius-labs/helius-rust-sdk",
+        "helius-labs/photon",
+        "igneous-labs/S",
+        "jito-foundation/geyser-grpc-plugin",
+        "jito-foundation/jito-solana",
+        "jito-foundation/restaking",
+        "jito-foundation/stakenet",
+        "jito-labs/shredstream-proxy",
+        "jup-ag/rfq-webhook-toolkit",
+        "kevinheavey/solders",
+        "lamports-dev/richat",
+        "magicblock-labs/magicblock-validator",
+        "metaplex-foundation/digital-asset-rpc-infrastructure",
+        "openbook-dex/openbook-v2",
+        "rakurai-io/rakurai-validator",
+        "regolith-labs/ore",
+        "rpcpool/yellowstone-grpc",
+        "rpcpool/yellowstone-jet",
+        "rpcpool/yellowstone-shield",
+        "rpcpool/yellowstone-whirligig-client",
+        "samuelvanderwaal/metaboss",
+        "sevenlabs-hq/carbon",
+        "solana-foundation/anchor",
+        "solana-foundation/kora",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl",
+        "solana-program/address-lookup-table",
+        "solana-program/pq-key-registry",
+        "solana-program/programmatic-signer",
+        "solana-program/secp256r1",
+        "solana-program/token-wrap",
+        "solana-rpc/cloudbreak",
+        "solana-rpc/shipstern",
+        "temporalxyz/nozomi-quic-client"
+      ],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5b67386193766ead0ec8",
+      "subject": "SIMD-0742",
+      "title": "SIMD-0742 · Agave implementation",
+      "at": "2026-12-21T19:48:39Z",
+      "category": "protocol",
+      "detail": "Increase TxV1 Size Limit to 8192 Bytes · Pull request merged",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-caa64d419c64873c3d98",
+      "subject": "SIMD-0759",
+      "title": "SIMD-0759 · Typed Transaction Signers",
+      "at": "2026-12-18T19:28:46Z",
+      "category": "protocol",
+      "detail": "Proposal merged. V2 messages and typed post-quantum transaction signers.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0ee8e0699ce0faa542ce",
+      "subject": "rakurai-io/rakurai-validator",
+      "title": "rakurai-io/rakurai-validator · release/v4.5.1-rakurai.0",
+      "at": "2026-12-16T23:18:25Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f4a513a029b59de56385",
+      "subject": "jito-foundation/jito-solana",
+      "title": "jito-foundation/jito-solana · v4.5.1-jito",
+      "at": "2026-12-16T18:35:16Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7dcc3ed95b9f5484b950",
+      "subject": "harmonic/salsa",
+      "title": "harmonic/salsa · v4.5.1-harmonic",
+      "at": "2026-12-16T17:03:46Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6edf7f790db8e62812f9",
+      "subject": "harmonic/samba",
+      "title": "harmonic/samba · v26.11.4-harmonic",
+      "at": "2026-12-15T13:49:12Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d4db3f77bd264855ec63",
+      "subject": "SIMD-0741",
+      "title": "SIMD-0741 · Remove Transaction V0",
+      "at": "2026-12-02T04:04:08Z",
+      "category": "protocol",
+      "detail": "Proposal merged. Transaction V0 removal.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b858b14d2b3777b49ca6",
+      "subject": "SIMD-0742",
+      "title": "SIMD-0742 · Increase TxV1 Size Limit to 8192 Bytes",
+      "at": "2026-11-30T23:35:45Z",
+      "category": "protocol",
+      "detail": "Proposal merged. V1 and V2 transaction byte limits.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fd732dc01482941cc93d",
+      "subject": "Overclock-Validator/mithril",
+      "title": "Overclock-Validator/mithril · v0.3.0",
+      "at": "2026-06-19T10:41:25Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2447755ac3b11c98a861",
+      "subject": "Overclock-Validator/mithril",
+      "title": "Overclock-Validator/mithril · 0.2.1",
+      "at": "2026-05-21T06:56:20Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-285a489e745481d17ce6",
+      "subject": "paladin-bladesmith/paladin-solana",
+      "title": "paladin-bladesmith/paladin-solana · v3.0.12-paladin",
+      "at": "2025-12-03T12:46:18Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a2b0c32553c2d72560a7",
+      "subject": "paladin-bladesmith/paladin-solana",
+      "title": "paladin-bladesmith/paladin-solana · v3.0.11-paladin",
+      "at": "2025-11-26T20:19:40Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c1081b0ecb99979c8fda",
+      "subject": "solana-labs/solana",
+      "title": "solana-labs/solana · v1.18.26",
+      "at": "2024-10-12T16:56:55Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-60e75bee87fd73c66249",
+      "subject": "solana-labs/solana",
+      "title": "solana-labs/solana · v1.18.25",
+      "at": "2024-10-04T04:09:57Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-8e56c372af50f154104f",
+      "subject": "Syndica/sig",
+      "title": "Syndica/sig · v0.1.0",
+      "at": "2023-05-20T19:58:37Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fb2a6b7cf62672921556",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare signer scenarios in the transaction inspector",
+      "at": "2026-12-26T04:56:42Z",
+      "category": "project",
+      "detail": "Open a benchmark row to see which ML-DSA-44 signer combinations fit within 8 KiB or 12 KiB.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-71a3880c6aff38b3c5a5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Offline TxV2 replay without a Helius key",
+      "at": "2026-12-26T04:47:22Z",
+      "category": "project",
+      "detail": "Run 20 saved transactions through five signer scenarios and compare the results with the Python reference.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f7feddcaf2c4e27fdec2",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Helius LaserStream benchmark for TxV2",
+      "at": "2026-12-26T04:33:45Z",
+      "category": "project",
+      "detail": "Use saved examples or sample mainnet blocks to estimate how ML-DSA-44 signers affect transaction size at 8 KiB and 12 KiB.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-45b90d97fed1ded1fb09",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Vardek sample report for Squads v4",
+      "at": "2026-12-26T04:29:23Z",
+      "category": "project",
+      "detail": "See how a readiness review documents transaction sizes, signer assumptions and proposed fixes.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-818b9a500ec678ad5ab5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Browse saved TxV2 transactions by size",
+      "at": "2026-12-26T05:09:12Z",
+      "category": "project",
+      "detail": "Choose a signer scenario and compare 20 saved transactions against the 8 KiB and 12 KiB limits.",
+      "downstream": [],
+      "commit": "3873196719aeb8fd84330a5503c7603e7cceeb05"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4675bea78fd190ed3705",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · commit observed",
+      "at": "2026-12-26T10:20:25Z",
+      "category": "readiness",
+      "detail": "b60cf5c0 → c3a7400e",
+      "downstream": [],
+      "commit": "6292bfff62169a0ce6eec8fcdaf562d5e72a52a7"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-59d434368e434021d7be",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · runtime evidence retested",
+      "at": "2026-12-26T10:20:25Z",
+      "category": "readiness",
+      "detail": "Solana Explorer parsers 0af6482b (4/4 V2 fixtures) · 2026-12-25 22:56 → Solana Explorer parsers c3a7400e (4/4 V2 fixtures) · 2026-12-26 10:19",
+      "downstream": [],
+      "commit": "6292bfff62169a0ce6eec8fcdaf562d5e72a52a7"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-839e39f5f840ab72515f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Fresh previews for shared reports",
+      "at": "2026-12-26T12:41:03Z",
+      "category": "project",
+      "detail": "Shared images now use versioned URLs. The index card shows how many readers contribute to its average.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0ac37ef84f32a584b55b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Follow a blocker to an application retest",
+      "at": "2026-12-26T12:22:51Z",
+      "category": "project",
+      "detail": "Inspect a project’s dependency evidence, copy a retest prompt or replay a single downstream probe.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-da837f458db1950b25c8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Start with a repository",
+      "at": "2026-12-26T12:11:42Z",
+      "category": "project",
+      "detail": "Choose a project for local checks, agent instructions or a GitHub Actions workflow. Unlisted projects can use generic rules.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3166f1ae3e1f44adf5cb",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare downstream readers on the same wires",
+      "at": "2026-12-26T12:01:25Z",
+      "category": "project",
+      "detail": "Inspect individual results for wallet operations, streams, validator parsers and provider dependencies.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c7ba693c0875bbabad1b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay a recorded Edgenet payment",
+      "at": "2026-12-26T11:48:12Z",
+      "category": "project",
+      "detail": "Compare three readers on a saved transfer and inspect the release matrix and automated SDK checks.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5dd48297841a63055092",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Updated design across SolPQ",
+      "at": "2026-12-26T11:02:23Z",
+      "category": "project",
+      "detail": "Explore the repository map and follow a project to its evidence and next steps.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1a9ca0de977f04171ac1",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Separate timestamps for each tested build",
+      "at": "2026-12-26T10:28:40Z",
+      "category": "project",
+      "detail": "Check when each SDK build was last tested, including the refreshed Solana Explorer result.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-45c286841ebe2d35bbff",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Trace validator build revisions",
+      "at": "2026-12-26T10:14:05Z",
+      "category": "project",
+      "detail": "Inspect the observed validator builds and deployment evidence for the target cluster.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-18aaeb77a4844a70a9f5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Durable nonce removal has an Agave implementation PR",
+      "at": "2026-12-26T16:29:17Z",
+      "category": "project",
+      "detail": "Follow SIMD-0723 from the custody roadmap to the Agave change, gate evidence and offline signer reports. An open PR does not establish activation.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e7a8740c01e27d5de475",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Recheck a published source finding",
+      "at": "2026-12-26T16:25:53Z",
+      "category": "project",
+      "detail": "Compare a local checkout with the exact commit used for a PQ or Constellation report. The two indexes can use different commits.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-eb2042d4e44fb3fb45c8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Review guidance for all ten source checks",
+      "at": "2026-12-26T16:07:06Z",
+      "category": "project",
+      "detail": "Open a finding from a repository report, GitHub summary or SARIF rule for a test plan and read-only review prompt.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-db7811d518d4a3ac3d76",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "GitHub summaries put regressions first",
+      "at": "2026-12-26T15:58:19Z",
+      "category": "project",
+      "detail": "See which checks lost points, even when the overall source score improved. Regenerate older workflows to enable job summaries.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6cc8ade61e3cdc2158e4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Run both indexes on each pull request",
+      "at": "2026-12-26T15:38:24Z",
+      "category": "project",
+      "detail": "Generate one workflow with independent PQ and Constellation checks. A failure in one leaves the other running.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2cb7bd63dc055f547d79",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Developer tools wait for the selected project",
+      "at": "2026-12-26T15:30:27Z",
+      "category": "project",
+      "detail": "Opening a project link now loads the requested repository before enabling copy and download controls.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a1132466c0e50eba5977",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Review branch commits with a coding agent",
+      "at": "2026-12-26T15:23:33Z",
+      "category": "project",
+      "detail": "Choose branch changes to compare your checkout with the merge base. Local checks and agent prompts share the target ref.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2979e06bcb891439a4f4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Return to results with private navigation history",
+      "at": "2026-12-26T14:59:48Z",
+      "category": "project",
+      "detail": "Report navigation can restore your filtered list even when the browser hides the previous URL.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f2bed272a24107bf11a3",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Share a filtered repository list",
+      "at": "2026-12-26T14:53:18Z",
+      "category": "project",
+      "detail": "Copy the search, filters and sort order without unrelated URL parameters. Returning from a report restores the selected row.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e58de8bc66abe8a7fc3f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "More room for evidence on small screens",
+      "at": "2026-12-26T14:18:14Z",
+      "category": "project",
+      "detail": "Repository rows and tables adapt to narrow screens and enlarged text.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-07515429e6c0ae5934f3",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Find sections across SolPQ",
+      "at": "2026-12-26T14:04:42Z",
+      "category": "project",
+      "detail": "Search for a section from the header or use the footer to jump to developer tools and public data.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2912e220b2e90d1f1c53",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Share repository test evidence",
+      "at": "2026-12-26T13:54:43Z",
+      "category": "project",
+      "detail": "Repository reports show test outcomes and let you copy the evidence for review.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bfd19ac1c19e8034e2c8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Start from a project name",
+      "at": "2026-12-26T13:41:53Z",
+      "category": "project",
+      "detail": "Choose a repository from the readiness map or search and open its report or developer tools.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-73787fc1fc687407492a",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Responsive type and spacing across reports",
+      "at": "2026-12-26T13:31:14Z",
+      "category": "project",
+      "detail": "Shared text sizes and spacing keep labels and evidence consistent across the site.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-236c7cf4a5b387b08f1b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay the Allbridge response reader",
+      "at": "2026-12-26T13:10:28Z",
+      "category": "project",
+      "detail": "Inspect the saved wire results for the Jupiter response reader. The replay covers the reader only.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4ddd6ef2b2db61030064",
+      "subject": "allbridge-io/allbridge-core-js-sdk",
+      "title": "Allbridge · Jupiter response reader",
+      "at": "2026-12-26T13:02:12.515Z",
+      "category": "interop",
+      "detail": "2 of 7 saved transactions returned identical bytes in a local replay. Full application untested.",
+      "downstream": [],
+      "evidenceFile": "allbridge-reader",
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-233e762fabb5e6d53df9",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Prioritize application retests by SDK version",
+      "at": "2026-12-26T12:48:15Z",
+      "category": "project",
+      "detail": "Compare resolved package versions and the projects that depend on each release.",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a1033f1e08f4a776285c",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.98.4 · SDK retest",
+      "at": "2026-12-26T12:45:35.143127+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "allbridge-io/allbridge-core-js-sdk",
+        "jup-ag/jupusd-program",
+        "lazor-kit/lazor-kit",
+        "Lightprotocol/light-protocol",
+        "reown-com/appkit",
+        "tkhq/sdk",
+        "WalletConnect/walletconnect-solana-adapter"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a5c69b4963dbd7f7bbdf",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.99.0 · SDK retest",
+      "at": "2026-12-26T12:45:35.143127+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "debridge-finance/solana-tx-parser-public",
+        "lazor-kit/lazor-kit",
+        "Squads-Protocol/public-v4-client"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6c13f80f83c61f67ece7",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 3.2.1 · SDK retest",
+      "at": "2026-12-26T12:45:35.143127+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f12aae18b0882eaf30fc",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 4.0.0-experimental-20261223183733 · SDK retest",
+      "at": "2026-12-26T12:45:35.143127+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 4/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4d2f273e34cf81a16136",
+      "subject": "SIMD-0723",
+      "title": "SIMD-0723 · Agave implementation",
+      "at": "2026-12-25T15:05:12Z",
+      "category": "protocol",
+      "detail": "Remove Durable Nonces · Pull request open",
+      "downstream": [],
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4b8850acb35e6e0435d8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Trace offline signing evidence across Roadmap and Sync and restore Pulse history",
+      "at": "2026-12-26T16:42:45Z",
+      "category": "project",
+      "detail": "Merged into main at bf559b8.",
+      "downstream": [],
+      "commit": "753975311d402aa492cdc1ce99fe52ec3cdb0dbf"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1f863c614e05f6869c89",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 2.3.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "solana-foundation/solana-developer-platform"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-897625c1575359d9e883",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 5.4.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "privy-io/node-sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7985893e2e75f57be07a",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 5.5.1 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "Web3Auth/web3auth-web"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a6a741ec8d1a40c7ebeb",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 6.10.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "solana-foundation/solana-developer-platform"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-de2739e45b173c2dbdb9",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 7.0.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "solana-foundation/solana-developer-platform"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e25d8d7f4cb67275bc6e",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 7.1.1 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "solana-foundation/solana-developer-platform"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-070e3d3859a8acfe18ca",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 8.3.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "MetaMask/internal-snaps",
+        "solflare-wallet/solflare-sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-936b7db55e6f0a50453b",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 8.6.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "lifinance/sdk",
+        "Web3Auth/web3auth-web"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-23e6090947eba90b1704",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 8.7.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-862b6d96c9e4f5096eff",
+      "subject": "@solana/kit",
+      "title": "@solana/kit 8.7.0-experimental-20261222145545 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 4/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-87b5a374aff4afd3f24c",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.70.3 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "Squads-Protocol/smart-account-program"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6640d772de80353314b9",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.87.6 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "jup-ag/plugin"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0982ebc9ad90c7a8905f",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.95.2 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "blockworks-foundation/mango-v4"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bd2269ae5fba38b19a91",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.95.8 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "tkhq/sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0f5d03c8ebe2a6a90aa6",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.98.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "WalletConnect/walletconnect-solana-adapter"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-99f47179a22f20781d76",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.98.1 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "Crossmint/crossmint-sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2d26095851b4418413ba",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.98.2 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "LedgerHQ/device-sdk-ts",
+        "OneKeyHQ/app-monorepo"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a1033f1e08f4a776285c",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.98.4 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "allbridge-io/allbridge-core-js-sdk",
+        "jup-ag/jupusd-program",
+        "lazor-kit/lazor-kit",
+        "Lightprotocol/light-protocol",
+        "reown-com/appkit",
+        "tkhq/sdk",
+        "WalletConnect/walletconnect-solana-adapter"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a5c69b4963dbd7f7bbdf",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 1.99.0 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "2/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [
+        "debridge-finance/solana-tx-parser-public",
+        "lazor-kit/lazor-kit",
+        "Squads-Protocol/public-v4-client"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6c13f80f83c61f67ece7",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 3.2.1 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f12aae18b0882eaf30fc",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js 4.0.0-experimental-20261223183733 · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "3/3 control passes and 4/4 V2 passes on saved transactions. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "commit": "2a0a2cc38a6c0b1ca1176e0668901ca75de9fbfa"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5476b8ac2056bcb5553e",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay all 17 locked SDK releases and connect evidence to application retests",
+      "at": "2026-12-26T17:41:55Z",
+      "category": "project",
+      "detail": "Merged into main at 2a0a2cc.",
+      "downstream": [],
+      "commit": "bebb7e3e7495675f212eec3def50a99567990f3c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-55467cd0cc31fa4c915c",
+      "subject": "@solana/kit",
+      "title": "@solana/kit · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "10 releases last tested in this run · 1/10 passed all V2 fixtures. Check the application separately.",
+      "downstream": [
+        "MetaMask/internal-snaps",
+        "Web3Auth/web3auth-web",
+        "lifinance/sdk",
+        "privy-io/node-sdk",
+        "solana-foundation/solana-developer-platform",
+        "solflare-wallet/solflare-sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "retests": [
+        {
+          "alias": "update-1f863c614e05f6869c89",
+          "version": "2.3.0",
+          "href": "/interop/#reviewed-kit-2.3.0",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "solana-foundation/solana-developer-platform"
+          ]
+        },
+        {
+          "alias": "update-897625c1575359d9e883",
+          "version": "5.4.0",
+          "href": "/interop/#reviewed-kit-5.4.0",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "privy-io/node-sdk"
+          ]
+        },
+        {
+          "alias": "update-7985893e2e75f57be07a",
+          "version": "5.5.1",
+          "href": "/interop/#reviewed-kit-5.5.1",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "Web3Auth/web3auth-web"
+          ]
+        },
+        {
+          "alias": "update-a6a741ec8d1a40c7ebeb",
+          "version": "6.10.0",
+          "href": "/interop/#reviewed-kit-6.10.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": [
+            "solana-foundation/solana-developer-platform"
+          ]
+        },
+        {
+          "alias": "update-de2739e45b173c2dbdb9",
+          "version": "7.0.0",
+          "href": "/interop/#reviewed-kit-7.0.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": [
+            "solana-foundation/solana-developer-platform"
+          ]
+        },
+        {
+          "alias": "update-e25d8d7f4cb67275bc6e",
+          "version": "7.1.1",
+          "href": "/interop/#reviewed-kit-7.1.1",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": [
+            "solana-foundation/solana-developer-platform"
+          ]
+        },
+        {
+          "alias": "update-070e3d3859a8acfe18ca",
+          "version": "8.3.0",
+          "href": "/interop/#reviewed-kit-8.3.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": [
+            "MetaMask/internal-snaps",
+            "solflare-wallet/solflare-sdk"
+          ]
+        },
+        {
+          "alias": "update-936b7db55e6f0a50453b",
+          "version": "8.6.0",
+          "href": "/interop/#reviewed-kit-8.6.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": [
+            "lifinance/sdk",
+            "Web3Auth/web3auth-web"
+          ]
+        },
+        {
+          "alias": "update-23e6090947eba90b1704",
+          "version": "8.7.0",
+          "href": "/interop/#reviewed-kit-8.7.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": []
+        },
+        {
+          "alias": "update-862b6d96c9e4f5096eff",
+          "version": "8.7.0-experimental-20261222145545",
+          "href": "/interop/#reviewed-kit-8.7.0-experimental-20261222145545",
+          "controls": "3/3",
+          "v2": "4/4",
+          "resultHash": "e41b8287a83b62d29506ad1ecbb5833b1ebfaff331895a8cbd8d2277abb7714b",
+          "projects": []
+        }
+      ],
+      "commit": "bebb7e3e7495675f212eec3def50a99567990f3c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1e39a0a18047edf011c5",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js · SDK retest",
+      "at": "2026-12-26T17:34:51.075904+00:00",
+      "category": "interop",
+      "detail": "11 releases last tested in this run · 1/11 passed all V2 fixtures. Check the application separately.",
+      "downstream": [
+        "Crossmint/crossmint-sdk",
+        "LedgerHQ/device-sdk-ts",
+        "Lightprotocol/light-protocol",
+        "OneKeyHQ/app-monorepo",
+        "Squads-Protocol/public-v4-client",
+        "Squads-Protocol/smart-account-program",
+        "WalletConnect/walletconnect-solana-adapter",
+        "allbridge-io/allbridge-core-js-sdk",
+        "blockworks-foundation/mango-v4",
+        "debridge-finance/solana-tx-parser-public",
+        "jup-ag/jupusd-program",
+        "jup-ag/plugin",
+        "lazor-kit/lazor-kit",
+        "reown-com/appkit",
+        "tkhq/sdk"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "retests": [
+        {
+          "alias": "update-87b5a374aff4afd3f24c",
+          "version": "1.70.3",
+          "href": "/interop/#reviewed-web3.js-1.70.3",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "Squads-Protocol/smart-account-program"
+          ]
+        },
+        {
+          "alias": "update-6640d772de80353314b9",
+          "version": "1.87.6",
+          "href": "/interop/#reviewed-web3.js-1.87.6",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "jup-ag/plugin"
+          ]
+        },
+        {
+          "alias": "update-0982ebc9ad90c7a8905f",
+          "version": "1.95.2",
+          "href": "/interop/#reviewed-web3.js-1.95.2",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "blockworks-foundation/mango-v4"
+          ]
+        },
+        {
+          "alias": "update-bd2269ae5fba38b19a91",
+          "version": "1.95.8",
+          "href": "/interop/#reviewed-web3.js-1.95.8",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "tkhq/sdk"
+          ]
+        },
+        {
+          "alias": "update-0f5d03c8ebe2a6a90aa6",
+          "version": "1.98.0",
+          "href": "/interop/#reviewed-web3.js-1.98.0",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "WalletConnect/walletconnect-solana-adapter"
+          ]
+        },
+        {
+          "alias": "update-99f47179a22f20781d76",
+          "version": "1.98.1",
+          "href": "/interop/#reviewed-web3.js-1.98.1",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "Crossmint/crossmint-sdk"
+          ]
+        },
+        {
+          "alias": "update-2d26095851b4418413ba",
+          "version": "1.98.2",
+          "href": "/interop/#reviewed-web3.js-1.98.2",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "LedgerHQ/device-sdk-ts",
+            "OneKeyHQ/app-monorepo"
+          ]
+        },
+        {
+          "alias": "update-a1033f1e08f4a776285c",
+          "version": "1.98.4",
+          "href": "/interop/#reviewed-web3.js-1.98.4",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "allbridge-io/allbridge-core-js-sdk",
+            "jup-ag/jupusd-program",
+            "lazor-kit/lazor-kit",
+            "Lightprotocol/light-protocol",
+            "reown-com/appkit",
+            "tkhq/sdk",
+            "WalletConnect/walletconnect-solana-adapter"
+          ]
+        },
+        {
+          "alias": "update-a5c69b4963dbd7f7bbdf",
+          "version": "1.99.0",
+          "href": "/interop/#reviewed-web3.js-1.99.0",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "debridge-finance/solana-tx-parser-public",
+            "lazor-kit/lazor-kit",
+            "Squads-Protocol/public-v4-client"
+          ]
+        },
+        {
+          "alias": "update-6c13f80f83c61f67ece7",
+          "version": "3.2.1",
+          "href": "/interop/#reviewed-web3.js-3.2.1",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": []
+        },
+        {
+          "alias": "update-f12aae18b0882eaf30fc",
+          "version": "4.0.0-experimental-20261223183733",
+          "href": "/interop/#reviewed-web3.js-4.0.0-experimental-20261223183733",
+          "controls": "3/3",
+          "v2": "4/4",
+          "resultHash": "e41b8287a83b62d29506ad1ecbb5833b1ebfaff331895a8cbd8d2277abb7714b",
+          "projects": []
+        }
+      ],
+      "commit": "bebb7e3e7495675f212eec3def50a99567990f3c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-103212c4e6d0f028c608",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Make Allbridge replay resilient to temporary download failures and usable offline",
+      "at": "2026-12-26T17:25:33Z",
+      "category": "project",
+      "detail": "Merged into main at 7539753.",
+      "downstream": [],
+      "commit": "bebb7e3e7495675f212eec3def50a99567990f3c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a67ecb41044888dfe6b5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Collect merged SolPQ updates in the daily Pulse review",
+      "at": "2026-12-26T16:59:06Z",
+      "category": "project",
+      "detail": "Merged into main at b9aec6f.",
+      "downstream": [],
+      "commit": "bebb7e3e7495675f212eec3def50a99567990f3c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-8a612f79f1163d84b8a2",
+      "subject": "@solana/kit",
+      "title": "@solana/kit · SDK retest",
+      "at": "2026-12-27T01:55:37.839027+00:00",
+      "category": "interop",
+      "detail": "3 releases last tested in this run · 1/3 passed all V2 fixtures. Check the application separately.",
+      "downstream": [],
+      "evidenceFile": "reviewed-retests",
+      "retests": [
+        {
+          "alias": "update-23e6090947eba90b1704",
+          "version": "8.7.0",
+          "href": "/interop/#reviewed-kit-8.7.0",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": []
+        },
+        {
+          "alias": "update-862b6d96c9e4f5096eff",
+          "version": "8.7.0-experimental-20261222145545",
+          "href": "/interop/#reviewed-kit-8.7.0-experimental-20261222145545",
+          "controls": "3/3",
+          "v2": "4/4",
+          "resultHash": "e41b8287a83b62d29506ad1ecbb5833b1ebfaff331895a8cbd8d2277abb7714b",
+          "projects": []
+        },
+        {
+          "alias": "update-6f0ea443f137e02ab419",
+          "version": "8.8.0-canary-20261223171427",
+          "href": "/interop/#reviewed-kit-8.8.0-canary-20261223171427",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": []
+        }
+      ],
+      "commit": "144900b2610f89150aea3eff70ab82cf5333c9cf"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bec7af491d57bce19f09",
+      "subject": "@solana/web3.js",
+      "title": "@solana/web3.js · SDK retest",
+      "at": "2026-12-27T01:55:37.839027+00:00",
+      "category": "interop",
+      "detail": "3 releases last tested in this run · 1/3 passed all V2 fixtures. Check the application separately.",
+      "downstream": [
+        "Squads-Protocol/public-v4-client",
+        "debridge-finance/solana-tx-parser-public",
+        "lazor-kit/lazor-kit"
+      ],
+      "evidenceFile": "reviewed-retests",
+      "retests": [
+        {
+          "alias": "update-a5c69b4963dbd7f7bbdf",
+          "version": "1.99.0",
+          "href": "/interop/#reviewed-web3.js-1.99.0",
+          "controls": "2/3",
+          "v2": "0/4",
+          "resultHash": "d3b1a10ee11961cad7b8f33303f77a72ff10b1f72301de91b787a72bf7ab154f",
+          "projects": [
+            "debridge-finance/solana-tx-parser-public",
+            "lazor-kit/lazor-kit",
+            "Squads-Protocol/public-v4-client"
+          ]
+        },
+        {
+          "alias": "update-6c13f80f83c61f67ece7",
+          "version": "3.2.1",
+          "href": "/interop/#reviewed-web3.js-3.2.1",
+          "controls": "3/3",
+          "v2": "0/4",
+          "resultHash": "8c9b90eba878b4e791429dd1ebb9bee782f411dce4e826faa554426e6041d546",
+          "projects": []
+        },
+        {
+          "alias": "update-f12aae18b0882eaf30fc",
+          "version": "4.0.0-experimental-20261223183733",
+          "href": "/interop/#reviewed-web3.js-4.0.0-experimental-20261223183733",
+          "controls": "3/3",
+          "v2": "4/4",
+          "resultHash": "e41b8287a83b62d29506ad1ecbb5833b1ebfaff331895a8cbd8d2277abb7714b",
+          "projects": []
+        }
+      ],
+      "commit": "144900b2610f89150aea3eff70ab82cf5333c9cf"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5b5dba157041963955b6",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure shared writable accounts and burn mint references across batches",
+      "at": "2026-12-27T06:07:55Z",
+      "category": "project",
+      "detail": "Merged into main at 144900b.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f58dbba48fc16285670d",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure signature-only lower bounds for ordered transaction batches",
+      "at": "2026-12-27T06:07:46Z",
+      "category": "project",
+      "detail": "Merged into main at 64520ca.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1c3a4d865c29167c412e",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure signer placement and mixed PQ capacity in forty finalized blocks",
+      "at": "2026-12-27T06:07:36Z",
+      "category": "project",
+      "detail": "Merged into main at c116b37.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c80077c04549e18673c4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check whether seven-signer Token-2022 overflows recur across forty finalized blocks",
+      "at": "2026-12-27T06:07:27Z",
+      "category": "project",
+      "detail": "Merged into main at bea17c3.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-ecd1985f70800857bdd3",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay all twenty Token-2022 volume-study blocks by signer count",
+      "at": "2026-12-27T06:07:19Z",
+      "category": "project",
+      "detail": "Merged into main at 9b9808c.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-79fae34ab025c18986ad",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Verify mixed Ed25519 and ML-DSA-44 wallet signing in either order",
+      "at": "2026-12-27T06:07:11Z",
+      "category": "project",
+      "detail": "Merged into main at 429c385.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b7c4e509e3e151fea789",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check LaserStream rolling coverage against frozen slot boundaries",
+      "at": "2026-12-27T06:07:01Z",
+      "category": "project",
+      "detail": "Merged into main at a093f75.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-070d03febf364d2e55ab",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Reproduce rolling and disjoint packing results in one journal read",
+      "at": "2026-12-27T06:06:51Z",
+      "category": "project",
+      "detail": "Merged into main at 087eedc.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e46178ca54434d209ba1",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replicate the packing study over the next four hours of finalized blocks",
+      "at": "2026-12-27T06:06:25Z",
+      "category": "project",
+      "detail": "Merged into main at 93873a7.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fbfa1a47f359c7f19e67",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Install missing replay test dependencies in scheduled rescans",
+      "at": "2026-12-27T06:06:09Z",
+      "category": "project",
+      "detail": "Merged into main at 249ddba.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1aa3d14a08ec610d8a5a",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay ten peak Token-2022 blocks and quantify signer overhead",
+      "at": "2026-12-27T03:44:30Z",
+      "category": "project",
+      "detail": "Merged into main at d4daba8.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-804fd28380c08e86ef15",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Verify sequential nonce co-signing with two offline reference wallets",
+      "at": "2026-12-27T03:44:27Z",
+      "category": "project",
+      "detail": "Merged into main at 6fc8598.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4445fafa37c75fe5105c",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show wallet and RPC evidence together on the Interop page",
+      "at": "2026-12-27T03:44:23Z",
+      "category": "project",
+      "detail": "Merged into main at 8a18637.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6e0da0890ee866db742c",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show where Token-2022 overflows cluster across the Helius sample",
+      "at": "2026-12-27T03:30:43Z",
+      "category": "project",
+      "detail": "Merged into main at 83880c8.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2f35e5f4891ab139f9b8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Verify reference wallet nonce signing through the experimental Kit reader",
+      "at": "2026-12-27T03:30:39Z",
+      "category": "project",
+      "detail": "Merged into main at 49621da.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a56f0f37726a726cd64e",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare Kit single-ID status reads with verified Edgenet batches",
+      "at": "2026-12-27T03:30:34Z",
+      "category": "project",
+      "detail": "Merged into main at d17ae3b.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-460accd3ba2f78e14011",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Expand Helius research to 122,430 blocks and label partial windows",
+      "at": "2026-12-27T03:16:53Z",
+      "category": "project",
+      "detail": "Merged into main at 22e6c9e.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c865529cc8e27f04731b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare pinned priority fee arithmetic with eight unsigned mainnet quotes",
+      "at": "2026-12-27T03:16:49Z",
+      "category": "project",
+      "detail": "Merged into main at 3863fea.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-503fab1d6b9720cdb523",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check durable nonce recovery through the experimental Kit reader",
+      "at": "2026-12-27T03:16:46Z",
+      "category": "project",
+      "detail": "Merged into main at f9aa5e7.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b8cbc6d25e9d9629eec2",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Prevent default project links from activating before URL restoration",
+      "at": "2026-12-27T03:16:42Z",
+      "category": "project",
+      "detail": "Merged into main at b698f7a.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-32d8fc7d289ab5601068",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay LI.FI Solana reader operations across two Kit builds",
+      "at": "2026-12-27T03:01:07Z",
+      "category": "project",
+      "detail": "Merged into main at f9c21e8.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-93404cfbfafc2a7f47a4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare recent and historical Edgenet status lookups for verified TxV2 IDs",
+      "at": "2026-12-27T03:01:03Z",
+      "category": "project",
+      "detail": "Merged into main at 5fde7dd.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f4001dfc714bcd18bb2c",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Link directly to each SDK upgrade comparison from retest plans",
+      "at": "2026-12-27T03:00:59Z",
+      "category": "project",
+      "detail": "Merged into main at 0b49156.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-cadfaac14d9a7e1caafd",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check MetaMask fee normalization before suggesting a Kit upgrade",
+      "at": "2026-12-27T02:50:13Z",
+      "category": "project",
+      "detail": "Merged into main at dc92b47.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-33183e59137529b57c97",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Connect Squads reader and Edgenet evidence to upgrade guidance",
+      "at": "2026-12-27T02:50:08Z",
+      "category": "project",
+      "detail": "Merged into main at 919ea5e.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c01fd4bb5f904b141620",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare V1 and V2 transaction lookups on finalized Edgenet receipts",
+      "at": "2026-12-27T02:18:45Z",
+      "category": "project",
+      "detail": "Merged into main at 3088184.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c86a1374dc68fc2136ab",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Separate the Squads V1 RPC ceiling from Kit decoder compatibility",
+      "at": "2026-12-27T02:18:40Z",
+      "category": "project",
+      "detail": "Merged into main at cf750eb.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c0530d2a41cc2ac1caed",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Record the Kit canary replay and stabilize upgrade navigation",
+      "at": "2026-12-27T02:18:36Z",
+      "category": "project",
+      "detail": "Merged into main at 680044d.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a26573863ad8e75181e4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Discover SDK release channels and prioritize downstream lock retests",
+      "at": "2026-12-27T01:55:22Z",
+      "category": "project",
+      "detail": "Merged into main at bebb7e3.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d7218b9a86a1bbd86345",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Group Pulse SDK replays and archive unchanged observations",
+      "at": "2026-12-27T01:55:18Z",
+      "category": "project",
+      "detail": "Merged into main at 60ad1fb.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-076b03cad078edeab391",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare SDK release channels and model downstream upgrade paths",
+      "at": "2026-12-27T01:55:14Z",
+      "category": "project",
+      "detail": "Merged into main at 64545b7.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c76ccd92b9f2fdb51645",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare block capacity by keyboard, mouse or touch",
+      "at": "2026-12-27T01:18:49Z",
+      "category": "project",
+      "detail": "Merged into main at b66b1a6.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c368b24071d19d9a02df",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Unify report actions, chart scales and mobile controls across SolPQ",
+      "at": "2026-12-27T01:18:45Z",
+      "category": "project",
+      "detail": "Merged into main at 127ffb4.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-65d1e614e2b3ece96610",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Align SolPQ navigation and footer with Vardek’s product identity",
+      "at": "2026-12-27T00:41:19Z",
+      "category": "project",
+      "detail": "Merged into main at 1538b7d.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7d010dfb6967378f6707",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure how individual blocks change Token-2022 overflow rates",
+      "at": "2026-12-27T00:41:08Z",
+      "category": "project",
+      "detail": "Merged into main at ddc1f18.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b0a9d860b57bcf357194",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure how often the 12 KiB model packs fewer transactions per block",
+      "at": "2026-12-27T00:40:55Z",
+      "category": "project",
+      "detail": "Merged into main at 016e509.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-29ff0580dbdc214ceba8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Recheck four-signer Token-2022 patterns in the next 100 sampled blocks",
+      "at": "2026-12-27T00:23:18Z",
+      "category": "project",
+      "detail": "Merged into main at 5461a5f.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-694310aebbc373a400d4",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Explore transaction mix, pressure windows and fee ordering on the research page",
+      "at": "2026-12-27T00:23:07Z",
+      "category": "project",
+      "detail": "Merged into main at 0e23876.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-84cfe6cf75970e14b825",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure sustained modeled byte pressure across 226 windows",
+      "at": "2026-12-27T00:04:40Z",
+      "category": "project",
+      "detail": "Merged into main at af73f03.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1c388c85d6b7b0e390d3",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare Token-2022 overflow by signer count and direct instruction",
+      "at": "2026-12-27T00:04:28Z",
+      "category": "project",
+      "detail": "Merged into main at f16229e.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-782e8c5fc7209d0a0699",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Verify three current Edgenet TxV2 receipts independently of historical fixtures",
+      "at": "2026-12-26T23:52:44Z",
+      "category": "project",
+      "detail": "Merged into main at c54f538.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3f960b50e6f7741fd3c2",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure block packing sensitivity to transaction order",
+      "at": "2026-12-26T23:52:33Z",
+      "category": "project",
+      "detail": "Merged into main at 42cac50.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2438e7be05466039abcb",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Model offline PQ registration campaign capacity",
+      "at": "2026-12-26T23:44:36Z",
+      "category": "project",
+      "detail": "Merged into main at 1661743.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-ed9998468b3b7254fa10",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Run independent payment evidence installs concurrently",
+      "at": "2026-12-26T23:44:25Z",
+      "category": "project",
+      "detail": "Merged into main at 10bb986.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b6a155a340198901b062",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay fees across 113 byte-constrained blocks within 37,000 finalized results",
+      "at": "2026-12-26T23:44:14Z",
+      "category": "project",
+      "detail": "Merged into main at 47152a5.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-905eb3090fcbac472a1f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Reduce publication guard scan CPU with exact prefilters",
+      "at": "2026-12-26T23:44:04Z",
+      "category": "project",
+      "detail": "Merged into main at a648165.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d7bca2586fce92841c33",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure synthetic durable-nonce TxV2 wire buffers",
+      "at": "2026-12-26T23:35:01Z",
+      "category": "project",
+      "detail": "Merged into main at f310603.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-eabff7b6ec3ee2d7fc65",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Publish byte-only signature-slot lower bounds for 12 KiB overflows",
+      "at": "2026-12-26T23:34:50Z",
+      "category": "project",
+      "detail": "Merged into main at 42821dc.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d95f57955256838eb86b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Add offline TxV2 RPC and indexer format matrix",
+      "at": "2026-12-26T23:34:40Z",
+      "category": "project",
+      "detail": "Merged into main at 8c0f4c1.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-aa97b15a35b2f064703a",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Reconcile 40,000 LaserStream samples against finalized RPC coverage",
+      "at": "2026-12-26T23:34:30Z",
+      "category": "project",
+      "detail": "Merged into main at e34ca9e.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a48e1280253696d95c13",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Restore Edgenet CLI compilation and preserve receipt checks",
+      "at": "2026-12-26T23:34:19Z",
+      "category": "project",
+      "detail": "Merged into main at 2c9811e.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c685252f009f993d2403",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Speed compatibility parser tests without losing CLI coverage",
+      "at": "2026-12-26T23:34:08Z",
+      "category": "project",
+      "detail": "Merged into main at 7fc5d1a.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-234a0df7928508022399",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Preserve the visible section when opening the navigation menu",
+      "at": "2026-12-26T23:33:58Z",
+      "category": "project",
+      "detail": "Merged into main at 1010aa9.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e7b052efc9b6c27ce411",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Serve a compact index for Quick Search",
+      "at": "2026-12-26T23:33:47Z",
+      "category": "project",
+      "detail": "Merged into main at efeae40.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0db5433f8b78d7a2b4d5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Keep readiness snapshot out of dashboard bundles",
+      "at": "2026-12-26T23:33:36Z",
+      "category": "project",
+      "detail": "Merged into main at e12fe90.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4ea620586786ddacf7e5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Batch bundled SolPQ CLI reports for agent workflows",
+      "at": "2026-12-26T23:33:26Z",
+      "category": "project",
+      "detail": "Merged into main at bfd7a3b.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-591c5d7cbae5a94a4dbb",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure two-signer wire bytes and update the finalized LaserStream sample",
+      "at": "2026-12-26T21:06:28Z",
+      "category": "project",
+      "detail": "Merged into main at 3f8c0b5.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3705dc302443ed9005fe",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare modeled two-signer overflow by address lookup use",
+      "at": "2026-12-26T20:42:04Z",
+      "category": "project",
+      "detail": "Merged into main at 0c29bf4.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d717607cf8103c8808bc",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show the interactive map first on mobile for both readiness indexes",
+      "at": "2026-12-26T20:35:07Z",
+      "category": "project",
+      "detail": "Merged into main at 78d3eb0.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2a077231d00c70677b09",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Simplify SolPQ navigation and make report search keyboard accessible",
+      "at": "2026-12-26T20:29:32Z",
+      "category": "project",
+      "detail": "Merged into main at a2936fc.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a01ab18e771e07a5b899",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Trace weekly 12 KiB overflows and compare leader fees per byte and CU",
+      "at": "2026-12-26T20:18:01Z",
+      "category": "project",
+      "detail": "Merged into main at 64a438d.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-708cc3294acd70486104",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Agave implementation",
+      "at": "2026-12-26T20:09:29Z",
+      "category": "protocol",
+      "detail": "Post Quantum Consensus Safety · Pull request draft",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-9599e9c8e328df6907ed",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare program overflow across samples and verify Squads v4 signer counts",
+      "at": "2026-12-26T20:00:13Z",
+      "category": "project",
+      "detail": "Merged into main at 4313c94.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-79c9891de91b433d8df1",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare 8 and 12 KiB block packing and expand the finalized LaserStream sample",
+      "at": "2026-12-26T19:50:48Z",
+      "category": "project",
+      "detail": "Merged into main at 34c94b6.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a0d25e555f4e56560f29",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check publication inputs and keep local benchmark settings private",
+      "at": "2026-12-26T19:37:55Z",
+      "category": "project",
+      "detail": "Merged into main at 9826947.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6c6cfb1f1dade0b848b9",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Preserve support history and retire provider branding when agreements end",
+      "at": "2026-12-26T19:25:17Z",
+      "category": "project",
+      "detail": "Merged into main at 7f1c342.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3cb8d7c9a290859b117f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Disclose provider support per dataset across research, charts and downloads",
+      "at": "2026-12-26T19:13:32Z",
+      "category": "project",
+      "detail": "Merged into main at 7cb202b.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-81046137ec555f1c8137",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare modeled mainnet wire limits across a week of Helius RPC samples and two LaserStream runs",
+      "at": "2026-12-26T19:05:12Z",
+      "category": "project",
+      "detail": "Merged into main at 26b3f23.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c836a105dfb969ba5956",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Publish a 1,000-block Helius LaserStream pilot for TxV2 capacity",
+      "at": "2026-12-26T18:46:40Z",
+      "category": "project",
+      "detail": "Merged into main at 91ea214.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-cf67560232c0854c2d29",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare Allbridge reader behavior before and after V2 decoder routing",
+      "at": "2026-12-26T18:29:31Z",
+      "category": "project",
+      "detail": "Merged into main at a4475d7.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3db9007d8c5f074d2bc6",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show direct V2 coverage and distinguish proposal merges from activation",
+      "at": "2026-12-26T18:21:19Z",
+      "category": "project",
+      "detail": "Merged into main at 38b2132.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-91121eba569848236e6f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Retest new SDK locks daily and distinguish lost passes from reference gaps",
+      "at": "2026-12-26T17:54:54Z",
+      "category": "project",
+      "detail": "Merged into main at 0c6e698.",
+      "downstream": [],
+      "commit": "bca0ecdcba33a8ba93b50bf5dfbd8e8347aa8d86"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5466584087b61d92b9cf",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Verify Yarn distribution bytes before excluding branch files",
+      "at": "2026-12-27T20:41:23Z",
+      "category": "project",
+      "detail": "Merged into main at bca0ecd.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6612e4e27ef1c44a1f3f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Make evidence links distinguishable and easier to tap",
+      "at": "2026-12-27T20:36:50Z",
+      "category": "project",
+      "detail": "Merged into main at 9bd6747.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b0cbcac6634deb0b6268",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Protect scoring averages against inconsistent client exclusions",
+      "at": "2026-12-27T20:31:45Z",
+      "category": "project",
+      "detail": "Merged into main at 2aa4567.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3b58d05440a94156fdda",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Recover large branch source files within refresh limits",
+      "at": "2026-12-27T20:22:19Z",
+      "category": "project",
+      "detail": "Merged into main at bee01b5.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-042d40ebbe6ff7407c8d",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Avoid rescanning unchanged branches for vendored Yarn executables",
+      "at": "2026-12-27T20:05:07Z",
+      "category": "project",
+      "detail": "Merged into main at 892379a.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-98141f20e970651ca523",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Find experimental branches and inspect Payment Channels evidence",
+      "at": "2026-12-27T19:58:39Z",
+      "category": "project",
+      "detail": "Merged into main at 1498340.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-817741cc536af922cad6",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Keep scanning when a tracked repository is inaccessible",
+      "at": "2026-12-27T19:48:44Z",
+      "category": "project",
+      "detail": "Merged into main at 71cfddd.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-356ae369f0513a531ada",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check public branch tips daily and surface experimental web3.js and Pay Kit evidence",
+      "at": "2026-12-27T19:38:25Z",
+      "category": "project",
+      "detail": "Merged into main at a82aaa2.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-19e3e1cb732d997a6476",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Automate Infrastructure Lab storage, Agave and observation runs",
+      "at": "2026-12-27T16:58:34Z",
+      "category": "project",
+      "detail": "Merged into main at 9d919e8.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-708cc3294acd70486104",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Agave implementation",
+      "at": "2026-12-27T15:36:30Z",
+      "category": "protocol",
+      "detail": "Post Quantum Consensus Safety · Pull request draft",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b000acfbce85817daf39",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Refresh the partial LaserStream benchmark at a fixed UTC cutoff",
+      "at": "2026-12-27T07:44:11Z",
+      "category": "project",
+      "detail": "Merged into main at 49f6be5.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e25bcce8f9d3b75955da",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Align SolPQ agent and workflow pins with batch report support",
+      "at": "2026-12-27T07:39:21Z",
+      "category": "project",
+      "detail": "Merged into main at 43f7da9.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-ddc31fbf8897170112cf",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Build private validator manifests directly from collector reports",
+      "at": "2026-12-27T07:39:09Z",
+      "category": "project",
+      "detail": "Merged into main at 4dea321.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2da682624685bf9fc2bd",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare modeled ledger demand over the next three hours of LaserStream blocks",
+      "at": "2026-12-27T07:33:09Z",
+      "category": "project",
+      "detail": "Merged into main at d4f047f.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-21ceff91822402dde484",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Validate paired validator storage captures before comparing disk activity",
+      "at": "2026-12-27T07:33:01Z",
+      "category": "project",
+      "detail": "Merged into main at 932f43a.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5b1fe0404f60cbc65140",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Explore block losses and Token-2022 sensitivity on the research page",
+      "at": "2026-12-27T06:53:06Z",
+      "category": "project",
+      "detail": "Merged into main at ae595ab.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5d18be30787264bd0665",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Credit active research infrastructure providers below the SolPQ hero",
+      "at": "2026-12-27T06:52:58Z",
+      "category": "project",
+      "detail": "Merged into main at 696a7a3.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bb72f678c1f04fb67365",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show where modeled 8 and 12 KiB overflows cluster across sampled blocks",
+      "at": "2026-12-27T06:52:50Z",
+      "category": "project",
+      "detail": "Merged into main at 9e11d61.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c699441c4a83da7f7431",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare Token-2022 volume and modeled overflow across 15,000 subsequent blocks",
+      "at": "2026-12-27T06:52:42Z",
+      "category": "project",
+      "detail": "Merged into main at 889f47a.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d696ad0aa8d29946c81c",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare Token-2022 peaks with ten workload-matched blocks",
+      "at": "2026-12-27T06:52:34Z",
+      "category": "project",
+      "detail": "Merged into main at e0d2567.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7b0d2e8fbc60081bf436",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure mixed signer capacity in the ten Token-2022 peak blocks",
+      "at": "2026-12-27T06:52:25Z",
+      "category": "project",
+      "detail": "Merged into main at e4f57de.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-42722ee0e962e232e4ab",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare modeled packing losses by block byte pressure at both caps",
+      "at": "2026-12-27T06:52:17Z",
+      "category": "project",
+      "detail": "Merged into main at 271962c.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e1c6b789d7932538c903",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Synchronize the section navigation test with menu hydration",
+      "at": "2026-12-27T06:52:09Z",
+      "category": "project",
+      "detail": "Merged into main at 8119b5b.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fb8a530ee30360c66508",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Select Pulse provenance cards by immutable pull request links",
+      "at": "2026-12-27T06:52:01Z",
+      "category": "project",
+      "detail": "Merged into main at 4283afa.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bb4d321a835359540e38",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Build Infrastructure Lab for modeled ledger demand and local validator reports",
+      "at": "2026-12-27T06:51:52Z",
+      "category": "project",
+      "detail": "Merged into main at de23324.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-56a3f67438805a4ccbb5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Measure validator disk I/O with an anonymous Linux collector",
+      "at": "2026-12-27T06:51:19Z",
+      "category": "project",
+      "detail": "Merged into main at a1c9df5.",
+      "downstream": [],
+      "commit": "f0357708ae43079d795d408e063df80afceba215"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4990a7ff149b45a8d011",
+      "subject": "MeteoraAg/alpha-vault-sdk",
+      "title": "MeteoraAg/alpha-vault-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-67f7c474f758c25cbd29",
+      "subject": "MeteoraAg/damm-v2-go",
+      "title": "MeteoraAg/damm-v2-go · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a58281adfd866642b8a7",
+      "subject": "MeteoraAg/dbc-go",
+      "title": "MeteoraAg/dbc-go · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-340a7fbf2bc1e7b8e934",
+      "subject": "MeteoraAg/dlmm-pro-sdk",
+      "title": "MeteoraAg/dlmm-pro-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-8edf1979f77fadae6e05",
+      "subject": "MeteoraAg/dynamic-fee-sharing",
+      "title": "MeteoraAg/dynamic-fee-sharing · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4cc271d5e55d575213d7",
+      "subject": "MeteoraAg/dynamic-fee-sharing-sdk",
+      "title": "MeteoraAg/dynamic-fee-sharing-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-02aa3dd30139c33db6c6",
+      "subject": "MeteoraAg/liquidity-distributor-sdk",
+      "title": "MeteoraAg/liquidity-distributor-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-365ae8e631b2c3784886",
+      "subject": "MeteoraAg/met-lock-sdk",
+      "title": "MeteoraAg/met-lock-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e278f3b8a983b9f2d2e6",
+      "subject": "MeteoraAg/meteora-invent",
+      "title": "MeteoraAg/meteora-invent · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1ee8056242744dbb6d42",
+      "subject": "MeteoraAg/presale-sdk",
+      "title": "MeteoraAg/presale-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-eb8af0091c988f2f3ac6",
+      "subject": "MeteoraAg/stake-for-fee-sdk",
+      "title": "MeteoraAg/stake-for-fee-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b585bd1236c0027f168e",
+      "subject": "MeteoraAg/vault-sdk",
+      "title": "MeteoraAg/vault-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-abea2e065ed8f53f085a",
+      "subject": "MeteoraAg/zap-sdk",
+      "title": "MeteoraAg/zap-sdk · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-8859a003c5582d5b4484",
+      "subject": "Nagesy7/qubitstead-policy-vault",
+      "title": "Nagesy7/qubitstead-policy-vault · repository added",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a8f8984197c499f6c36e",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · commit observed",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "b60cf5c0 → c3a7400e",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e803ad5febac36f76304",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · runtime evidence retested",
+      "at": "2026-12-28T20:02:34Z",
+      "category": "readiness",
+      "detail": "Solana Explorer parsers 0af6482b (4/4 V2 fixtures) · 2026-12-25 22:56 → Solana Explorer parsers c3a7400e (4/4 V2 fixtures) · 2026-12-26 10:19",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b84a707519ed25f75a98",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Recover stalled SolPQ tools and reduce search work across pages",
+      "at": "2026-12-28T04:08:28Z",
+      "category": "project",
+      "detail": "Merged into main at f035770.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-708cc3294acd70486104",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Agave implementation",
+      "at": "2026-12-28T02:14:08Z",
+      "category": "protocol",
+      "detail": "Post Quantum Consensus Safety · Pull request draft",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5dc5fa2ffbdc8a3a3e85",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Connect repository lookup, readiness evidence and maintainer follow-up",
+      "at": "2026-12-28T01:20:30Z",
+      "category": "project",
+      "detail": "Merged into main at dad7908.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-254685b6ca4f8310dce8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Make repository checks the first action on the SolPQ homepage",
+      "at": "2026-12-28T00:05:48Z",
+      "category": "project",
+      "detail": "Merged into main at 444112c.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b6c5a9a43e30d8ee9138",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Restore the SolPQ readiness index hero and keyboard access before hydration",
+      "at": "2026-12-27T23:41:38Z",
+      "category": "project",
+      "detail": "Merged into main at 2728e23.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-69fedc920607e78bc7dd",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Show release and cluster evidence across SolPQ and stabilize report navigation",
+      "at": "2026-12-27T23:16:02Z",
+      "category": "project",
+      "detail": "Merged into main at c2d7117.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5c976c9c15dfb2fe300a",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Identify tested reader source separately from the scanned project",
+      "at": "2026-12-27T21:46:55Z",
+      "category": "project",
+      "detail": "Merged into main at 5d97407.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-60809b43081afaf1d3ac",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Check every exported page and surface three experimental integrations",
+      "at": "2026-12-27T21:37:48Z",
+      "category": "project",
+      "detail": "Merged into main at 1b91e48.",
+      "downstream": [],
+      "commit": "b813357469f0d79cd9df6a3dc19ef09b0bf9a301"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-8918dd4818bec4d84662",
+      "subject": "anza-xyz/agave",
+      "title": "anza-xyz/agave · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "ef32498a → 3e2d2a39",
+      "downstream": [
+        "0dotxyz/marginfi-v2",
+        "Astralane/iris-rs",
+        "Blockdaemon/solana-accountsdb-plugin-kafka",
+        "Bonasa-Tech/manifest",
+        "Kamino-Finance/kvault",
+        "Lightprotocol/light-protocol",
+        "LiteSVM/litesvm",
+        "OpenZeppelin/openzeppelin-relayer",
+        "anza-xyz/agave-block-production",
+        "anza-xyz/mollusk",
+        "anza-xyz/tpu-tools",
+        "apfitzge/agave",
+        "asymmetric-research/crucible",
+        "blockworks-foundation/mango-v4",
+        "firedancer-io/agave",
+        "gmsol-labs/gmx-solana",
+        "helium/tuktuk",
+        "helius-labs/atlas-priority-fee-estimator",
+        "helius-labs/helius-rust-sdk",
+        "helius-labs/photon",
+        "igneous-labs/S",
+        "jito-foundation/geyser-grpc-plugin",
+        "jito-foundation/restaking",
+        "jito-foundation/stakenet",
+        "jito-labs/shredstream-proxy",
+        "jup-ag/rfq-webhook-toolkit",
+        "kevinheavey/solders",
+        "lamports-dev/richat",
+        "magicblock-labs/magicblock-validator",
+        "metaplex-foundation/digital-asset-rpc-infrastructure",
+        "openbook-dex/openbook-v2",
+        "regolith-labs/ore",
+        "rpcpool/yellowstone-grpc",
+        "rpcpool/yellowstone-shield",
+        "rpcpool/yellowstone-whirligig-client",
+        "samuelvanderwaal/metaboss",
+        "sevenlabs-hq/carbon",
+        "solana-foundation/anchor",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl",
+        "solana-program/address-lookup-table",
+        "solana-program/pq-key-registry",
+        "solana-program/programmatic-signer",
+        "solana-program/secp256r1",
+        "solana-program/token-wrap",
+        "solana-rpc/cloudbreak",
+        "solana-rpc/shipstern",
+        "temporalxyz/nozomi-quic-client"
+      ],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c0dc63035379385ef5cb",
+      "subject": "anza-xyz/kit",
+      "title": "anza-xyz/kit · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "eebc6088 → 68a76502",
+      "downstream": [
+        "0dotxyz/p0-ts-sdk",
+        "Kamino-Finance/farms-sdk",
+        "Kamino-Finance/klend-sdk",
+        "Kamino-Finance/kliquidity-sdk",
+        "Kamino-Finance/limo-sdk",
+        "MeteoraAg/damm-v2",
+        "MeteoraAg/damm-v2-sdk",
+        "MeteoraAg/dlmm-pro-sdk",
+        "MeteoraAg/dynamic-bonding-curve",
+        "MeteoraAg/zap-sdk",
+        "anza-xyz/kit-plugins",
+        "helius-labs/helius-sdk",
+        "jup-ag/cli",
+        "metaDAOproject/programs",
+        "privy-io/node-sdk",
+        "raydium-io/raydium-sdk-V2",
+        "solflare-wallet/solflare-sdk",
+        "tetherto/wdk-wallet-solana"
+      ],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-13d423f254836732c3fa",
+      "subject": "anza-xyz/solana-sdk",
+      "title": "anza-xyz/solana-sdk · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "05d5c16d → 938fca9e",
+      "downstream": [
+        "0dotxyz/marginfi-v2",
+        "Bonasa-Tech/manifest",
+        "Ellipsis-Labs/phoenix-v1",
+        "Ellipsis-Labs/plasma",
+        "Kamino-Finance/klend",
+        "Kamino-Finance/kvault",
+        "Kamino-Finance/scope",
+        "Lightprotocol/light-protocol",
+        "LiteSVM/litesvm",
+        "OpenZeppelin/openzeppelin-relayer",
+        "anza-xyz/agave-block-production",
+        "anza-xyz/agave-sdk",
+        "anza-xyz/tpu-tools",
+        "apfitzge/agave",
+        "asymmetric-research/crucible",
+        "axelarnetwork/axelar-amplifier-solana",
+        "blockworks-foundation/mango-v4",
+        "debridge-finance/debridge-solana-sdk",
+        "firedancer-io/agave",
+        "gmsol-labs/gmx-solana",
+        "helium/tuktuk",
+        "helius-labs/atlas-priority-fee-estimator",
+        "helius-labs/helius-rust-sdk",
+        "helius-labs/photon",
+        "igneous-labs/S",
+        "jito-foundation/geyser-grpc-plugin",
+        "jito-foundation/jito-tip-router",
+        "jito-foundation/restaking",
+        "jito-foundation/stakenet",
+        "jito-labs/shredstream-proxy",
+        "jup-ag/rfq-webhook-toolkit",
+        "kevinheavey/solders",
+        "lamports-dev/richat",
+        "magicblock-labs/magicblock-validator",
+        "metaplex-foundation/digital-asset-rpc-infrastructure",
+        "openbook-dex/openbook-v2",
+        "paladin-bladesmith/paladin-solana",
+        "regolith-labs/ore",
+        "regolith-labs/steel",
+        "rpcpool/preconfs-client",
+        "rpcpool/yellowstone-grpc",
+        "rpcpool/yellowstone-shield",
+        "rpcpool/yellowstone-whirligig-client",
+        "samuelvanderwaal/metaboss",
+        "sevenlabs-hq/carbon",
+        "solana-foundation/anchor",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl",
+        "solana-program/pq-key-registry",
+        "solana-program/programmatic-signer",
+        "solana-program/secp256r1",
+        "solana-program/token-wrap",
+        "solana-rpc/cloudbreak",
+        "solana-rpc/shipstern",
+        "temporalxyz/nozomi-quic-client",
+        "tkhq/solana-parser"
+      ],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-65689fcb35363ac17674",
+      "subject": "BitGo/BitGoJS",
+      "title": "BitGo/BitGoJS · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "b18240cf → 8068cd48",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-905575b2a2a2c013bdcb",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "50dbd2ea → 2182226e",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-50770323685aed89755e",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · runtime evidence retested",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "Firedancer 26.12.1 (0/4 V2 fixtures) · 2026-12-25 22:56 → Firedancer 26.12.2 (0/4 V2 fixtures) · 2026-12-29 22:19",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4a712d43c4adec9f48bd",
+      "subject": "gemwalletcom/wallet",
+      "title": "gemwalletcom/wallet · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "0d81e0e1 → fab7f3f8",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-eca86075b6e145c44041",
+      "subject": "harmonic/salsa",
+      "title": "harmonic/salsa · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "cf34bdc4 → 76eab104",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0fd1e0b6df99eeab11ee",
+      "subject": "hyperlane-xyz/hyperlane-monorepo",
+      "title": "hyperlane-xyz/hyperlane-monorepo · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "bba62cc6 → 01722113",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1e4110bca5e8d78d977a",
+      "subject": "jito-foundation/firebam",
+      "title": "jito-foundation/firebam · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "d6879384 → feb39524",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5dbf4e79c717406be6b0",
+      "subject": "jito-foundation/jito-solana",
+      "title": "jito-foundation/jito-solana · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "d78ce921 → 6dae515f",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-72d3a7db29a6bbb1fe0f",
+      "subject": "KeystoneHQ/keystone3-firmware",
+      "title": "KeystoneHQ/keystone3-firmware · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "fb78f3f6 → 254c4c41",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-65aecf719bff10786edb",
+      "subject": "rakurai-io/rakurai-validator",
+      "title": "rakurai-io/rakurai-validator · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "89cdb021 → acbe5d42",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4154f515de085582384c",
+      "subject": "rpcpool/yellowstone-jet",
+      "title": "rpcpool/yellowstone-jet · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "4773928c → 20773ef0",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b404c9882fd6c59f7b61",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "c3a7400e → 0d432e58",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-406a533520e45423d2e3",
+      "subject": "solana-foundation/kora",
+      "title": "solana-foundation/kora · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "0ef220b4 → ac3b17f8",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b464d638b2b695c8fb4f",
+      "subject": "solana-foundation/pay",
+      "title": "solana-foundation/pay · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "3b00fc4c → 664cfa74",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7f773511064ac8fd65ac",
+      "subject": "solana-foundation/solana-go",
+      "title": "solana-foundation/solana-go · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "4f34c4da → a289c7b6",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-43754c792afd947a07bb",
+      "subject": "solana-foundation/solana-web3.js",
+      "title": "solana-foundation/solana-web3.js · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "da86db1a → a29849da",
+      "downstream": [
+        "MeteoraAg/damm-v2",
+        "MeteoraAg/dynamic-bonding-curve",
+        "MeteoraAg/dynamic-fee-sharing",
+        "MeteoraAg/dynamic-fee-sharing-sdk",
+        "MeteoraAg/liquidity-distributor-sdk",
+        "MeteoraAg/met-lock-sdk",
+        "MeteoraAg/presale-sdk",
+        "MeteoraAg/zap-sdk",
+        "Mythic-Project/governance-sdk",
+        "Mythic-Project/governance-ui",
+        "Squads-Protocol/public-v4-client",
+        "allbridge-io/allbridge-core-js-sdk",
+        "anagrambuild/swig-ts",
+        "debridge-finance/solana-tx-parser-public",
+        "fireblocks/solana-web3-adapter",
+        "jito-labs/jito-ts",
+        "jup-ag/jupiter-quote-api-node",
+        "jup-ag/plugin",
+        "marinade-finance/marinade-ts-sdk",
+        "mayan-finance/swap-sdk",
+        "metaDAOproject/programs",
+        "metaplex-foundation/cli",
+        "privy-io/node-sdk",
+        "raydium-io/raydium-sdk-V2",
+        "solayer-labs/solayer-cli",
+        "solflare-wallet/solflare-sdk",
+        "velocity-exchange/protocol-v2",
+        "wormhole-foundation/native-token-transfers"
+      ],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-d8d9e81bc07bb9ee0efb",
+      "subject": "streamflow-finance/js-sdk",
+      "title": "streamflow-finance/js-sdk · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "52898b21 → 8295ae33",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-91e21362b8764c6912d1",
+      "subject": "trezor/trezor-suite",
+      "title": "trezor/trezor-suite · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "c7e0df7a → ab41249d",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-e6da0e417c2176de1014",
+      "subject": "x402-foundation/x402",
+      "title": "x402-foundation/x402 · commit observed",
+      "at": "2026-12-29T22:23:52Z",
+      "category": "readiness",
+      "detail": "dcd6d4f6 → b8fa6bdb",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4b88d279384ca18c447d",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · v26.12.2",
+      "at": "2026-12-29T20:23:49Z",
+      "category": "validators",
+      "detail": "Release published. Check the release notes for the intended cluster.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-708cc3294acd70486104",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Agave implementation",
+      "at": "2026-12-29T17:40:14Z",
+      "category": "protocol",
+      "detail": "Post Quantum Consensus Safety · Pull request draft",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5651cdb508215568641d",
+      "subject": "SIMD-0759",
+      "title": "SIMD-0759 · Firedancer implementation",
+      "at": "2026-12-29T15:28:51Z",
+      "category": "protocol",
+      "detail": "Typed Transaction Signers · Pull request open",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-95198dd7e4c21bf5d0e3",
+      "subject": "SIMD-0742",
+      "title": "SIMD-0742 · Firedancer implementation",
+      "at": "2026-12-29T15:24:44Z",
+      "category": "protocol",
+      "detail": "Increase TxV1 Size Limit to 8192 Bytes · Pull request open",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-990d9b48f5c86f4a2641",
+      "subject": "jito-foundation/jito-solana",
+      "title": "jito-foundation/jito-solana · v5.0.0-beta.0-jito",
+      "at": "2026-12-29T14:30:41Z",
+      "category": "validators",
+      "detail": "Prerelease published. Check the target cluster before testing.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7ec441fb4e874925cd68",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Add an offline-first Edgenet lab with fixture replay and validator observations",
+      "at": "2026-12-29T01:56:28Z",
+      "category": "project",
+      "detail": "Merged into main at ec23a43.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-01fd12a5908b536b62d4",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Verify delayed font delivery before checking layout stability",
+      "at": "2026-12-28T23:47:05Z",
+      "category": "project",
+      "detail": "Merged into main at 6c9d147.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4d41c63d46b8aa8bbd56",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Stabilize CI retries, downstream triggers, and flaky site specs",
+      "at": "2026-12-28T23:14:20Z",
+      "category": "project",
+      "detail": "Merged into main at 03e05cb.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6eac851eb913a0df5f50",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Verify control and size fixtures before accepting saved runtime results",
+      "at": "2026-12-28T22:40:31Z",
+      "category": "project",
+      "detail": "Merged into main at c30ab40.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0686640a786239d93a47",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "COMPUTE WINS — Measure Playwright attempts in the existing site job",
+      "at": "2026-12-28T22:12:45Z",
+      "category": "project",
+      "detail": "Merged into main at 3e4d1b5.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5a39882f2eda9f41feaf",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Index QubitStead Policy-Vault with scoped source evidence",
+      "at": "2026-12-28T20:14:10Z",
+      "category": "project",
+      "detail": "Merged into main at ecff223.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c3223ee08b030db6e22b",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Refresh mainnet observations and Pulse from the December 28 scheduled run",
+      "at": "2026-12-28T20:04:12Z",
+      "category": "project",
+      "detail": "Merged into main at abd5386.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-86bffef891764035a85b",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Verify scheduled revision receipts against the exact run inventory",
+      "at": "2026-12-28T19:37:39Z",
+      "category": "project",
+      "detail": "Merged into main at 2411766.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6bc2b0b4b2e9a2db3f12",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Report a full day of finalized LaserStream blocks and separate pilot coverage",
+      "at": "2026-12-28T19:36:14Z",
+      "category": "project",
+      "detail": "Merged into main at c8519f2.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-970da7df64f2097b4deb",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Publish scoped transaction reader checks on SolPQ Interop",
+      "at": "2026-12-28T16:46:22Z",
+      "category": "project",
+      "detail": "Merged into main at 2d82f2c.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0a4f7a043b548bf0d206",
+      "subject": "SIMD-0772",
+      "title": "SIMD-0772 · Post Quantum Consensus Safety",
+      "at": "2026-12-28T16:40:20Z",
+      "category": "protocol",
+      "detail": "Proposal merged. Post-quantum finality and vote proof handling.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1a4a538ec038107050fe",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Add key-rotation-lean to the developers guide",
+      "at": "2026-12-28T15:35:08Z",
+      "category": "project",
+      "detail": "Merged into main at 5a274b1.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-b49f68907854864a80d1",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Add formal Lean 4 spec links to the developers guide",
+      "at": "2026-12-28T13:23:16Z",
+      "category": "project",
+      "detail": "Merged into main at d28c702.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7db1feb72e67e22705e9",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Add active Meteora SDKs and programs to the SolPQ index",
+      "at": "2026-12-28T11:41:39Z",
+      "category": "project",
+      "detail": "Merged into main at 6eeb81d.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c6e6e24fcaa575fde59f",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Report branch revision differences without assuming ancestry",
+      "at": "2026-12-28T11:39:21Z",
+      "category": "project",
+      "detail": "Merged into main at b64c39c.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-a8fc5ed0af2896ac2c6c",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Check the filtered return URL without blocking hydration",
+      "at": "2026-12-28T10:56:04Z",
+      "category": "project",
+      "detail": "Merged into main at e51a560.",
+      "downstream": [],
+      "commit": "ace88b3e775f3a7f980f929acb1a0a7745730af8"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c67ff376e4da71b01866",
+      "subject": "firedancer-io/firedancer",
+      "title": "firedancer-io/firedancer · commit observed",
+      "at": "2026-12-30T05:21:47Z",
+      "category": "readiness",
+      "detail": "2182226e → 8b3a8384",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1613fc892e81df536217",
+      "subject": "Nagesy7/qubitstead-policy-vault",
+      "title": "Nagesy7/qubitstead-policy-vault · commit observed",
+      "at": "2026-12-30T05:21:47Z",
+      "category": "readiness",
+      "detail": "9ca4d9d9 → 6f167bb2",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-2aefad3e894930fc9de6",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Bump axe-core from 4.13.0 to 4.14.1",
+      "at": "2026-12-30T02:13:04Z",
+      "category": "project",
+      "detail": "Merged into main at ace88b3.",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fca0a8488d4ee7cd8406",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Update SolPQ after the transfer and configure Blacksmith CI and Greptile",
+      "at": "2026-12-30T02:12:32Z",
+      "category": "project",
+      "detail": "Merged into main at f1f957b.",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-181cdb0a39a6dabab86b",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Apply the reviewed December 29 SolPQ refresh to main",
+      "at": "2026-12-30T00:10:43Z",
+      "category": "project",
+      "detail": "Merged into main at d4fa1f7.",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-ef33066b834619be633b",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Separate Go TxV2 support from legacy limits and report unreleased evidence",
+      "at": "2026-12-29T23:53:37Z",
+      "category": "project",
+      "detail": "Merged into main at 18521a5.",
+      "downstream": [],
+      "commit": "4bf8ab886b1315fa7242f2349fa942e767621eeb"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f104b8f68a8ee9a28ffd",
+      "subject": "bmresearch/Solnet",
+      "title": "bmresearch/Solnet · commit observed",
+      "at": "2026-12-30T21:06:28Z",
+      "category": "readiness",
+      "detail": "13c44872 → 545c32b4",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0306813fc122c6426c66",
+      "subject": "pq402/pq402",
+      "title": "pq402/pq402 · repository added",
+      "at": "2026-12-30T21:06:28Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · PASSED",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-33f9ce614f959527673a",
+      "subject": "qavvi/qavvi-agent-kit",
+      "title": "qavvi/qavvi-agent-kit · repository added",
+      "at": "2026-12-30T21:06:28Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · PARTIAL",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-95198dd7e4c21bf5d0e3",
+      "subject": "SIMD-0742",
+      "title": "SIMD-0742 · Firedancer implementation",
+      "at": "2026-12-30T14:08:32Z",
+      "category": "protocol",
+      "detail": "Increase TxV1 Size Limit to 8192 Bytes · Pull request open",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5651cdb508215568641d",
+      "subject": "SIMD-0759",
+      "title": "SIMD-0759 · Firedancer implementation",
+      "at": "2026-12-30T14:08:23Z",
+      "category": "protocol",
+      "detail": "Typed Transaction Signers · Pull request open",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7da34b92f34afc343f83",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Use a fixed local benchmark index for 4,862 more transaction signatures",
+      "at": "2026-12-30T14:03:26Z",
+      "category": "project",
+      "detail": "Merged into main at 4bf8ab8.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bbcfdf1778845d88e42a",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Inspect older mainnet transactions with a local Solana Explorer download",
+      "at": "2026-12-30T13:49:55Z",
+      "category": "project",
+      "detail": "Merged into main at c3ee671.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7a96df532e3f37e205bc",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Compare direct SPL and Squads v4 signing across matched transfers",
+      "at": "2026-12-30T12:14:54Z",
+      "category": "project",
+      "detail": "Merged into main at 25f9caf.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-443e0452d11d79fa8ecf",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Bump the fontsource group with 2 updates",
+      "at": "2026-12-30T11:28:36Z",
+      "category": "project",
+      "detail": "Merged into main at ad56fcd.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-bcfa13e0825e72ff445b",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Refresh December 30 evidence and distinguish the untested QubitStead reader",
+      "at": "2026-12-30T11:22:51Z",
+      "category": "project",
+      "detail": "Merged into main at 738e677.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-65605db77ed0a406ac46",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Update Geist browser fonts and retain WOFF for social cards",
+      "at": "2026-12-30T11:22:40Z",
+      "category": "project",
+      "detail": "Merged into main at 0f4dead.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-7259d7895cb35446e8a7",
+      "subject": "vardekxyz/solana-pq-readiness",
+      "title": "Remove daily timers and preserve manual SolPQ refreshes and evidence",
+      "at": "2026-12-30T11:19:12Z",
+      "category": "project",
+      "detail": "Merged into main at 5ac96b9.",
+      "downstream": [],
+      "commit": "3fe2938419cabcc79d248cbed33160bc494f2e98"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-43dbcbf37f60d85ed1b3",
+      "subject": "blueshift-gg/afterglow",
+      "title": "Afterglow · program deployed on mainnet",
+      "at": "2026-12-30T08:11:28Z",
+      "category": "protocol",
+      "detail": "Blueshift’s Falcon-512 checkpoint program is onchain, with no external audit. Deployment alone does not mean that validators use it.",
+      "downstream": [],
+      "evidenceFile": "afterglow-milestones",
+      "stamp": "Deployed",
+      "commit": "4f80b4fea679844224a579c0ab5d5a4901e15d79"
+    }
+  ]
+}

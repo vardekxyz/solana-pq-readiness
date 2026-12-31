@@ -1,0 +1,1982 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius JSON-RPC",
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "reference": "4313c947488f80cc4816243127314ffa88bac605",
+  "methodology": {
+    "weekly": "Dec 19–25 2026 UTC. All weekly modeled overflows above 12288 bytes, including original execution failures. Token-2022 counts direct calls only. Patterns are ordered Token-2022 instruction first bytes, ignoring other programs. Top ten sequences by count.",
+    "candidate": "Successful direct System CreateAccount to a nonpayer signer, zero pre-balance and positive post-balance. Deduplicate destinations. Subtract 3734 bytes per such signer with message held fixed. No CPI, authority, address, rent or compute feasibility inferred. createdMintWithinLimit requires a matching direct Token-2022 InitializeMint or InitializeMint2 tag.",
+    "signatureSlotLowerBound": "For each over-12-KiB transaction, ceil((pqBytes - 12288) / 3734) gives the minimum ML-DSA-44 signature slots whose bytes would have to be removed with the message held fixed. Rows requiring every signer slot are reported separately because they cannot retain one signer under this arithmetic. This does not establish that a signer is removable or that a resulting transaction is valid.",
+    "fees": "Observed non-vote fees minus 2500 lamports per charged signature including precompiles. No tips. Original fees and consumed execution CU held constant. 5 MiB including 56 bytes per entry, 100M CU per block. Skip over-cap, then CU, then byte failures in observed order. FNV-1a first signature modulo 100 selects adoption. Ratio of sums, not mean transaction rates.",
+    "samples": "Stream uses the last 1000 slots listed in the pinned LaserStream JSON, re-fetched by RPC. Constrained uses only the nine weekly slots with a modeled budget exclusion at any adoption. These are selected stress cases."
+  },
+  "modelSha256": {
+    "forensic-input.ts": "f81ceaa2931295ef2ae6258a01f7b850d87c6d0528fa065f7d87ed75f35ff97c",
+    "overflow-summary.ts": "7b4b8c0f3cace95b31aaf12075bb5a22f063be144093c9d5431a71d1179e2b2f",
+    "fee-density.ts": "95f9172232cb67c5389de3e25f4fc1fcd0e63e243b3e68c7f8b6986b8bc3a2bf",
+    "wire-pressure.ts": "5d2a9e079b0dac1987b473b187c225d34f53908a929a9ff3ee233615de2b0cfc",
+    "wire.ts": "e2df8cb97aacebbf8f4b85ec946cdecbeb5dc7e221f10f9c0e091d5072f57a51",
+    "model.ts": "ee7bc28d7e2f3f3927f838d7ec731b5d9d207b2af82dc8d82c40b8ca734b14be",
+    "packing.ts": "d8a223c3e1a696d74f509e2b45b1fdd9ab51d44869af9d4b9904b3b3849c9e3a",
+    "scenarios.ts": "b2eccd6ddc43edcfed68a1c3f5cc37dd4ee4ab396e34db504ed0c5195f56aeb2",
+    "rpc.ts": "064688082059c93980680b1bb07ca6ba32d97a510c8f0ac894c8b42bc2db6c7c",
+    "base58.ts": "713ac20d88e4f8caf499625784d10b3be9da072c117a7e64705511f277f33c3d"
+  },
+  "weekly": {
+    "measured": 3525525,
+    "tokenMeasured": 147122,
+    "blocks": 5164,
+    "all": {
+      "count": 17204,
+      "successful": 16769,
+      "lookup": 2429,
+      "directCreate": 73,
+      "creationCandidate": 58,
+      "candidateWithinLimit": 58,
+      "candidateStillOver": 0,
+      "createdMintWithinLimit": 0,
+      "balanceOnly": 4010,
+      "noCandidate": 17146,
+      "oneSlotWouldFit": 11263,
+      "signatureSlotLowerBound": {
+        "bySlots": [
+          {
+            "slots": 1,
+            "count": 11263
+          },
+          {
+            "slots": 2,
+            "count": 1505
+          },
+          {
+            "slots": 3,
+            "count": 1122
+          },
+          {
+            "slots": 4,
+            "count": 1015
+          },
+          {
+            "slots": 5,
+            "count": 1506
+          },
+          {
+            "slots": 6,
+            "count": 99
+          },
+          {
+            "slots": 7,
+            "count": 111
+          },
+          {
+            "slots": 8,
+            "count": 34
+          },
+          {
+            "slots": 9,
+            "count": 269
+          },
+          {
+            "slots": 10,
+            "count": 280
+          }
+        ],
+        "impossibleRetainingOne": 0
+      },
+      "excessBytes": {
+        "p50": 3586,
+        "p95": 18290,
+        "max": 34596
+      },
+      "bySigners": [
+        {
+          "signers": 3,
+          "count": 4997,
+          "successful": 4889,
+          "lookup": 2255,
+          "directCreate": 12,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 3869,
+          "noCandidate": 4997,
+          "oneSlotWouldFit": 4997,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 4997
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 218,
+            "p95": 378,
+            "max": 2130
+          }
+        },
+        {
+          "signers": 4,
+          "count": 6423,
+          "successful": 6358,
+          "lookup": 161,
+          "directCreate": 4,
+          "creationCandidate": 2,
+          "candidateWithinLimit": 2,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 45,
+          "noCandidate": 6421,
+          "oneSlotWouldFit": 6266,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 6266
+              },
+              {
+                "slots": 2,
+                "count": 157
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 3586,
+            "p95": 3654,
+            "max": 4665
+          }
+        },
+        {
+          "signers": 5,
+          "count": 1389,
+          "successful": 1368,
+          "lookup": 5,
+          "directCreate": 23,
+          "creationCandidate": 23,
+          "candidateWithinLimit": 23,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 27,
+          "noCandidate": 1366,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 2,
+                "count": 1348
+              },
+              {
+                "slots": 3,
+                "count": 41
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 7099,
+            "p95": 7320,
+            "max": 8464
+          }
+        },
+        {
+          "signers": 6,
+          "count": 1130,
+          "successful": 1104,
+          "lookup": 5,
+          "directCreate": 1,
+          "creationCandidate": 1,
+          "candidateWithinLimit": 1,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 58,
+          "noCandidate": 1129,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 3,
+                "count": 1081
+              },
+              {
+                "slots": 4,
+                "count": 49
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 10752,
+            "p95": 10992,
+            "max": 11998
+          }
+        },
+        {
+          "signers": 7,
+          "count": 991,
+          "successful": 980,
+          "lookup": 0,
+          "directCreate": 1,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 3,
+          "noCandidate": 991,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 4,
+                "count": 966
+              },
+              {
+                "slots": 5,
+                "count": 25
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 14584,
+            "p95": 14644,
+            "max": 16639
+          }
+        },
+        {
+          "signers": 8,
+          "count": 1505,
+          "successful": 1489,
+          "lookup": 3,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 7,
+          "noCandidate": 1505,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 5,
+                "count": 1481
+              },
+              {
+                "slots": 6,
+                "count": 24
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 18202,
+            "p95": 18290,
+            "max": 19196
+          }
+        },
+        {
+          "signers": 9,
+          "count": 99,
+          "successful": 82,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 1,
+          "noCandidate": 99,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 6,
+                "count": 75
+              },
+              {
+                "slots": 7,
+                "count": 24
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 21882,
+            "p95": 23006,
+            "max": 23038
+          }
+        },
+        {
+          "signers": 10,
+          "count": 102,
+          "successful": 91,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 102,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 7,
+                "count": 87
+              },
+              {
+                "slots": 8,
+                "count": 15
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 25616,
+            "p95": 26848,
+            "max": 26880
+          }
+        },
+        {
+          "signers": 11,
+          "count": 54,
+          "successful": 52,
+          "lookup": 0,
+          "directCreate": 32,
+          "creationCandidate": 32,
+          "candidateWithinLimit": 32,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 22,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 8,
+                "count": 19
+              },
+              {
+                "slots": 9,
+                "count": 35
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 31322,
+            "p95": 31322,
+            "max": 31322
+          }
+        },
+        {
+          "signers": 12,
+          "count": 514,
+          "successful": 356,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 514,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 9,
+                "count": 234
+              },
+              {
+                "slots": 10,
+                "count": 280
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 33674,
+            "p95": 34564,
+            "max": 34596
+          }
+        }
+      ],
+      "families": [
+        {
+          "name": "Burn + CloseAccount",
+          "count": 4162,
+          "successful": 4162,
+          "fourPlus": 4162,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 3307
+              },
+              {
+                "slots": 2,
+                "count": 468
+              },
+              {
+                "slots": 3,
+                "count": 335
+              },
+              {
+                "slots": 4,
+                "count": 50
+              },
+              {
+                "slots": 5,
+                "count": 2
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "CloseAccount only",
+          "count": 1778,
+          "successful": 1778,
+          "fourPlus": 1746,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 73
+              },
+              {
+                "slots": 2,
+                "count": 162
+              },
+              {
+                "slots": 3,
+                "count": 72
+              },
+              {
+                "slots": 4,
+                "count": 637
+              },
+              {
+                "slots": 5,
+                "count": 580
+              },
+              {
+                "slots": 6,
+                "count": 9
+              },
+              {
+                "slots": 7,
+                "count": 6
+              },
+              {
+                "slots": 8,
+                "count": 8
+              },
+              {
+                "slots": 9,
+                "count": 231
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "TransferChecked + CloseAccount",
+          "count": 1430,
+          "successful": 1402,
+          "fourPlus": 7,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 1426
+              },
+              {
+                "slots": 2,
+                "count": 4
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "BurnChecked + CloseAccount",
+          "count": 1061,
+          "successful": 1061,
+          "fourPlus": 1061,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 1050
+              },
+              {
+                "slots": 2,
+                "count": 2
+              },
+              {
+                "slots": 3,
+                "count": 9
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Two transfers + CloseAccount",
+          "count": 765,
+          "successful": 749,
+          "fourPlus": 765,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 757
+              },
+              {
+                "slots": 2,
+                "count": 8
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Other sequences",
+          "count": 430,
+          "successful": 336,
+          "fourPlus": 366,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 172
+              },
+              {
+                "slots": 2,
+                "count": 32
+              },
+              {
+                "slots": 3,
+                "count": 72
+              },
+              {
+                "slots": 4,
+                "count": 11
+              },
+              {
+                "slots": 8,
+                "count": 8
+              },
+              {
+                "slots": 9,
+                "count": 32
+              },
+              {
+                "slots": 10,
+                "count": 103
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Transfer only",
+          "count": 108,
+          "successful": 107,
+          "fourPlus": 108,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 2,
+                "count": 23
+              },
+              {
+                "slots": 3,
+                "count": 35
+              },
+              {
+                "slots": 5,
+                "count": 50
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        }
+      ],
+      "tokenPatterns": [
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 2456
+        },
+        {
+          "tags": [
+            12,
+            9,
+            12,
+            9
+          ],
+          "count": 1423
+        },
+        {
+          "tags": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "count": 1193
+        },
+        {
+          "tags": [
+            15,
+            9,
+            15,
+            9,
+            15,
+            9,
+            15,
+            9
+          ],
+          "count": 1049
+        },
+        {
+          "tags": [
+            3,
+            3,
+            9,
+            3,
+            3,
+            9,
+            3,
+            3,
+            9
+          ],
+          "count": 757
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 664
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 463
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 264
+        },
+        {
+          "tags": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "count": 231
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 168
+        }
+      ],
+      "withInitializeMint": 0,
+      "withCheckedTransferAndClose": 1443
+    },
+    "token": {
+      "count": 9734,
+      "successful": 9595,
+      "lookup": 1501,
+      "directCreate": 33,
+      "creationCandidate": 33,
+      "candidateWithinLimit": 33,
+      "candidateStillOver": 0,
+      "createdMintWithinLimit": 0,
+      "balanceOnly": 1403,
+      "noCandidate": 9701,
+      "oneSlotWouldFit": 6785,
+      "signatureSlotLowerBound": {
+        "bySlots": [
+          {
+            "slots": 1,
+            "count": 6785
+          },
+          {
+            "slots": 2,
+            "count": 699
+          },
+          {
+            "slots": 3,
+            "count": 523
+          },
+          {
+            "slots": 4,
+            "count": 698
+          },
+          {
+            "slots": 5,
+            "count": 632
+          },
+          {
+            "slots": 6,
+            "count": 9
+          },
+          {
+            "slots": 7,
+            "count": 6
+          },
+          {
+            "slots": 8,
+            "count": 16
+          },
+          {
+            "slots": 9,
+            "count": 263
+          },
+          {
+            "slots": 10,
+            "count": 103
+          }
+        ],
+        "impossibleRetainingOne": 0
+      },
+      "excessBytes": {
+        "p50": 3618,
+        "p95": 18202,
+        "max": 34369
+      },
+      "bySigners": [
+        {
+          "signers": 3,
+          "count": 1519,
+          "successful": 1468,
+          "lookup": 1492,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 1395,
+          "noCandidate": 1519,
+          "oneSlotWouldFit": 1519,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 1519
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 96,
+            "p95": 128,
+            "max": 1471
+          }
+        },
+        {
+          "signers": 4,
+          "count": 5268,
+          "successful": 5251,
+          "lookup": 5,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 2,
+          "noCandidate": 5268,
+          "oneSlotWouldFit": 5266,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 5266
+              },
+              {
+                "slots": 2,
+                "count": 2
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 3586,
+            "p95": 3654,
+            "max": 4029
+          }
+        },
+        {
+          "signers": 5,
+          "count": 699,
+          "successful": 698,
+          "lookup": 2,
+          "directCreate": 1,
+          "creationCandidate": 1,
+          "candidateWithinLimit": 1,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 698,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 2,
+                "count": 697
+              },
+              {
+                "slots": 3,
+                "count": 2
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 7208,
+            "p95": 7320,
+            "max": 7942
+          }
+        },
+        {
+          "signers": 6,
+          "count": 523,
+          "successful": 521,
+          "lookup": 2,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 6,
+          "noCandidate": 523,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 3,
+                "count": 521
+              },
+              {
+                "slots": 4,
+                "count": 2
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 10752,
+            "p95": 10974,
+            "max": 11619
+          }
+        },
+        {
+          "signers": 7,
+          "count": 696,
+          "successful": 696,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 696,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 4,
+                "count": 696
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 14584,
+            "p95": 14620,
+            "max": 14659
+          }
+        },
+        {
+          "signers": 8,
+          "count": 632,
+          "successful": 632,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 632,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 5,
+                "count": 632
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 18202,
+            "p95": 18290,
+            "max": 18318
+          }
+        },
+        {
+          "signers": 9,
+          "count": 9,
+          "successful": 9,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 9,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 6,
+                "count": 9
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 22056,
+            "p95": 22056,
+            "max": 22056
+          }
+        },
+        {
+          "signers": 10,
+          "count": 6,
+          "successful": 6,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 6,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 7,
+                "count": 6
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 25862,
+            "p95": 25862,
+            "max": 25862
+          }
+        },
+        {
+          "signers": 11,
+          "count": 48,
+          "successful": 48,
+          "lookup": 0,
+          "directCreate": 32,
+          "creationCandidate": 32,
+          "candidateWithinLimit": 32,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 16,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 8,
+                "count": 16
+              },
+              {
+                "slots": 9,
+                "count": 32
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 31322,
+            "p95": 31322,
+            "max": 31322
+          }
+        },
+        {
+          "signers": 12,
+          "count": 334,
+          "successful": 266,
+          "lookup": 0,
+          "directCreate": 0,
+          "creationCandidate": 0,
+          "candidateWithinLimit": 0,
+          "candidateStillOver": 0,
+          "createdMintWithinLimit": 0,
+          "balanceOnly": 0,
+          "noCandidate": 334,
+          "oneSlotWouldFit": 0,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 9,
+                "count": 231
+              },
+              {
+                "slots": 10,
+                "count": 103
+              }
+            ],
+            "impossibleRetainingOne": 0
+          },
+          "excessBytes": {
+            "p50": 33474,
+            "p95": 34369,
+            "max": 34369
+          }
+        }
+      ],
+      "families": [
+        {
+          "name": "Burn + CloseAccount",
+          "count": 4162,
+          "successful": 4162,
+          "fourPlus": 4162,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 3307
+              },
+              {
+                "slots": 2,
+                "count": 468
+              },
+              {
+                "slots": 3,
+                "count": 335
+              },
+              {
+                "slots": 4,
+                "count": 50
+              },
+              {
+                "slots": 5,
+                "count": 2
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "CloseAccount only",
+          "count": 1778,
+          "successful": 1778,
+          "fourPlus": 1746,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 73
+              },
+              {
+                "slots": 2,
+                "count": 162
+              },
+              {
+                "slots": 3,
+                "count": 72
+              },
+              {
+                "slots": 4,
+                "count": 637
+              },
+              {
+                "slots": 5,
+                "count": 580
+              },
+              {
+                "slots": 6,
+                "count": 9
+              },
+              {
+                "slots": 7,
+                "count": 6
+              },
+              {
+                "slots": 8,
+                "count": 8
+              },
+              {
+                "slots": 9,
+                "count": 231
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "TransferChecked + CloseAccount",
+          "count": 1430,
+          "successful": 1402,
+          "fourPlus": 7,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 1426
+              },
+              {
+                "slots": 2,
+                "count": 4
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "BurnChecked + CloseAccount",
+          "count": 1061,
+          "successful": 1061,
+          "fourPlus": 1061,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 1050
+              },
+              {
+                "slots": 2,
+                "count": 2
+              },
+              {
+                "slots": 3,
+                "count": 9
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Two transfers + CloseAccount",
+          "count": 765,
+          "successful": 749,
+          "fourPlus": 765,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 757
+              },
+              {
+                "slots": 2,
+                "count": 8
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Other sequences",
+          "count": 430,
+          "successful": 336,
+          "fourPlus": 366,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 1,
+                "count": 172
+              },
+              {
+                "slots": 2,
+                "count": 32
+              },
+              {
+                "slots": 3,
+                "count": 72
+              },
+              {
+                "slots": 4,
+                "count": 11
+              },
+              {
+                "slots": 8,
+                "count": 8
+              },
+              {
+                "slots": 9,
+                "count": 32
+              },
+              {
+                "slots": 10,
+                "count": 103
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        },
+        {
+          "name": "Transfer only",
+          "count": 108,
+          "successful": 107,
+          "fourPlus": 108,
+          "signatureSlotLowerBound": {
+            "bySlots": [
+              {
+                "slots": 2,
+                "count": 23
+              },
+              {
+                "slots": 3,
+                "count": 35
+              },
+              {
+                "slots": 5,
+                "count": 50
+              }
+            ],
+            "impossibleRetainingOne": 0
+          }
+        }
+      ],
+      "tokenPatterns": [
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 2456
+        },
+        {
+          "tags": [
+            12,
+            9,
+            12,
+            9
+          ],
+          "count": 1423
+        },
+        {
+          "tags": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "count": 1193
+        },
+        {
+          "tags": [
+            15,
+            9,
+            15,
+            9,
+            15,
+            9,
+            15,
+            9
+          ],
+          "count": 1049
+        },
+        {
+          "tags": [
+            3,
+            3,
+            9,
+            3,
+            3,
+            9,
+            3,
+            3,
+            9
+          ],
+          "count": 757
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 664
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 463
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 264
+        },
+        {
+          "tags": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "count": 231
+        },
+        {
+          "tags": [
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            9
+          ],
+          "count": 168
+        }
+      ],
+      "withInitializeMint": 0,
+      "withCheckedTransferAndClose": 1443
+    }
+  },
+  "stream": {
+    "blocks": 1000,
+    "rows": 429268,
+    "observedFeeTooLow": 0,
+    "baseline": [
+      {
+        "cap": 8192,
+        "packed": 429268,
+        "leaderLamports": 17253371747,
+        "packedBytes": 546674173,
+        "packedCu": 14849640780,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        }
+      },
+      {
+        "cap": 12288,
+        "packed": 429268,
+        "leaderLamports": 17253371747,
+        "packedBytes": 546674173,
+        "packedCu": 14849640780,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "adoption": 10,
+        "cap": 8192,
+        "packed": 428191,
+        "leaderLamports": 17189051818,
+        "packedBytes": 702130032,
+        "packedCu": 14698496285,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 1077,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 64319929,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -64319929,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 10,
+        "cap": 12288,
+        "packed": 429223,
+        "leaderLamports": 17243366594,
+        "packedBytes": 712000485,
+        "packedCu": 14844916281,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 45,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 10005153,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -10005153,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 25,
+        "cap": 8192,
+        "packed": 426578,
+        "leaderLamports": 17021386027,
+        "packedBytes": 935973060,
+        "packedCu": 14473011956,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 2690,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 231985720,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -231985720,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 25,
+        "cap": 12288,
+        "packed": 429144,
+        "leaderLamports": 17237869956,
+        "packedBytes": 960484528,
+        "packedCu": 14837584841,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 124,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 15501791,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -15501791,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 50,
+        "cap": 8192,
+        "packed": 423854,
+        "leaderLamports": 16864870911,
+        "packedBytes": 1324907604,
+        "packedCu": 14101132259,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 5414,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 388500836,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -388500836,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 50,
+        "cap": 12288,
+        "packed": 428999,
+        "leaderLamports": 17223983742,
+        "packedBytes": 1374082943,
+        "packedCu": 14824436230,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 269,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 29388005,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -29388005,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 100,
+        "cap": 8192,
+        "packed": 418234,
+        "leaderLamports": 16543624785,
+        "packedBytes": 2101912732,
+        "packedCu": 13338922507,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 10740,
+          "cuLimited": 0,
+          "byteLimited": 294
+        },
+        "excludedLamports": {
+          "overCap": 703554621,
+          "cuLimited": 0,
+          "byteLimited": 6192341
+        },
+        "leaderLamportsDelta": -709746962,
+        "byteLimitedBlocks": 2,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 100,
+        "cap": 12288,
+        "packed": 428332,
+        "leaderLamports": 17188495175,
+        "packedBytes": 2198700177,
+        "packedCu": 14781042881,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 584,
+          "cuLimited": 0,
+          "byteLimited": 352
+        },
+        "excludedLamports": {
+          "overCap": 57483397,
+          "cuLimited": 0,
+          "byteLimited": 7393175
+        },
+        "leaderLamportsDelta": -64876572,
+        "byteLimitedBlocks": 2,
+        "cuLimitedBlocks": 0
+      }
+    ],
+    "firstSlot": 486317502,
+    "lastSlot": 486320950
+  },
+  "constrained": {
+    "blocks": 9,
+    "rows": 12055,
+    "observedFeeTooLow": 0,
+    "baseline": [
+      {
+        "cap": 8192,
+        "packed": 12055,
+        "leaderLamports": 331064728,
+        "packedBytes": 11216574,
+        "packedCu": 367156802,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        }
+      },
+      {
+        "cap": 12288,
+        "packed": 12055,
+        "leaderLamports": 331064728,
+        "packedBytes": 11216574,
+        "packedCu": 367156802,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "adoption": 10,
+        "cap": 8192,
+        "packed": 12039,
+        "leaderLamports": 330323507,
+        "packedBytes": 15665718,
+        "packedCu": 364090036,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 16,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 741221,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -741221,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 10,
+        "cap": 12288,
+        "packed": 12055,
+        "leaderLamports": 331064728,
+        "packedBytes": 15809308,
+        "packedCu": 367156802,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": 0,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 25,
+        "cap": 8192,
+        "packed": 12020,
+        "leaderLamports": 329323452,
+        "packedBytes": 22375708,
+        "packedCu": 361314043,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 35,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 1741276,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": -1741276,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 25,
+        "cap": 12288,
+        "packed": 12055,
+        "leaderLamports": 331064728,
+        "packedBytes": 22703243,
+        "packedCu": 367156802,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "excludedLamports": {
+          "overCap": 0,
+          "cuLimited": 0,
+          "byteLimited": 0
+        },
+        "leaderLamportsDelta": 0,
+        "byteLimitedBlocks": 0,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 50,
+        "cap": 8192,
+        "packed": 11956,
+        "leaderLamports": 320763054,
+        "packedBytes": 33160552,
+        "packedCu": 352488688,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 70,
+          "cuLimited": 0,
+          "byteLimited": 29
+        },
+        "excludedLamports": {
+          "overCap": 8844881,
+          "cuLimited": 0,
+          "byteLimited": 1456793
+        },
+        "leaderLamportsDelta": -10301674,
+        "byteLimitedBlocks": 1,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 50,
+        "cap": 12288,
+        "packed": 12010,
+        "leaderLamports": 329254042,
+        "packedBytes": 33761438,
+        "packedCu": 362463336,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 2,
+          "cuLimited": 0,
+          "byteLimited": 43
+        },
+        "excludedLamports": {
+          "overCap": 18440,
+          "cuLimited": 0,
+          "byteLimited": 1792246
+        },
+        "leaderLamportsDelta": -1810686,
+        "byteLimitedBlocks": 1,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 100,
+        "cap": 8192,
+        "packed": 10067,
+        "leaderLamports": 255506086,
+        "packedBytes": 46840673,
+        "packedCu": 270165751,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 141,
+          "cuLimited": 0,
+          "byteLimited": 1847
+        },
+        "excludedLamports": {
+          "overCap": 24008105,
+          "cuLimited": 0,
+          "byteLimited": 51550537
+        },
+        "leaderLamportsDelta": -75558642,
+        "byteLimitedBlocks": 6,
+        "cuLimitedBlocks": 0
+      },
+      {
+        "adoption": 100,
+        "cap": 12288,
+        "packed": 10029,
+        "leaderLamports": 276542687,
+        "packedBytes": 47166133,
+        "packedCu": 282850555,
+        "feeTooLow": 0,
+        "excluded": {
+          "overCap": 8,
+          "cuLimited": 0,
+          "byteLimited": 2018
+        },
+        "excludedLamports": {
+          "overCap": 162680,
+          "cuLimited": 0,
+          "byteLimited": 54359361
+        },
+        "leaderLamportsDelta": -54522041,
+        "byteLimitedBlocks": 9,
+        "cuLimitedBlocks": 0
+      }
+    ],
+    "firstSlot": 483196636,
+    "lastSlot": 485956748
+  },
+  "attribution": "Helius JSON-RPC. Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results.",
+  "support": {
+    "providerId": "helius",
+    "serviceId": "wire-pressure",
+    "category": "complimentary",
+    "label": "Infrastructure support",
+    "statement": "Helius provided complimentary infrastructure access for this research.",
+    "disclosure": "Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results."
+  }
+}

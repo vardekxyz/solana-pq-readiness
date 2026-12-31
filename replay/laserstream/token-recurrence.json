@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius LaserStream volume selection and finalized Solana public RPC replay",
+  "scope": "Each window includes ten blocks ranked by direct Token-2022 transaction count and ten distinct workload peers. Counts above 12,288 bytes assume every signer uses ML-DSA-44. Original success predates modeling. Four and seven count overflows only. Tag is the first direct instruction byte, or -1 for empty data.",
+  "priorPairs": [
+    {
+      "top": {
+        "slot": 486446824,
+        "measured": 140,
+        "over12288": 0,
+        "blockhash": "6FE6o9LsU7VSRSG25FXgEeTjyXatMxw4YUSDE3K51hyz"
+      },
+      "peer": {
+        "slot": 486448636,
+        "measured": 101,
+        "over12288": 0,
+        "blockhash": "J1Xc5NPWQoBw8fvoU6xw8XWzayciMFMyQe6BcGXrQ1gV"
+      }
+    },
+    {
+      "top": {
+        "slot": 486445752,
+        "measured": 119,
+        "over12288": 100,
+        "blockhash": "Fum1zDRD1RVzPNJSHrxQ4CpTfe4geaRw8qYASU4qGpib"
+      },
+      "peer": {
+        "slot": 486445965,
+        "measured": 94,
+        "over12288": 0,
+        "blockhash": "2K3YfWmMSF2SWujjp3fcbUq1jJQj6BNAvDGxQ1zFNaRa"
+      }
+    },
+    {
+      "top": {
+        "slot": 486448977,
+        "measured": 117,
+        "over12288": 0,
+        "blockhash": "5kHywF9nHfiv4yTuuKrjitgQ4sbLVThQ8R1TwzDT6XVd"
+      },
+      "peer": {
+        "slot": 486448990,
+        "measured": 88,
+        "over12288": 0,
+        "blockhash": "G54yavfokNcokwrB5p5etwyk6FQVEjk181Jm8Fa9a3gg"
+      }
+    },
+    {
+      "top": {
+        "slot": 486448988,
+        "measured": 117,
+        "over12288": 1,
+        "blockhash": "iGaZjFYFHnn3MuAPJYmvMQmRBb3ZfuZm6DCfdZ4FGWZ"
+      },
+      "peer": {
+        "slot": 486454131,
+        "measured": 86,
+        "over12288": 0,
+        "blockhash": "BQQ1nYGq7PeqSh7bByQimkgWLc6rasykGHFqBBiN2hF"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446540,
+        "measured": 114,
+        "over12288": 0,
+        "blockhash": "9zLZWCgqWSDogcn7NiKukAtRBgtkgGZpkphmCdpBNufF"
+      },
+      "peer": {
+        "slot": 486447978,
+        "measured": 101,
+        "over12288": 8,
+        "blockhash": "H4kiUpzUZw1ypczbZnFPuueXuY8dDHYj65xJ4Awisoto"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446828,
+        "measured": 110,
+        "over12288": 1,
+        "blockhash": "5C3ebLEMV4X3Kfkxgymgwn7tZDS7ryPwvkhiCVtfLgdL"
+      },
+      "peer": {
+        "slot": 486451323,
+        "measured": 95,
+        "over12288": 0,
+        "blockhash": "ABzSFYwnZzLFpTPTX2nmi6NmEsTs9qCCfZF7uZb1iqbb"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446843,
+        "measured": 108,
+        "over12288": 0,
+        "blockhash": "6H4abjQkLBkFJkKJE1cx3xDwzYLrNE27ZrgCsy6qoaiZ"
+      },
+      "peer": {
+        "slot": 486441508,
+        "measured": 82,
+        "over12288": 0,
+        "blockhash": "9DfFp4KCUzhv2Jj4WdFTSyKpXVUqoVxaAZvCYDr4k5a"
+      }
+    },
+    {
+      "top": {
+        "slot": 486447982,
+        "measured": 108,
+        "over12288": 0,
+        "blockhash": "FBL1vUJxJWFgfqN9UvhRyYV3Mqx8m1xyVpqKVdSV7W1C"
+      },
+      "peer": {
+        "slot": 486448643,
+        "measured": 87,
+        "over12288": 1,
+        "blockhash": "FqygKENHCQuLYZvtvf9M1F8taTzH7HayUiE1YTc6Q5LD"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446873,
+        "measured": 103,
+        "over12288": 1,
+        "blockhash": "9u9VEViSXziuWHrMG1eiRm5m7ir6hsWRdvKALTBeqRR6"
+      },
+      "peer": {
+        "slot": 486453336,
+        "measured": 98,
+        "over12288": 1,
+        "blockhash": "7DcuW2NcSpQwbShDfk8xRZjJhN5Lu2sro1VvJ32m5pPk"
+      }
+    },
+    {
+      "top": {
+        "slot": 486447459,
+        "measured": 103,
+        "over12288": 93,
+        "blockhash": "35VVAz15kNA4DM1KUJpxXLu5vxrbxkb4XNguihyKjonQ"
+      },
+      "peer": {
+        "slot": 486451294,
+        "measured": 87,
+        "over12288": 0,
+        "blockhash": "3W4wXyMdgaXBt2rgZWc7nEak9A9qEN3ZgPR5JdPKg1NL"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "top": {
+        "slot": 486456321,
+        "nonVotes": 992,
+        "observedCu": 25949702,
+        "measured": 170,
+        "over12288": 0,
+        "blockhash": "Eap47114dewGst2TKWkfKGHjoeYmp8zsMAHWaea8Zkz1"
+      },
+      "peer": {
+        "slot": 486455843,
+        "nonVotes": 1246,
+        "observedCu": 26655785,
+        "measured": 75,
+        "over12288": 0,
+        "blockhash": "DNz23XfaA7bGDv8V3S5BDwf2wu1G42aUTqrRTs91zgwN"
+      },
+      "distance": 1.467474
+    },
+    {
+      "top": {
+        "slot": 486457891,
+        "nonVotes": 1419,
+        "observedCu": 27446270,
+        "measured": 127,
+        "over12288": 23,
+        "blockhash": "2GYcTsDSrHuQ6PYw1BcXe2ZR4pV1mHF51PaU9uf7BsGe"
+      },
+      "peer": {
+        "slot": 486456323,
+        "nonVotes": 1324,
+        "observedCu": 22997107,
+        "measured": 48,
+        "over12288": 0,
+        "blockhash": "GxpDCEhnpZ1qfPBXHEyAEVYMMZ4DbQo8G2KQUFwvrVvi"
+      },
+      "distance": 1.569599
+    },
+    {
+      "top": {
+        "slot": 486457880,
+        "nonVotes": 1326,
+        "observedCu": 23133812,
+        "measured": 122,
+        "over12288": 48,
+        "blockhash": "8BKATxfqL3o6v86pWxAKYb6ig9CNLfdtXUybNTw2q5jG"
+      },
+      "peer": {
+        "slot": 486457904,
+        "nonVotes": 1020,
+        "observedCu": 23317869,
+        "measured": 61,
+        "over12288": 41,
+        "blockhash": "C8ZF8LfpyAcZxPFhxRbVoRJpne9nGoFhnBhXtP4LdqPc"
+      },
+      "distance": 1.433677
+    },
+    {
+      "top": {
+        "slot": 486457950,
+        "nonVotes": 622,
+        "observedCu": 14790038,
+        "measured": 104,
+        "over12288": 0,
+        "blockhash": "2cnmapJdfeDZCxkJdGShUiQAgnrnoJ5FNjQZezYuFS41"
+      },
+      "peer": {
+        "slot": 486457648,
+        "nonVotes": 610,
+        "observedCu": 15591259,
+        "measured": 77,
+        "over12288": 68,
+        "blockhash": "3YUbeStWcaxHHXwKLEzo4jxXggxMaQNmLJGS7vFjm7Ui"
+      },
+      "distance": 0.464801
+    },
+    {
+      "top": {
+        "slot": 486455360,
+        "nonVotes": 890,
+        "observedCu": 15295800,
+        "measured": 103,
+        "over12288": 0,
+        "blockhash": "7ABknM66SDzhuFd2fvQRpZ5BJLhZFTawMNz9FNo4bBWw"
+      },
+      "peer": {
+        "slot": 486455351,
+        "nonVotes": 823,
+        "observedCu": 15087976,
+        "measured": 76,
+        "over12288": 1,
+        "blockhash": "8t9YeFFF6j35ANKEYyi1xmEWetRxCK8ZyamdhTuLewnb"
+      },
+      "distance": 0.525433
+    },
+    {
+      "top": {
+        "slot": 486457885,
+        "nonVotes": 864,
+        "observedCu": 20819228,
+        "measured": 100,
+        "over12288": 14,
+        "blockhash": "Fmv7MvSugb2KAESCogFJQwB21Z73TyJtESejCLZ4Z11r"
+      },
+      "peer": {
+        "slot": 486457878,
+        "nonVotes": 810,
+        "observedCu": 22046606,
+        "measured": 67,
+        "over12288": 4,
+        "blockhash": "58thH89ZAng2PeZuzxdxssaRqxZmXFLuwUtYms2CFcgR"
+      },
+      "distance": 0.635804
+    },
+    {
+      "top": {
+        "slot": 486455353,
+        "nonVotes": 578,
+        "observedCu": 15140350,
+        "measured": 95,
+        "over12288": 1,
+        "blockhash": "DRbsgNNbqre95YXHEGFQAu8wDy7mwoqqWBecpQh9YJN4"
+      },
+      "peer": {
+        "slot": 486455270,
+        "nonVotes": 625,
+        "observedCu": 15619337,
+        "measured": 58,
+        "over12288": 0,
+        "blockhash": "516sjyjLq9dSKLs6w3UcsP2o2zVjnCNjCHxnx3tuP6mw"
+      },
+      "distance": 0.748812
+    },
+    {
+      "top": {
+        "slot": 486457696,
+        "nonVotes": 1181,
+        "observedCu": 26374688,
+        "measured": 89,
+        "over12288": 72,
+        "blockhash": "3nuF9HVE6yKNuTydYmV2md47EnZwCsyj8NPeFtam5Abj"
+      },
+      "peer": {
+        "slot": 486456444,
+        "nonVotes": 1104,
+        "observedCu": 24519065,
+        "measured": 39,
+        "over12288": 0,
+        "blockhash": "7Xi4yLfTLYaBt5nibGUnDv3QXb4PRgpWecT7hyQt23Mp"
+      },
+      "distance": 1.244433
+    },
+    {
+      "top": {
+        "slot": 486457887,
+        "nonVotes": 1111,
+        "observedCu": 24453247,
+        "measured": 85,
+        "over12288": 17,
+        "blockhash": "Awc2LaGMFxuDmBT4MQtvBwTfgqRBWZ1J6M37ACmpxYbu"
+      },
+      "peer": {
+        "slot": 486456364,
+        "nonVotes": 905,
+        "observedCu": 20365027,
+        "measured": 73,
+        "over12288": 0,
+        "blockhash": "92GvpEQaXC7fJDmEAf8FCuRtmrLZhtLs2RPon4GnSCmS"
+      },
+      "distance": 1.194164
+    },
+    {
+      "top": {
+        "slot": 486457852,
+        "nonVotes": 995,
+        "observedCu": 19547047,
+        "measured": 84,
+        "over12288": 61,
+        "blockhash": "EzFjKjhCFVzSUN1zr89fM5EgErq3jHpZ1sZjBQtawnNC"
+      },
+      "peer": {
+        "slot": 486457908,
+        "nonVotes": 1001,
+        "observedCu": 20135388,
+        "measured": 42,
+        "over12288": 15,
+        "blockhash": "7cAHFsmDUTmvZCVnKgQ5kF6QrTzqWbBUpZxdy36N6D4y"
+      },
+      "distance": 0.938918
+    }
+  ],
+  "earlier": {
+    "firstSlot": 486440000,
+    "lastSlot": 486454999,
+    "top": {
+      "measured": 1139,
+      "over12288": 196,
+      "successful": 733,
+      "successfulOver12288": 196,
+      "bySigner": [
+        {
+          "signers": 1,
+          "measured": 936,
+          "over12288": 0,
+          "successful": 530,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 2,
+          "measured": 7,
+          "over12288": 0,
+          "successful": 7,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 3,
+          "measured": 4,
+          "over12288": 4,
+          "successful": 4,
+          "successfulOver12288": 4
+        },
+        {
+          "signers": 4,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 5,
+          "measured": 1,
+          "over12288": 1,
+          "successful": 1,
+          "successfulOver12288": 1
+        },
+        {
+          "signers": 6,
+          "measured": 1,
+          "over12288": 1,
+          "successful": 1,
+          "successfulOver12288": 1
+        },
+        {
+          "signers": 7,
+          "measured": 190,
+          "over12288": 190,
+          "successful": 190,
+          "successfulOver12288": 190
+        }
+      ],
+      "four": {
+        "count": 0,
+        "blocks": 0,
+        "largestTwo": 0,
+        "slots": [],
+        "firstDirectTag": []
+      },
+      "seven": {
+        "count": 190,
+        "blocks": 2,
+        "largestTwo": 190,
+        "slots": [
+          {
+            "slot": 486445752,
+            "count": 98
+          },
+          {
+            "slot": 486447459,
+            "count": 92
+          }
+        ],
+        "firstDirectTag": [
+          {
+            "tag": 8,
+            "count": 98,
+            "successful": 98
+          },
+          {
+            "tag": 9,
+            "count": 92,
+            "successful": 92
+          }
+        ]
+      }
+    },
+    "peer": {
+      "measured": 919,
+      "over12288": 10,
+      "successful": 367,
+      "successfulOver12288": 10,
+      "bySigner": [
+        {
+          "signers": 1,
+          "measured": 902,
+          "over12288": 0,
+          "successful": 350,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 2,
+          "measured": 5,
+          "over12288": 0,
+          "successful": 5,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 3,
+          "measured": 4,
+          "over12288": 2,
+          "successful": 4,
+          "successfulOver12288": 2
+        },
+        {
+          "signers": 4,
+          "measured": 8,
+          "over12288": 8,
+          "successful": 8,
+          "successfulOver12288": 8
+        },
+        {
+          "signers": 5,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 6,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 7,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        }
+      ],
+      "four": {
+        "count": 8,
+        "blocks": 1,
+        "largestTwo": 8,
+        "slots": [
+          {
+            "slot": 486447978,
+            "count": 8
+          }
+        ],
+        "firstDirectTag": [
+          {
+            "tag": 15,
+            "count": 8,
+            "successful": 8
+          }
+        ]
+      },
+      "seven": {
+        "count": 0,
+        "blocks": 0,
+        "largestTwo": 0,
+        "slots": [],
+        "firstDirectTag": []
+      }
+    }
+  },
+  "later": {
+    "firstSlot": 486455000,
+    "lastSlot": 486457999,
+    "top": {
+      "measured": 1079,
+      "over12288": 236,
+      "successful": 349,
+      "successfulOver12288": 236,
+      "bySigner": [
+        {
+          "signers": 1,
+          "measured": 829,
+          "over12288": 0,
+          "successful": 99,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 2,
+          "measured": 7,
+          "over12288": 0,
+          "successful": 7,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 3,
+          "measured": 11,
+          "over12288": 4,
+          "successful": 11,
+          "successfulOver12288": 4
+        },
+        {
+          "signers": 4,
+          "measured": 232,
+          "over12288": 232,
+          "successful": 232,
+          "successfulOver12288": 232
+        },
+        {
+          "signers": 5,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 6,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 7,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        }
+      ],
+      "four": {
+        "count": 232,
+        "blocks": 6,
+        "largestTwo": 132,
+        "slots": [
+          {
+            "slot": 486457696,
+            "count": 71
+          },
+          {
+            "slot": 486457852,
+            "count": 61
+          },
+          {
+            "slot": 486457880,
+            "count": 47
+          },
+          {
+            "slot": 486457891,
+            "count": 23
+          },
+          {
+            "slot": 486457887,
+            "count": 17
+          },
+          {
+            "slot": 486457885,
+            "count": 13
+          }
+        ],
+        "firstDirectTag": [
+          {
+            "tag": 8,
+            "count": 220,
+            "successful": 220
+          },
+          {
+            "tag": 15,
+            "count": 12,
+            "successful": 12
+          }
+        ]
+      },
+      "seven": {
+        "count": 0,
+        "blocks": 0,
+        "largestTwo": 0,
+        "slots": [],
+        "firstDirectTag": []
+      }
+    },
+    "peer": {
+      "measured": 616,
+      "over12288": 129,
+      "successful": 284,
+      "successfulOver12288": 125,
+      "bySigner": [
+        {
+          "signers": 1,
+          "measured": 471,
+          "over12288": 0,
+          "successful": 143,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 2,
+          "measured": 10,
+          "over12288": 0,
+          "successful": 10,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 3,
+          "measured": 11,
+          "over12288": 5,
+          "successful": 7,
+          "successfulOver12288": 1
+        },
+        {
+          "signers": 4,
+          "measured": 123,
+          "over12288": 123,
+          "successful": 123,
+          "successfulOver12288": 123
+        },
+        {
+          "signers": 5,
+          "measured": 1,
+          "over12288": 1,
+          "successful": 1,
+          "successfulOver12288": 1
+        },
+        {
+          "signers": 6,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        },
+        {
+          "signers": 7,
+          "measured": 0,
+          "over12288": 0,
+          "successful": 0,
+          "successfulOver12288": 0
+        }
+      ],
+      "four": {
+        "count": 123,
+        "blocks": 3,
+        "largestTwo": 108,
+        "slots": [
+          {
+            "slot": 486457648,
+            "count": 67
+          },
+          {
+            "slot": 486457904,
+            "count": 41
+          },
+          {
+            "slot": 486457908,
+            "count": 15
+          }
+        ],
+        "firstDirectTag": [
+          {
+            "tag": 8,
+            "count": 123,
+            "successful": 123
+          }
+        ]
+      },
+      "seven": {
+        "count": 0,
+        "blocks": 0,
+        "largestTwo": 0,
+        "slots": [],
+        "firstDirectTag": []
+      }
+    }
+  }
+}

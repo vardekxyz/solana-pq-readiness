@@ -1,0 +1,30 @@
+{
+  "firedancer": {
+    "package": "Firedancer",
+    "version": "26.12.2",
+    "repo": "firedancer-io/firedancer",
+    "commit": "afdbf90cb074df301550fed6f7a5c9d543d8d76c"
+  },
+  "harmonic-samba": {
+    "package": "Harmonic Firedancer",
+    "version": "26.11.5",
+    "repo": "harmonic/samba",
+    "commit": "8c49d3d0e6a383f83d70adaddf593c848e56ef43"
+  },
+  "firebam": {
+    "package": "FireBAM",
+    "version": "26.12.1",
+    "repo": "jito-foundation/firebam",
+    "commit": "8d371ad5367815a2487475ebbe01119fdce7e8a1"
+  },
+  "ledger": {
+    "package": "Ledger Solana app",
+    "version": "1.18.1",
+    "repo": "LedgerHQ/app-solana",
+    "commit": "b53591062dca08c5440f59d978da44f69291a982"
+  },
+  "ledger-sdk": {
+    "repo": "LedgerHQ/ledger-secure-sdk",
+    "commit": "a4e2abd33bebc6c7344f96c51f8b66368c4d2233"
+  }
+}

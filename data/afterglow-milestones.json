@@ -1,0 +1,10 @@
+[
+  {
+    "id": "mainnet-program",
+    "at": "2026-12-30T08:11:28Z",
+    "slot": 487722936,
+    "signature": "3K1t8vksYG2fD6RvAn3fE14ptzSxgpBKuHRS3hLbYkDN5EmsoCJykAepxKVr9Acs9gLkYd6tJSQS2qtL9vBRUhAc",
+    "title": "Afterglow · program deployed on mainnet",
+    "detail": "Blueshift’s Falcon-512 checkpoint program is onchain, with no external audit. Deployment alone does not mean that validators use it."
+  }
+]

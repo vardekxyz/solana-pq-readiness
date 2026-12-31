@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "source": "Pinned forty-block Token-2022 recurrence replay",
+  "scope": "Only modeled all-PQ overflows above 12 KiB. Signed authority positions in direct Burn, CloseAccount and BurnChecked instructions count once per signer per transaction. Other layouts are unclassified. Capacity arrays count transactions by maximum PQ signer count (array index), preserving message bytes and all remaining Ed25519 signatures.",
+  "total": {
+    "transactions": 571,
+    "successful": 567,
+    "withLayout": 567,
+    "payerInAuthorityPosition": 124,
+    "allNonPayersInAuthorityPosition": 539,
+    "nonPayerSlots": 2272,
+    "nonPayerAuthoritySlots": 2236,
+    "capacity8": [
+      0,
+      549,
+      22
+    ],
+    "capacity12": [
+      0,
+      0,
+      15,
+      556
+    ]
+  },
+  "earlier": {
+    "top": {
+      "transactions": 196,
+      "successful": 196,
+      "withLayout": 196,
+      "payerInAuthorityPosition": 97,
+      "allNonPayersInAuthorityPosition": 192,
+      "nonPayerSlots": 1157,
+      "nonPayerAuthoritySlots": 1153,
+      "capacity8": [
+        0,
+        195,
+        1
+      ],
+      "capacity12": [
+        0,
+        0,
+        4,
+        192
+      ]
+    },
+    "peer": {
+      "transactions": 10,
+      "successful": 10,
+      "withLayout": 10,
+      "payerInAuthorityPosition": 10,
+      "allNonPayersInAuthorityPosition": 8,
+      "nonPayerSlots": 28,
+      "nonPayerAuthoritySlots": 26,
+      "capacity8": [
+        0,
+        2,
+        8
+      ],
+      "capacity12": [
+        0,
+        0,
+        2,
+        8
+      ]
+    },
+    "bySigners": {
+      "3": {
+        "transactions": 6,
+        "successful": 6,
+        "withLayout": 6,
+        "payerInAuthorityPosition": 6,
+        "allNonPayersInAuthorityPosition": 0,
+        "nonPayerSlots": 12,
+        "nonPayerAuthoritySlots": 6,
+        "capacity8": [
+          0,
+          6,
+          0
+        ],
+        "capacity12": [
+          0,
+          0,
+          6,
+          0
+        ]
+      },
+      "4": {
+        "transactions": 8,
+        "successful": 8,
+        "withLayout": 8,
+        "payerInAuthorityPosition": 8,
+        "allNonPayersInAuthorityPosition": 8,
+        "nonPayerSlots": 24,
+        "nonPayerAuthoritySlots": 24,
+        "capacity8": [
+          0,
+          0,
+          8
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          8
+        ]
+      },
+      "5": {
+        "transactions": 1,
+        "successful": 1,
+        "withLayout": 1,
+        "payerInAuthorityPosition": 0,
+        "allNonPayersInAuthorityPosition": 1,
+        "nonPayerSlots": 4,
+        "nonPayerAuthoritySlots": 4,
+        "capacity8": [
+          0,
+          0,
+          1
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "6": {
+        "transactions": 1,
+        "successful": 1,
+        "withLayout": 1,
+        "payerInAuthorityPosition": 1,
+        "allNonPayersInAuthorityPosition": 1,
+        "nonPayerSlots": 5,
+        "nonPayerAuthoritySlots": 5,
+        "capacity8": [
+          0,
+          1,
+          0
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "7": {
+        "transactions": 190,
+        "successful": 190,
+        "withLayout": 190,
+        "payerInAuthorityPosition": 92,
+        "allNonPayersInAuthorityPosition": 190,
+        "nonPayerSlots": 1140,
+        "nonPayerAuthoritySlots": 1140,
+        "capacity8": [
+          0,
+          190,
+          0
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          190
+        ]
+      }
+    }
+  },
+  "later": {
+    "top": {
+      "transactions": 236,
+      "successful": 236,
+      "withLayout": 236,
+      "payerInAuthorityPosition": 16,
+      "allNonPayersInAuthorityPosition": 226,
+      "nonPayerSlots": 704,
+      "nonPayerAuthoritySlots": 694,
+      "capacity8": [
+        0,
+        224,
+        12
+      ],
+      "capacity12": [
+        0,
+        0,
+        4,
+        232
+      ]
+    },
+    "peer": {
+      "transactions": 129,
+      "successful": 125,
+      "withLayout": 125,
+      "payerInAuthorityPosition": 1,
+      "allNonPayersInAuthorityPosition": 113,
+      "nonPayerSlots": 383,
+      "nonPayerAuthoritySlots": 363,
+      "capacity8": [
+        0,
+        128,
+        1
+      ],
+      "capacity12": [
+        0,
+        0,
+        5,
+        124
+      ]
+    },
+    "bySigners": {
+      "3": {
+        "transactions": 9,
+        "successful": 5,
+        "withLayout": 5,
+        "payerInAuthorityPosition": 5,
+        "allNonPayersInAuthorityPosition": 0,
+        "nonPayerSlots": 18,
+        "nonPayerAuthoritySlots": 5,
+        "capacity8": [
+          0,
+          9,
+          0
+        ],
+        "capacity12": [
+          0,
+          0,
+          9,
+          0
+        ]
+      },
+      "4": {
+        "transactions": 355,
+        "successful": 355,
+        "withLayout": 355,
+        "payerInAuthorityPosition": 12,
+        "allNonPayersInAuthorityPosition": 338,
+        "nonPayerSlots": 1065,
+        "nonPayerAuthoritySlots": 1048,
+        "capacity8": [
+          0,
+          343,
+          12
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          355
+        ]
+      },
+      "5": {
+        "transactions": 1,
+        "successful": 1,
+        "withLayout": 1,
+        "payerInAuthorityPosition": 0,
+        "allNonPayersInAuthorityPosition": 1,
+        "nonPayerSlots": 4,
+        "nonPayerAuthoritySlots": 4,
+        "capacity8": [
+          0,
+          0,
+          1
+        ],
+        "capacity12": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

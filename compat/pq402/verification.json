@@ -1,0 +1,62 @@
+{
+  "project": "pq402/pq402",
+  "package": "@pq402xyz/sdk",
+  "version": "0.11.1",
+  "integrity": "sha512-Rqbeu7AmxVGXuAvso94ArGyMiCxHfVyJBccIkKHkZ8eJzIhpdrpk4QxrCTTCecgtm2OTy5oR844zZgY8qbJeCA==",
+  "inputs_sha256": {
+    "package.json": "336e3d5c0a6a9061b77464f54243bb69539030d4725c3328f77c5131d47224de",
+    "package-lock.json": "2cdf3d3762b67d6d2a046273df94c646c4315c932306697280a890463fd8aff7",
+    "verify.mjs": "b1aa970df5108de1ffb366d60a2b6b9c29e8c4fd746eee526054310602640ffa",
+    "project.mjs": "1a649d3fdff0b32738a743643d9523b41c66b660dca633e5a4206f9a894452f1",
+    "run.mjs": "1152ccd52fb5c4a856b4d25eae19ebfefec15b28e692cc8cefce93b612fcb81b",
+    "codec.mjs": "c33cb6fda348ba27831b024b259083ec98fd441ae67eee5bfcac1a0451e4c2c0",
+    "pq-vectors.json": "cc5f766b5a1432b82c18b50c4206ba2fa868692c2d8603ba90824269a85da0a4"
+  },
+  "operation": "verification_only",
+  "scored": false,
+  "report": {
+    "tested": 6,
+    "passed": 5,
+    "positive_passed": 2,
+    "negative_rejected": 3,
+    "outcomes": [
+      {
+        "vector": "mldsa44_single_v2",
+        "expected": "verify",
+        "result": "verified",
+        "bytes": 3902
+      },
+      {
+        "vector": "mldsa44_two_signer_12kib",
+        "expected": "verify",
+        "result": "error",
+        "bytes": 8730,
+        "error": "Transaction is 8730 bytes; the TxV2 cap is 8192"
+      },
+      {
+        "vector": "mixed_ed25519_mldsa44_v2",
+        "expected": "verify",
+        "result": "verified",
+        "bytes": 4017
+      },
+      {
+        "vector": "mldsa44_forged_signature",
+        "expected": "reject",
+        "result": "rejected",
+        "bytes": 3902
+      },
+      {
+        "vector": "mldsa44_tampered_message",
+        "expected": "reject",
+        "result": "rejected",
+        "bytes": 3902
+      },
+      {
+        "vector": "mldsa44_wrong_pubkey",
+        "expected": "reject",
+        "result": "rejected",
+        "bytes": 3902
+      }
+    ]
+  }
+}

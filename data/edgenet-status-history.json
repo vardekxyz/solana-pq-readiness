@@ -1,0 +1,101 @@
+{
+  "endpoint": "https://edgenet.solana.com",
+  "checkedAt": "2026-12-29T22:07:38.904Z",
+  "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+  "slot": 1513253,
+  "blockhash": "8LpKjV6pXTte9S8ngDFFVYxmeesrCKokcMXe45mc659U",
+  "transactions": [
+    {
+      "index": 0,
+      "bytes": 4126,
+      "validTypedSignatures": true,
+      "txidLookup": "returned"
+    },
+    {
+      "index": 1,
+      "bytes": 4091,
+      "validTypedSignatures": true,
+      "txidLookup": "returned"
+    },
+    {
+      "index": 2,
+      "bytes": 4091,
+      "validTypedSignatures": true,
+      "txidLookup": "returned"
+    }
+  ],
+  "displaySignatureLookup": {
+    "rejectedWrongSize": 3,
+    "accepted": 0,
+    "otherError": 0
+  },
+  "statusHistory": {
+    "default": [
+      {
+        "index": 0,
+        "status": "missing"
+      },
+      {
+        "index": 1,
+        "status": "missing"
+      },
+      {
+        "index": 2,
+        "status": "missing"
+      }
+    ],
+    "historical": [
+      {
+        "index": 0,
+        "status": "finalized"
+      },
+      {
+        "index": 1,
+        "status": "finalized"
+      },
+      {
+        "index": 2,
+        "status": "finalized"
+      }
+    ]
+  },
+  "kitIndividual": {
+    "version": "8.7.0-experimental-20261222145545",
+    "matchedIds": 3,
+    "results": [
+      {
+        "index": 0,
+        "default": {
+          "contextSlot": 2848286,
+          "status": "missing"
+        },
+        "historical": {
+          "contextSlot": 2848287,
+          "status": "finalized"
+        }
+      },
+      {
+        "index": 1,
+        "default": {
+          "contextSlot": 2848287,
+          "status": "missing"
+        },
+        "historical": {
+          "contextSlot": 2848287,
+          "status": "finalized"
+        }
+      },
+      {
+        "index": 2,
+        "default": {
+          "contextSlot": 2848287,
+          "status": "missing"
+        },
+        "historical": {
+          "contextSlot": 2848287,
+          "status": "finalized"
+        }
+      }
+    ]
+  }
+}

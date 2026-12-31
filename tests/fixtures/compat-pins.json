@@ -1,0 +1,28 @@
+{
+  "differentCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "badCommits": [
+    null,
+    42,
+    ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+    "main",
+    "afdbf90c",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "gaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "badParsers": [
+    { "package": "FireBAM" },
+    { "repo": "jito-foundation/firebam" },
+    { "version": "latest" },
+    { "version": 26 },
+    { "extra": true }
+  ],
+  "badUntested": [
+    { "reason": " " },
+    { "reason": "\u0085" },
+    { "reason": "\ufeff" },
+    { "label": 3 },
+    { "library": null },
+    { "library": { "package": "sdk", "version": "1" } }
+  ]
+}

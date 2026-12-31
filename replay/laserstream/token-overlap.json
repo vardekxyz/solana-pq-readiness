@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected Token-2022 transactions modeled above 12 KiB. Each contiguous group retains the payer and referenced signers as ML-DSA-44. Forced overlap means every signature-feasible partition repeats a declared writable non-signer account index across groups. For forced cases we separately test whether repeated mint positions in direct Token-2022 Burn or BurnChecked layouts suffice to force overlap. Originally successful refers to the observed transaction. No inference about actual writes, independence, execution or full message fit.",
+  "forcedCases": {
+    "earlier": {
+      "eightKiB": {
+        "oneMintSufficient": 107,
+        "multipleMintsNeeded": 0,
+        "other": 0,
+        "originallySuccessful": 107
+      },
+      "twelveKiB": {
+        "oneMintSufficient": 107,
+        "multipleMintsNeeded": 0,
+        "other": 0,
+        "originallySuccessful": 107
+      }
+    },
+    "later": {
+      "eightKiB": {
+        "oneMintSufficient": 316,
+        "multipleMintsNeeded": 0,
+        "other": 0,
+        "originallySuccessful": 316
+      },
+      "twelveKiB": {
+        "oneMintSufficient": 139,
+        "multipleMintsNeeded": 22,
+        "other": 0,
+        "originallySuccessful": 161
+      }
+    }
+  },
+  "earlier": {
+    "eightKiB": {
+      "instructionTooLarge": 6,
+      "singleGroup": 0,
+      "forcedOverlap": 107,
+      "avoidable": 93
+    },
+    "twelveKiB": {
+      "instructionTooLarge": 0,
+      "singleGroup": 6,
+      "forcedOverlap": 107,
+      "avoidable": 93
+    }
+  },
+  "later": {
+    "eightKiB": {
+      "instructionTooLarge": 9,
+      "singleGroup": 0,
+      "forcedOverlap": 316,
+      "avoidable": 40
+    },
+    "twelveKiB": {
+      "instructionTooLarge": 0,
+      "singleGroup": 9,
+      "forcedOverlap": 161,
+      "avoidable": 195
+    }
+  }
+}

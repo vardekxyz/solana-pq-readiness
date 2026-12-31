@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "scope": "Full conversion. Groups indicate which wire caps saw modeled block byte exclusions. Packed delta is 12 KiB minus 8 KiB. No inference about observed leader behavior.",
+  "samples": [
+    {
+      "start": "2026-12-26T19:53:00Z",
+      "end": "2026-12-26T23:53:00Z",
+      "groups": {
+        "neither": {
+          "blocks": 66361,
+          "more": 66317,
+          "tied": 44,
+          "fewer": 0,
+          "eligibleGain": 638559,
+          "packedDelta": 638559,
+          "byteLimited8": 0,
+          "byteLimited12": 0,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "only8": {
+          "blocks": 0,
+          "more": 0,
+          "tied": 0,
+          "fewer": 0,
+          "eligibleGain": 0,
+          "packedDelta": 0,
+          "byteLimited8": 0,
+          "byteLimited12": 0,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "only12": {
+          "blocks": 34,
+          "more": 20,
+          "tied": 1,
+          "fewer": 13,
+          "eligibleGain": 1206,
+          "packedDelta": 400,
+          "byteLimited8": 0,
+          "byteLimited12": 806,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "both": {
+          "blocks": 156,
+          "more": 0,
+          "tied": 3,
+          "fewer": 153,
+          "eligibleGain": 2074,
+          "packedDelta": -1458,
+          "byteLimited8": 20400,
+          "byteLimited12": 23932,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        }
+      }
+    },
+    {
+      "start": "2026-12-26T23:53:00Z",
+      "end": "2026-12-27T03:53:00Z",
+      "groups": {
+        "neither": {
+          "blocks": 66435,
+          "more": 66391,
+          "tied": 44,
+          "fewer": 0,
+          "eligibleGain": 610057,
+          "packedDelta": 610057,
+          "byteLimited8": 0,
+          "byteLimited12": 0,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "only8": {
+          "blocks": 0,
+          "more": 0,
+          "tied": 0,
+          "fewer": 0,
+          "eligibleGain": 0,
+          "packedDelta": 0,
+          "byteLimited8": 0,
+          "byteLimited12": 0,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "only12": {
+          "blocks": 28,
+          "more": 15,
+          "tied": 0,
+          "fewer": 13,
+          "eligibleGain": 724,
+          "packedDelta": 211,
+          "byteLimited8": 0,
+          "byteLimited12": 513,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        "both": {
+          "blocks": 118,
+          "more": 0,
+          "tied": 1,
+          "fewer": 117,
+          "eligibleGain": 1785,
+          "packedDelta": -1351,
+          "byteLimited8": 15653,
+          "byteLimited12": 18789,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        }
+      }
+    }
+  ]
+}

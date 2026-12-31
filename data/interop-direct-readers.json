@@ -1,0 +1,1407 @@
+{
+  "observedAt": "2026-12-28",
+  "href": "/interop/#direct-readers",
+  "fixtures": {
+    "legacy": 215,
+    "v0": 599,
+    "v1": 1019,
+    "v2-3898": 3898,
+    "v2-3906": 3906,
+    "v2-4013": 4013,
+    "v2-8192": 8192
+  },
+  "isolated": [
+    {
+      "project": "allbridge-io/allbridge-core-js-sdk",
+      "revision": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+      "checks": [
+        {
+          "scope": "Jupiter swap reply, inert quote and response",
+          "source": [
+            {"path": "src/services/bridge/sol/jupiter-service.ts", "start": 190, "end": 252}
+          ],
+          "limitations": "Isolated Jupiter response. Inert quote and response only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "anagrambuild/swig-ts",
+      "revision": "5ca5557244c858245f247b49ffe4a0a9b3a0943d",
+      "checks": [
+        {
+          "scope": "Paymaster fee payer predicate",
+          "source": [
+            {"path": "packages/paymaster/core/src/helpers.ts", "start": 6, "end": 36}
+          ],
+          "limitations": "Fee payer predicate only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "BitGo/BitGoWASM",
+      "revision": "b5fcfd626ae203646da588fcd312ff39e2a79d21",
+      "checks": [
+        {
+          "scope": "Native from_bytes function",
+          "source": [
+            {"path": "packages/wasm-solana/src/versioned.rs", "start": 118, "end": 125}
+          ],
+          "limitations": "The native Rust body was isolated with an error adapter. The WASM bridge was outside scope.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "blockworks-foundation/mango-v4",
+      "revision": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "checks": [
+        {
+          "scope": "Historical Jupiter response, no lookup service",
+          "source": [
+            {"path": "ts/client/src/router.ts", "start": 342, "end": 366}
+          ],
+          "limitations": "V0 lookup data missing after decode. Retired Jupiter response.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Crossmint/crossmint-sdk",
+      "revision": "849a215ab0f50ab4d59d35eba9c4e91a67046212",
+      "checks": [
+        {
+          "scope": "External wallet input with identity callback, no signing",
+          "source": [
+            {"path": "packages/wallets/src/signers/solana-external-wallet.ts", "start": 31, "end": 51}
+          ],
+          "limitations": "The identity callback returned each legacy and v0 control unchanged. The external wallet method returned only the control's existing signature.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "debridge-finance/solana-tx-parser-public",
+      "revision": "d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d",
+      "checks": [
+        {
+          "scope": "Transaction dump, stop at instruction parser",
+          "source": [
+            {"path": "src/parsers.ts", "start": 299, "end": 326}
+          ],
+          "limitations": "V0 lookup data missing after decode. Instruction parsing stubbed.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Ellipsis-Labs/rise-public",
+      "revision": "e181622f568c444ada2d2db217fa0ef49baddb6c",
+      "checks": [
+        {
+          "scope": "Swap validator, controls are not Phoenix swaps",
+          "source": [
+            {"path": "ts/src/api/collateral/swapPlan.ts", "start": 421, "end": 675}
+          ],
+          "limitations": "Control wires decode but are not Phoenix swaps. Policy rejects controls.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "helius-labs/atlas-priority-fee-estimator",
+      "revision": "d15db477f400cc7e295837e13e50d785ea3c7965",
+      "checks": [
+        {
+          "scope": "Base64 decode_and_deserialize function",
+          "source": [
+            {"path": "src/solana/solana_rpc.rs", "start": 13, "end": 48}
+          ],
+          "limitations": "The decoder was isolated with error adapters. No estimator service was exercised.",
+          "size": "5,464 Base64 characters",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Jac0xb/lighthouse",
+      "revision": "9590da87a77f0f32091b6e5bf10d257d2f1d236f",
+      "checks": [
+        {
+          "scope": "Transaction decode and write",
+          "source": [
+            {"path": "clients/rust/src/transaction.rs", "start": 129, "end": 174}
+          ],
+          "limitations": "The locked Rust client decoded and checked the controls before canonical re-encoding.",
+          "size": "4,096 decoded bytes",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "jup-ag/cli",
+      "revision": "67783e135833aee3a38af6a9e60a8d561bf15a37",
+      "checks": [
+        {
+          "scope": "CLI input, inert identity instead of partial signing",
+          "source": [
+            {"path": "src/lib/Signer.ts", "start": 93, "end": 103}
+          ],
+          "limitations": "The CLI input method returned both legacy and v0 controls through a callback that returned its input. A codec re-encoded the controls. No signatures were created.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "jup-ag/plugin",
+      "revision": "fa6f76813817f031af61c60319f43695a9d7abcc",
+      "checks": [
+        {
+          "scope": "Ultra hook, stop at inert callback before submission",
+          "source": [
+            {"path": "src/queries/useUltraSwapMutation.ts", "start": 34, "end": 154}
+          ],
+          "limitations": "Control stops before signing. V2 fails signature count in decoder.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "lazor-kit/lazor-kit",
+      "revision": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+      "checks": [
+        {
+          "scope": "Complete legacy/v0 adapter handler, inert callback stops before send",
+          "source": [
+            {"path": "packages/react/core/adapter/standard.ts", "start": 117, "end": 125}
+          ],
+          "limitations": "Only legacy/v0 advertised. Controlled stop before send.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched. Caller stopped", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "lazor-kit/lazorkit-protocol",
+      "revision": "78c85f397beaccdb0b2f0d3441972ca499b4722d",
+      "checks": [
+        {
+          "scope": "Relayer params parser, V1 enabled, no policy or signing",
+          "source": [
+            {"path": "deploy/relayer/src/server.mjs", "start": 210, "end": 236},
+            {"path": "deploy/relayer/src/txv1.mjs", "start": 27, "end": 27},
+            {"path": "deploy/relayer/src/txv1.mjs", "start": 45, "end": 47}
+          ],
+          "limitations": "V1 enabled, parameter parser only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "LedgerHQ/device-sdk-ts",
+      "revision": "075877e4cad6851417503d533c7643359ecd03cb",
+      "checks": [
+        {
+          "scope": "Ledger crafter full transaction or bare message",
+          "source": [
+            {"path": "packages/tools/solana-tools/src/internal/services/crafter/deserialize.ts", "start": 3, "end": 87}
+          ],
+          "limitations": "Crafter transaction or message reader. Base64 conversion adapted.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "lifinance/sdk",
+      "revision": "5c3823be2ad349f27dc52d501e05dab63f835a2f",
+      "checks": [
+        {
+          "scope": "Stored transaction resume helper",
+          "source": [
+            {"path": "packages/sdk-provider-solana/src/utils/storedTransactions.ts", "start": 46, "end": 88},
+            {"path": "packages/sdk-provider-solana/src/utils/base64ToUint8Array.ts", "start": 1, "end": 9}
+          ],
+          "limitations": "Stored single transaction. No wallet or broadcast.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "magicblock-labs/magicblock-validator",
+      "revision": "cde1a80e99d300dd06f869332312f35864ecd5bb",
+      "checks": [
+        {
+          "scope": "Retained-engine byte helper",
+          "source": [
+            {"path": "aperture/src/transaction.rs", "start": 102, "end": 114}
+          ],
+          "limitations": "The complete helper used the pinned fork framing and constructor. No validator or RPC submission was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "MetaMask/internal-snaps",
+      "revision": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+      "checks": [
+        {
+          "scope": "Snap base64 helper only",
+          "source": [
+            {"path": "packages/solana-wallet-snap/src/core/sdk-extensions/codecs.ts", "start": 101, "end": 104}
+          ],
+          "limitations": "The Base64 helper was isolated. The Yarn archive checksum was unverified.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "okx/go-wallet-sdk",
+      "revision": "89c5153f4669b0d81658b37bae902b62d495d574",
+      "checks": [
+        {
+          "scope": "Go transaction decoder and writer",
+          "source": [
+            {"path": "coins/solana/base/transaction.go", "start": 209, "end": 209}
+          ],
+          "limitations": "Both controls decoded. The v0 writer returned different bytes.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Write changed bytes"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "OneKeyHQ/app-monorepo",
+      "revision": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+      "checks": [
+        {
+          "scope": "Native parser",
+          "source": [
+            {"path": "packages/core/src/chains/sol/sdkSol/parse.ts", "start": 6, "end": 28}
+          ],
+          "limitations": "The Yarn archive checksum was unverified.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        },
+        {
+          "scope": "WalletConnect Pay helper",
+          "source": [
+            {"path": "packages/kit-bg/src/services/ServiceWalletConnectPay/wcPaySolanaConsistency.ts", "start": 192, "end": 208},
+            {"path": "packages/kit-bg/src/services/ServiceWalletConnectPay/solPayUtils.ts", "start": 11, "end": 16}
+          ],
+          "limitations": "The Yarn archive checksum was unverified. The background helper checks 5,464 Base64 characters.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "size": "Base64 length admitted", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "size": "Base64 length admitted", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped", "size": "Base64 length admitted"},
+            {"fixture": "v2-3898", "read": "Parse stopped", "size": "Base64 length admitted"},
+            {"fixture": "v2-3906", "read": "Parse stopped", "size": "Base64 length admitted"},
+            {"fixture": "v2-4013", "read": "Parse stopped", "size": "Base64 length admitted"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Base64 length refused"}
+          ],
+          "size": "5,464 Base64 characters"
+        }
+      ]
+    },
+    {
+      "project": "OpenZeppelin/openzeppelin-relayer",
+      "revision": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227",
+      "checks": [
+        {
+          "scope": "Versioned TryFrom library conversion",
+          "source": [
+            {"path": "src/models/rpc/solana/mod.rs", "start": 58, "end": 80}
+          ],
+          "limitations": "The relayer preparation path uses a separate legacy conversion. This result is library-only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Overclock-Validator/mithril",
+      "revision": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
+      "checks": [
+        {
+          "scope": "ParseTx and its wire package",
+          "source": [
+            {"path": "pkg/tpu/sigverify/sigverify.go", "start": 15, "end": 34}
+          ],
+          "limitations": "The envelope parser stopped the V2 prefix before downstream decoding.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "privy-io/node-sdk",
+      "revision": "b7392fac448b5caa1f20abff1d2b98db0d62c459",
+      "checks": [
+        {
+          "scope": "Service reply via offline stub",
+          "source": [
+            {"path": "src/solana-kit.ts", "start": 63, "end": 146}
+          ],
+          "limitations": "An in-memory service reply supplied v1 and V2 to a v0 request. The test stops at that reply boundary. All V2 fixtures were substituted after v0 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v0"
+        }
+      ]
+    },
+    {
+      "project": "raydium-io/raydium-sdk-V2",
+      "revision": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "checks": [
+        {
+          "scope": "V1 wallet reply, exact transactions package, mock response",
+          "source": [
+            {"path": "src/common/txTool/buildV1Tx.ts", "start": 373, "end": 383}
+          ],
+          "limitations": "The isolated call used the exact standalone transactions package at 8.5.0. Only v1 matched the version requested by the stub. All V2 fixtures were substituted after v1 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v1"
+        }
+      ]
+    },
+    {
+      "project": "reown-com/appkit",
+      "revision": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+      "checks": [
+        {
+          "scope": "Reown actual Kit type guard and full serialization plus inert provider response, separate branch",
+          "source": [
+            {"path": "packages/adapters/solana/src/providers/AuthProvider.ts", "start": 109, "end": 119},
+            {"path": "packages/adapters/solana/src/providers/AuthProvider.ts", "start": 201, "end": 222},
+            {"path": "packages/adapters/solana/src/providers/shared/SolanaKitTransaction.ts", "start": 10, "end": 22}
+          ],
+          "limitations": "The Kit branch used its real type check and full serialization with an inert provider. Only that branch contributes observations. All V2 fixtures were substituted after v0 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v0"
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/anchor",
+      "revision": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "checks": [
+        {
+          "scope": "V1-only helper with explicit post-decode version check",
+          "source": [
+            {"path": "ts/packages/anchor/src/utils/v1.ts", "start": 131, "end": 141}
+          ],
+          "limitations": "V1 helper explicitly rejects decoded legacy/v0.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/connectorkit",
+      "revision": "3928c1fd3bc0458c63ecc76b7a298dd1549d38d5",
+      "checks": [
+        {
+          "scope": "Devtools summary reader",
+          "source": [
+            {"path": "packages/devtools/src/utils/tx-decode.ts", "start": 15, "end": 202},
+            {"path": "packages/devtools/src/utils/tx-bytes.ts", "start": 3, "end": 13}
+          ],
+          "limitations": "Devtools summary only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/mosaic",
+      "revision": "6ee34f79b6593663723be30a3361f7699755256e",
+      "checks": [
+        {
+          "scope": "SDK inspection, stop at buildResult, no lookup source",
+          "source": [
+            {"path": "packages/sdk/src/inspection/parse-transaction.ts", "start": 570, "end": 585},
+            {"path": "packages/sdk/src/inspection/parse-transaction.ts", "start": 362, "end": 377},
+            {"path": "packages/sdk/src/inspection/parse-transaction.ts", "start": 720, "end": 723}
+          ],
+          "limitations": "V0 stopped after read at Kit error 5663005. No lookup data. Result builder stubbed.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched. Caller stopped", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/pay-kit",
+      "revision": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+      "checks": [
+        {
+          "scope": "Conformance harness only, not payment server",
+          "source": [
+            {"path": "harness/src/conformance/decode.ts", "start": 10, "end": 173}
+          ],
+          "limitations": "Conformance harness only in baseline. Supplemental MPP probe covers the blockhash helper, not final payment verification.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/solana-developer-platform",
+      "revision": "74c89163b702f8fb5b39dada40713a7c04d9ed23",
+      "checks": [
+        {
+          "scope": "Stored custody row decoder",
+          "source": [
+            {"path": "apps/sdp-api/src/services/custody/signing/async-transaction-execution.ts", "start": 81, "end": 83}
+          ],
+          "limitations": "Stored unsigned transaction field only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/solana-private-channels",
+      "revision": "ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e",
+      "checks": [
+        {
+          "scope": "decode_transaction input guard",
+          "source": [
+            {"path": "core/src/rpc/decode.rs", "start": 15, "end": 67}
+          ],
+          "limitations": "The selected wire limit stopped every V2 input before wincode.",
+          "size": "1,232 decoded bytes for these V2 inputs",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Size stopped before read", "size": "Input refused"},
+            {"fixture": "v2-3906", "read": "Size stopped before read", "size": "Input refused"},
+            {"fixture": "v2-4013", "read": "Size stopped before read", "size": "Input refused"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/txtx",
+      "revision": "1c5f76b35703759843fcb1e147596a293842b6f2",
+      "checks": [
+        {
+          "scope": "from_bytes and to_wire_bytes",
+          "source": [
+            {"path": "addons/svm/types/src/transaction.rs", "start": 11, "end": 105}
+          ],
+          "limitations": "The transaction methods were isolated from runbook execution.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-mobile/mobile-wallet-adapter",
+      "revision": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+      "checks": [
+        {
+          "scope": "Mobile wallet reply helper",
+          "source": [
+            {"path": "js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts", "start": 74, "end": 83}
+          ],
+          "limitations": "Wallet response helper only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-playground/solana-playground",
+      "revision": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+      "checks": [
+        {
+          "scope": "Playnet getTransaction handler and response formatter with inert metadata",
+          "source": [
+            {"path": "client/src/utils/playnet/rpc.ts", "start": 179, "end": 497}
+          ],
+          "limitations": "Local response formatter with inert metadata and base adapters.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solflare-wallet/solflare-sdk",
+      "revision": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "checks": [
+        {
+          "scope": "Versioned wallet reply, inert adapter",
+          "source": [
+            {"path": "src/index.ts", "start": 88, "end": 100}
+          ],
+          "limitations": "Versioned branch selected. V0 request for V1/V2 replies. All V2 fixtures were substituted after v0 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec cannot write v1"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v0"
+        }
+      ]
+    },
+    {
+      "project": "tetherto/wdk-wallet-solana",
+      "revision": "90b4651534c6d81f64413507da7724e9d1e797c6",
+      "checks": [
+        {
+          "scope": "Exact standalone transactions and codecs packages",
+          "source": [
+            {"path": "src/wallet-account-read-only-solana.js", "start": 916, "end": 920}
+          ],
+          "limitations": "The reader used the exact standalone transactions and codecs packages at 8.3.0.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tkhq/sdk",
+      "revision": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+      "checks": [
+        {
+          "scope": "Versioned hex response via inert service",
+          "source": [
+            {"path": "packages/solana/src/index.ts", "start": 112, "end": 138}
+          ],
+          "limitations": "Hex service response. V0 request for V1/V2. Replaces original byte stub. All V2 fixtures were substituted after v0 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v0"
+        }
+      ]
+    },
+    {
+      "project": "WalletConnect/walletconnect-solana-adapter",
+      "revision": "ac921585d572c74a7822be522ba2a4225d25eb39",
+      "checks": [
+        {
+          "scope": "WalletConnect versioned reply helper",
+          "source": [
+            {"path": "packages/walletconnect-solana/src/core.ts", "start": 297, "end": 306}
+          ],
+          "limitations": "Versioned flag selected. Reply helper only.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Web3Auth/web3auth-web",
+      "revision": "96c23154f88800eea2b459f7194408e84f78753d",
+      "checks": [
+        {
+          "scope": "Wallet reply input via inert feature",
+          "source": [
+            {"path": "packages/no-modal/src/base/wallet/solana.ts", "start": 77, "end": 89},
+            {"path": "packages/no-modal/src/base/wallet/solana.ts", "start": 57, "end": 57}
+          ],
+          "limitations": "Inert v0 request for V2. Signature extraction from saved response. All V2 fixtures were substituted after v0 request. Only the reply decoder was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ],
+          "substitutedReply": "v0"
+        }
+      ]
+    }
+  ],
+  "partial": [
+    {
+      "project": "Astralane/iris-rs",
+      "revision": "9068240c2175606f005a7ca853b908cce09a2074",
+      "checks": [
+        {
+          "scope": "Byte comparison at the signature boundary",
+          "source": [
+            {"path": "src/rpc_server.rs", "start": 57, "end": 76}
+          ],
+          "limitations": "The caller excerpt compared input bytes, signature count and the first signature field. No signature was verified.",
+          "size": "5,464 Base64 characters",
+          "observations": [
+            {"fixture": "legacy", "read": "Signature fields matched in byte comparison"},
+            {"fixture": "v0", "read": "Signature fields matched in byte comparison"},
+            {"fixture": "v2-3898", "read": "Transaction view stopped before byte comparison"},
+            {"fixture": "v2-3906", "read": "Transaction view stopped before byte comparison"},
+            {"fixture": "v2-4013", "read": "Transaction view stopped before byte comparison"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "coinbase/cdp-sdk",
+      "revision": "91e48a6f775d14d0f45292583829e39b59596c21",
+      "checks": [
+        {
+          "scope": "Transaction submission argument",
+          "source": [
+            {"path": "typescript/packages/cdp-sdk/src/actions/solana/sendTransaction.ts", "start": 32, "end": 32}
+          ],
+          "limitations": "An inert mock received identical Base64 and wire bytes. No transaction was decoded or submitted.",
+          "forwarding": "Identical bytes reached a mock only.",
+          "observations": [
+            {"fixture": "legacy", "read": "No read"},
+            {"fixture": "v0", "read": "No read"},
+            {"fixture": "v2-3898", "read": "No read"},
+            {"fixture": "v2-3906", "read": "No read"},
+            {"fixture": "v2-4013", "read": "No read"},
+            {"fixture": "v2-8192", "read": "No read"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "jup-ag/jupusd-program",
+      "revision": "d3c5d07937f785cc9b746888dd619f2ee78455c6",
+      "checks": [
+        {
+          "scope": "Self-built v0 CLI excerpt with substituted bytes. Excluded.",
+          "source": [
+            {"path": "packages/cli/src/commands/create-vault-multisig.ts", "start": 120, "end": 122}
+          ],
+          "limitations": "This CLI excerpt substitutes fixture bytes for its self-built v0 transaction. The observations are outside the function totals.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "jup-ag/rfq-webhook-toolkit",
+      "revision": "845dee6372b12177a102f23553d45b1254560b23",
+      "checks": [
+        {
+          "scope": "Transaction reader with empty lookup tables",
+          "source": [
+            {"path": "order-engine-sdk/src/transaction.rs", "start": 18, "end": 109}
+          ],
+          "limitations": "Legacy returned. The v0 route stopped because lookup entries were unavailable. Its end-to-end output and round trip are unknown.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched"},
+            {"fixture": "v0", "read": "Lookup data unavailable"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "LiteSVM/litesvm",
+      "revision": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "checks": [
+        {
+          "scope": "Native deserialization statement",
+          "source": [
+            {"path": "crates/node-litesvm/src/lib.rs", "start": 420, "end": 420}
+          ],
+          "limitations": "The excerpt catches the deserialization panic. No VM or JavaScript-to-native integration was exercised.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "rpcpool/yellowstone-faithful",
+      "revision": "c2c484c9ea7b651906565fcbfa3ecd899da2193d",
+      "checks": [
+        {
+          "scope": "Byte comparisons in public signature readers",
+          "source": [
+            {"path": "tooling/tx.go", "start": 32, "end": 69},
+            {"path": "tooling/tx.go", "start": 75, "end": 114}
+          ],
+          "limitations": "On V2, the first reader returned bytes from the message where it expected the first signature. The all-signatures reader refused the interpreted count. No signature was verified.",
+          "observations": [
+            {"fixture": "legacy", "read": "Signature fields matched in byte comparison"},
+            {"fixture": "v0", "read": "Signature fields matched in byte comparison"},
+            {"fixture": "v2-3898", "read": "First field differed. All-signatures reader refused count"},
+            {"fixture": "v2-3906", "read": "First field differed. All-signatures reader refused count"},
+            {"fixture": "v2-4013", "read": "First field differed. All-signatures reader refused count"},
+            {"fixture": "v2-8192", "read": "First field differed. All-signatures reader refused count"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-program/programmatic-signer",
+      "revision": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
+      "checks": [
+        {
+          "scope": "read_message on extracted messages",
+          "source": [
+            {"path": "clients/cli/src/commands/transaction/decode.rs", "start": 11, "end": 21}
+          ],
+          "limitations": "The controls checked message fields and bytes only. No full transaction or signature tail was read.",
+          "observations": [
+            {"fixture": "legacy", "read": "Message fields matched", "roundtrip": "Message bytes matched"},
+            {"fixture": "v0", "read": "Message fields matched", "roundtrip": "Message bytes matched"},
+            {"fixture": "v2-3898", "read": "Message reader rejected tag"},
+            {"fixture": "v2-3906", "read": "Message reader rejected tag"},
+            {"fixture": "v2-4013", "read": "Message reader rejected tag"},
+            {"fixture": "v2-8192", "read": "Message reader rejected tag"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-rpc/cloudbreak",
+      "revision": "e4d8bc08f74ac576af782337a0d07f6ef573e674",
+      "checks": [
+        {
+          "scope": "Base64 guard and deserialize excerpt",
+          "source": [
+            {"path": "crates/api/src/methods/simulate_transaction.rs", "start": 106, "end": 116},
+            {"path": "crates/api/src/methods/simulate_transaction.rs", "start": 505, "end": 564}
+          ],
+          "limitations": "The isolated code included a deserialize and sanitize excerpt. No simulation, request context or database was exercised.",
+          "size": "5,464 Base64 characters",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Squads-Protocol/public-v4-client",
+      "revision": "02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591",
+      "checks": [
+        {
+          "scope": "Bare-message reader with lookup resolution",
+          "source": [
+            {"path": "src/lib/transaction/decodeAndDeserialize.ts", "start": 26, "end": 65}
+          ],
+          "limitations": "Legacy returned. The v0 path read the message and stopped when lookup data was unavailable. No full-wire verdict.",
+          "observations": [
+            {"fixture": "legacy", "read": "Message read", "roundtrip": "Message bytes matched"},
+            {"fixture": "v0", "read": "Message read. Lookup data unavailable", "roundtrip": "Message bytes matched"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Squads-Protocol/smart-account-program",
+      "revision": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+      "checks": [
+        {
+          "scope": "ResolveCreatedAccount, modeled version ceiling",
+          "source": [
+            {"path": "sdk/smart-account-core/src/fetch.ts", "start": 133, "end": 193},
+            {"path": "sdk/smart-account-core/src/encoding/bytes.ts", "start": 64, "end": 64}
+          ],
+          "limitations": "An offline model applied the requested maximum version of v1. The ceiling comes from the model. No live RPC was queried.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Modeled version ceiling stopped before read"},
+            {"fixture": "v2-3906", "read": "Modeled version ceiling stopped before read"},
+            {"fixture": "v2-4013", "read": "Modeled version ceiling stopped before read"},
+            {"fixture": "v2-8192", "read": "Modeled version ceiling stopped before read"}
+          ]
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "project": "anza-xyz/tpu-tools",
+      "revision": "c390772a042edf986353df8d711bf5075350b5f7",
+      "checks": [
+        {
+          "scope": "Internally generated transfers",
+          "source": [
+            {"path": "transaction-bench/src/generator/transaction_builder.rs", "start": 319, "end": 335}
+          ],
+          "limitations": "The located read is a test of internally generated inputs. An external wire entry was unavailable."
+        }
+      ]
+    },
+    {
+      "project": "Ellipsis-Labs/phoenix-sdk",
+      "revision": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+      "checks": [
+        {
+          "scope": "Instruction decoder and example",
+          "source": [
+            {"path": "typescript/phoenix-sdk/examples/decodeMainnetPhoenixTransaction.ts", "start": 56, "end": 56}
+          ],
+          "limitations": "The example fetches by transaction signature. The helper takes instruction buffers. No external transaction wire reader was exercised."
+        }
+      ]
+    },
+    {
+      "project": "gmsol-labs/gmx-solana",
+      "revision": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4",
+      "checks": [
+        {
+          "scope": "RPC transaction object decoder",
+          "source": [
+            {"path": "crates/decode/src/decoder/decoder_impl/solana_decoder.rs", "start": 88, "end": 158}
+          ],
+          "limitations": "The input contract needs matching execution metadata and loaded addresses. They were unavailable for these controls."
+        }
+      ]
+    },
+    {
+      "project": "helius-labs/helius-rust-sdk",
+      "revision": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+      "checks": [
+        {
+          "scope": "Preconfirmation reader source",
+          "source": [
+            {"path": "src/preconf.rs", "start": 139, "end": 163}
+          ],
+          "limitations": "The pinned tree has no Cargo lock. The published package uses a different revision and reader source."
+        }
+      ]
+    },
+    {
+      "project": "helius-labs/photon",
+      "revision": "fe892b040f1e81e325490eecbd82d538cf02eaa1",
+      "checks": [
+        {
+          "scope": "Base64 block fetcher",
+          "source": [
+            {"path": "src/ingester/fetchers/poller.rs", "start": 104, "end": 108}
+          ],
+          "limitations": "The fetcher requests transaction versions through v1. A response for V2 would fall outside that request."
+        }
+      ]
+    },
+    {
+      "project": "jito-foundation/geyser-grpc-plugin",
+      "revision": "c9a99618303ccbbea32989088fa3b1523b43979b",
+      "checks": [
+        {
+          "scope": "Geyser notification",
+          "source": [
+            {"path": "server/src/geyser_grpc_plugin.rs", "start": 386, "end": 420}
+          ],
+          "limitations": "The plugin accepts objects already decoded by the validator. A raw wire input was unavailable."
+        }
+      ]
+    },
+    {
+      "project": "lamports-dev/richat",
+      "revision": "45e8df4c674d14c7e81c17a30740e31271ee31a7",
+      "checks": [
+        {
+          "scope": "Protobuf encoder",
+          "source": [
+            {"path": "plugin-agave/src/protobuf/encoding/transaction.rs", "start": 29, "end": 33}
+          ],
+          "limitations": "This converter takes a decoded validator transaction object. No raw wire reader was exercised."
+        }
+      ]
+    },
+    {
+      "project": "Lightprotocol/light-protocol",
+      "revision": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "checks": [
+        {
+          "scope": "Compression API and Forester",
+          "source": [
+            {"path": "js/stateless.js/src/rpc.ts", "start": 1390, "end": 1412}
+          ],
+          "limitations": "The API takes a signature and returns structured JSON. The Forester builds typed messages from instructions."
+        }
+      ]
+    },
+    {
+      "project": "metaplex-foundation/digital-asset-rpc-infrastructure",
+      "revision": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+      "checks": [
+        {
+          "scope": "NFT RPC backfill",
+          "source": [
+            {"path": "nft_ingester/src/backfiller.rs", "start": 252, "end": 252},
+            {"path": "nft_ingester/src/backfiller.rs", "start": 926, "end": 941}
+          ],
+          "limitations": "The fetchers request through v1 and the backfill requires successful execution metadata. Matching block inputs were unavailable."
+        }
+      ]
+    },
+    {
+      "project": "rpcpool/yellowstone-grpc",
+      "revision": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "checks": [
+        {
+          "scope": "Geyser plugin and converters",
+          "source": [
+            {"path": "yellowstone-grpc-geyser/src/plugin/convert_from.rs", "start": 86, "end": 86}
+          ],
+          "limitations": "The tested scope was source inspection. Inputs are a structured protobuf transaction or a validator object."
+        }
+      ]
+    },
+    {
+      "project": "smartcontractkit/chainlink-ccip",
+      "revision": "5b75fb3f62887408ce1be3be35e2b6592e526405",
+      "checks": [
+        {
+          "scope": "CCIP helpers and deploy code",
+          "source": [
+            {"path": "chains/solana/utils/common/transactions.go", "start": 388, "end": 388},
+            {"path": "chains/solana/utils/common/transactions.go", "start": 416, "end": 455}
+          ],
+          "limitations": "The inspected outputs are program return data and Anchor accounts. They do not establish a wire reader."
+        }
+      ]
+    },
+    {
+      "project": "solana-rpc/superbank",
+      "revision": "a7bfbdde98a1a16103b6586986fb2ce389d40981",
+      "checks": [
+        {
+          "scope": "Database hydration",
+          "source": [
+            {"path": "crates/superbank-rpc/src/hydration/transaction.rs", "start": 29, "end": 51}
+          ],
+          "limitations": "The code builds transactions from database fields and applies the version ceiling on output. No wire decode was exercised."
+        }
+      ]
+    },
+    {
+      "project": "streamingfast/firehose-solana",
+      "revision": "642371265bc3a2222f15591cff797ec626f567b8",
+      "checks": [
+        {
+          "scope": "Block request and reply accessor",
+          "source": [
+            {"path": "block/fetcher/rpc.go", "start": 33, "end": 38},
+            {"path": "block/fetcher/rpc.go", "start": 311, "end": 311}
+          ],
+          "limitations": "The request admits versions through v1. A V2 block response would fall outside that request."
+        }
+      ]
+    },
+    {
+      "project": "switchboard-xyz/solana-sdk",
+      "revision": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+      "checks": [
+        {
+          "scope": "Source unavailable",
+          "source": [],
+          "limitations": "Source at the pinned revision and its resolved dependency lock could not be obtained."
+        }
+      ]
+    },
+    {
+      "project": "wormhole-foundation/wormhole",
+      "revision": "6c77a63b2cbc16b645f5a4398df3299392755b1f",
+      "checks": [
+        {
+          "scope": "Watcher and reobserve block readers",
+          "source": [
+            {"path": "node/pkg/watchers/solana/reobserve.go", "start": 27, "end": 34}
+          ],
+          "limitations": "Both requests set their maximum version to v1. No matching V2 reply was exercised."
+        }
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "project": "MeteoraAg/meteora-invent",
+      "revision": "bdc994c3f9e91253a419fd27e6d9f95d77aaba7c",
+      "checks": [
+        {
+          "scope": "Legacy deserialization statement",
+          "source": [
+            {"path": "scaffolds/fun-launch/src/pages/api/send-transaction.ts", "start": 29, "end": 29}
+          ],
+          "limitations": "Only the legacy control decoded. The statement was exercised in isolation.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Parse stopped"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "MeteoraAg/presale-sdk",
+      "revision": "de60813c9b4a5b2647b963f5bf6155a3c7c01bec",
+      "checks": [
+        {
+          "scope": "Legacy deserialization statement",
+          "source": [
+            {"path": "src/instructions/initialize_escrow/create_permissioned_escrow_with_creator.ts", "start": 130, "end": 133}
+          ],
+          "limitations": "Only the legacy control decoded. The statement was exercised in isolation.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Codec bytes matched"},
+            {"fixture": "v0", "read": "Parse stopped"},
+            {"fixture": "v1", "read": "Parse stopped"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalChecks": [
+    {
+      "project": "OneKeyHQ/app-monorepo",
+      "revision": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+      "checks": [
+        {
+          "scope": "WalletConnect Pay UI helper",
+          "source": [
+            {"path": "packages/kit-bg/src/services/ServiceWalletConnectPay/solPayUtils.ts", "start": 50, "end": 68}
+          ],
+          "limitations": "An encoding adapter checked byte preservation. No transaction parsing or UI traversal was exercised.",
+          "size": "4,096 decoded bytes inclusive",
+          "observations": [
+            {"fixture": "legacy", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v0", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v1", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v2-3898", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v2-3906", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v2-4013", "read": "No read", "size": "Input admitted", "roundtrip": "Encoding adapter preserved bytes"},
+            {"fixture": "v2-8192", "read": "Size stopped before read", "size": "Input refused"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "solana-foundation/pay-kit",
+      "revision": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+      "checks": [
+        {
+          "scope": "MPP pull-mode blockhash extraction",
+          "source": [
+            {"path": "typescript/packages/mpp/src/server/Charge.ts", "start": 354, "end": 363}
+          ],
+          "limitations": "The pinned Kit 6.10.0 build returned a lifetime token for each control. V2 took the null-return path. A stub stopped verification.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tetherto/wdk-wallet-solana",
+      "revision": "90b4651534c6d81f64413507da7724e9d1e797c6",
+      "checks": [
+        {
+          "scope": "Read-only transaction fee quote",
+          "source": [
+            {"path": "src/wallet-account-read-only-solana.js", "start": 345, "end": 374}
+          ],
+          "limitations": "Each control reached a fixed in-memory fee response. V2 stopped before the fee call. The signing subclass overrides this method.",
+          "observations": [
+            {"fixture": "legacy", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v0", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v1", "read": "Fields matched", "roundtrip": "Independent codec bytes matched"},
+            {"fixture": "v2-3898", "read": "Parse stopped"},
+            {"fixture": "v2-3906", "read": "Parse stopped"},
+            {"fixture": "v2-4013", "read": "Parse stopped"},
+            {"fixture": "v2-8192", "read": "Parse stopped"}
+          ]
+        }
+      ]
+    }
+  ]
+}

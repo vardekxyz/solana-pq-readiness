@@ -1,0 +1,28 @@
+{
+  "name": "solana-pq-readiness",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "pulse:archive": "tsc -p scripts/pulse-tsconfig.json && node node_modules/.cache/pulse/scripts/archive-pulse.js",
+    "nonce:reader": "tsc -p scripts/nonce-reader-tsconfig.json && node compat/apps/nonce-reader.mjs",
+    "edgenet": "tsc -p scripts/edgenet-tsconfig.json && node node_modules/.cache/edgenet/scripts/edgenet-cli.js",
+    "edgenet:prepare": "tsc -p scripts/current-edgenet-tsconfig.json && tsc -p scripts/nonce-reader-tsconfig.json",
+    "edgenet:lab": "bash scripts/edgenet_lab.sh",
+    "edgenet:funded": "pnpm -s edgenet:prepare && node replay/edgenet_faucet.mjs",
+    "edgenet:test": "pnpm -s edgenet:prepare && node --test tests/edgenet-lab.test.mjs && python3 -m unittest tests.test_edgenet_adoption tests.test_edgenet_observe tests.test_validator_io",
+    "edgenet:current": "tsc -p scripts/current-edgenet-tsconfig.json && node node_modules/.cache/current-edgenet/scripts/current-edgenet-cli.js",
+    "disclosures": "tsc -p scripts/providers-tsconfig.json && node node_modules/.cache/providers/scripts/provider-disclosures.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/pulse-tsconfig.json",
+    "test": "python3 scripts/run_tests.py && pnpm typecheck && pnpm edgenet:test",
+    "reports": "pnpm disclosures && node node_modules/.cache/providers/scripts/export-reports.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@noble/post-quantum": "0.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "typescript": "7"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "providers": [
+    {
+      "id": "helius",
+      "name": "Helius",
+      "url": "https://www.helius.dev/",
+      "logo": "/providers/helius.svg",
+      "services": [
+        {
+          "id": "mainnet-week",
+          "name": "Helius JSON-RPC",
+          "coverage": "mainnetWeek",
+          "href": "#mainnet-week",
+          "dataset": "/mainnet-week.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "laserstream",
+          "name": "Helius LaserStream gRPC",
+          "coverage": "laserStreamDay",
+          "href": "#helius-mainnet",
+          "credit": "Powered by Helius LaserStream",
+          "creditUrl": "https://www.helius.dev/laserstream",
+          "dataset": "/laserstream.json",
+          "source": "Helius LaserStream",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "stream-coverage",
+          "name": "Finalized RPC coverage",
+          "coverage": "streamCoverage",
+          "href": "#stream-coverage",
+          "dataset": "/stream-coverage.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "byte-study",
+          "name": "Two-signer wire replay",
+          "coverage": "byteStudy",
+          "href": "#byte-study",
+          "dataset": "/byte-study.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "wire-pressure",
+          "name": "Overflow and fee replay",
+          "coverage": "wirePressure",
+          "href": "#wire-pressure",
+          "dataset": "/wire-pressure.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "fee-stress",
+          "name": "Block capacity and fee replay",
+          "coverage": "feeStress",
+          "href": "#fee-stress",
+          "dataset": "/fee-stress.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "laserstream-pilot",
+          "name": "Helius LaserStream pilot \u00b7 1,000 blocks",
+          "coverage": "laserStreamDay",
+          "href": "https://github.com/vardekxyz/solpq-research/blob/main/replay/laserstream/pilot-2026-12-26.md",
+          "credit": "Powered by Helius LaserStream",
+          "creditUrl": "https://www.helius.dev/laserstream",
+          "dataset": "/laserstream-pilot-2026-12-26.json",
+          "source": "Helius LaserStream",
+          "support": "complimentary",
+          "archived": true,
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "token-cohorts",
+          "name": "Token-2022 transaction mix",
+          "coverage": "tokenCohorts",
+          "href": "#token-cohorts",
+          "dataset": "/token-cohorts.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "peak-byte-pressure",
+          "name": "15-minute pressure windows",
+          "coverage": "peakPressure",
+          "href": "#peak-byte-pressure",
+          "credit": "Powered by Helius LaserStream",
+          "creditUrl": "https://www.helius.dev/laserstream",
+          "dataset": "/peak-byte-pressure.json",
+          "source": "Helius LaserStream",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        },
+        {
+          "id": "fee-order",
+          "name": "Transaction ordering",
+          "coverage": "feeOrder",
+          "href": "#fee-order",
+          "dataset": "/fee-order.json",
+          "source": "Helius JSON-RPC",
+          "support": "complimentary",
+          "agreement": "benchmark-access"
+        }
+      ],
+      "agreements": [
+        {
+          "id": "benchmark-access",
+          "startedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

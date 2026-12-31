@@ -1,0 +1,1718 @@
+{
+  "schemaVersion": 1,
+  "verifiedDate": "2026-12-30",
+  "upstreamRepo": "bmresearch/Solnet",
+  "defaultBranch": "master",
+  "pinnedCommit": "545c32b4169cc24226dd87157db887cf9e2a6e05",
+  "commitDate": "2026-12-30T14:27:33Z",
+  "commitUrl": "https://github.com/bmresearch/Solnet/commit/545c32b4169cc24226dd87157db887cf9e2a6e05",
+  "nugetReleaseCompared": {
+    "package": "Solana.Rpc",
+    "version": "10.0.0",
+    "registryUrl": "https://www.nuget.org/packages/Solana.Rpc/10.0.0",
+    "notes": "Latest stable Solana.Rpc release on NuGet as of 2026-12-30; does not include TxV2 or MlDsa44Account."
+  },
+  "harness": {
+    "script": "scripts/verify_solnet_txv2.py",
+    "isolation": "Disposable credential-free sandbox directory; Linux runs execute compiled binaries with docker --network=none; official bmresearch/Solnet clone pinned to exact SHA; no forks, upstream scripts, live signing, RPC calls, broadcasting, or spending.",
+    "inputDigests": {
+      "compat/wires.json": "332bc9d86ecb85739c98d856a79aab8208536d83c753bf2ed61c23489ab58e15",
+      "compat/pq-vectors.json": "cc5f766b5a1432b82c18b50c4206ba2fa868692c2d8603ba90824269a85da0a4"
+    }
+  },
+  "environments": [
+    {
+      "id": "linux-alpine-openssl35",
+      "label": "Linux (Alpine 3.24, OpenSSL 3.5.10, .NET 10.0.16)",
+      "platform": "linux",
+      "verifiedAt": "2026-12-30T15:22:01Z",
+      "executionMode": "docker-offline-sandbox",
+      "command": "python3 scripts/verify_solnet_txv2.py --commit 545c32b4169cc24226dd87157db887cf9e2a6e05 --docker-image mcr.microsoft.com/dotnet/sdk:10.0-alpine --target-framework net10.0",
+      "dockerImage": "mcr.microsoft.com/dotnet/sdk:10.0-alpine",
+      "dockerImageDigest": "mcr.microsoft.com/dotnet/sdk@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e",
+      "dotnetSdkVersion": "10.0.405",
+      "targetFramework": "net10.0",
+      "opensslLibrary": "libcrypto3-3.5.10-r0 aarch64 {openssl} (Apache-2.0) [installed]",
+      "runtime": {
+        "osDescription": "Alpine Linux v3.24",
+        "osArchitecture": "Arm64",
+        "runtimeIdentifier": "linux-musl-arm64",
+        "frameworkDescription": ".NET 10.0.16",
+        "mldsaIsSupported": true,
+        "solnetMlDsa44IsSupported": true
+      },
+      "sourceSummary": {
+        "v2FixturesTotal": 4,
+        "v2DecodeExact": 4,
+        "v2ReserializeExact": 4,
+        "v2AddressDerivedAll": 4,
+        "v2VerifyPassed": 4,
+        "v2VerifyBlocked": 0,
+        "v2VerifyRejected": 0,
+        "pqVectorsTotal": 6,
+        "pqVectorsDecodeExact": 6,
+        "pqVectorsReserializeExact": 6,
+        "pqVectorsMatchedExpectation": 6,
+        "pqVectorsBlocked": 0
+      },
+      "sourceFixtures": [
+        {
+          "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+          "format": "legacy",
+          "cluster": "edgenet",
+          "bytes": 215,
+          "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "legacy",
+            "feePayer": "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+            "recentBlockhash": "A1RxwZRrqgXbW8qa44nHodhSsvaPaAganpVP1fVVc4i3",
+            "instructionsCount": 1,
+            "signaturesCount": 1
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 215,
+          "reserializedSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+          "format": "v0",
+          "cluster": "mainnet",
+          "bytes": 599,
+          "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v0",
+            "feePayer": "DSTLUmT2ecyjmjQu8i6urqdvZfXoGkcRrFVgJCM4TnEG",
+            "recentBlockhash": "HasFPJpAotfGUxgAYCNWCqBtGscpJpdVyWXfvnqvL5G",
+            "instructionsCount": 3,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 599,
+          "reserializedSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+          "format": "v1",
+          "cluster": "mainnet",
+          "bytes": 1019,
+          "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v1",
+            "feePayer": "4QDkxMwV7Eb7VXQe56nBME6ymjPHZR19XHiNU87qxzUM",
+            "recentBlockhash": "CfQNBA6L2bwzbKTHoaK6csa9MwTNfba3JvxruQWDwDyA",
+            "instructionsCount": 5,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 1019,
+          "reserializedSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3898,
+          "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "94nAhNfVJsLdxw1iPQrzhausyX52gAY4hdv7uQkPnomR",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 164,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3898,
+          "reserializedSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "reserializeError": null,
+          "signatureVerifyStatus": "verified",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "rejected_tampered"
+        },
+        {
+          "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3906,
+          "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "GZTXvRhoD6BhC3rzycREnFsbh95hmgMbJfySXirtGhDc",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 172,
+            "computeUnitLimit": 50000,
+            "priorityFee": "25000",
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3906,
+          "reserializedSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "reserializeError": null,
+          "signatureVerifyStatus": "verified",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "rejected_tampered"
+        },
+        {
+          "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 4013,
+          "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "AUuFCGoyvdmQ6YUh9MxcH15oBtsEugscbTPDdDeU755K",
+            "instructionsCount": 2,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 4,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 214,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "ed25519",
+                "schemeByte": 0,
+                "bump": 0,
+                "publicKeyLength": 0,
+                "signatureLength": 64,
+                "accountKey": "c7shF4DscfDXu5vZbkdj5MHLdfqbp9yn5P98ecds7Bx"
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 4013,
+          "reserializedSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "reserializeError": null,
+          "signatureVerifyStatus": "verified",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "rejected_tampered"
+        },
+        {
+          "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 8192,
+          "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "5ybFtATDhDcaTv6LFrU1tgUnoG9MkvwrnKgaa4ay2Lz3",
+            "instructionsCount": 3,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 2,
+            "accountKeysCount": 5,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 724,
+            "computeUnitLimit": 400000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "addressDerived": true,
+                "derivedAddress": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 8192,
+          "reserializedSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "verified",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "rejected_tampered"
+        }
+      ],
+      "sourcePqVectors": [
+        {
+          "vector": "mldsa44_single_v2",
+          "expected": "verify",
+          "bytes": 3902,
+          "wireSha256": "7fe12d57c5f251304c016a06a286541ef2745dbf60a39c3f8fde3ca2ca01acd5",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "verified",
+          "error": null,
+          "matchedExpectation": true
+        },
+        {
+          "vector": "mldsa44_two_signer_12kib",
+          "expected": "verify",
+          "bytes": 8730,
+          "wireSha256": "99f0772135c3dbd5079f7412a030379d6ec9756907007afb47087b68896649d2",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "verified",
+          "error": null,
+          "matchedExpectation": true
+        },
+        {
+          "vector": "mixed_ed25519_mldsa44_v2",
+          "expected": "verify",
+          "bytes": 4017,
+          "wireSha256": "d51017a4a8de784968bc02373064f75a725122cb48a34b721efb7005ead276e3",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "verified",
+          "error": null,
+          "matchedExpectation": true
+        },
+        {
+          "vector": "mldsa44_forged_signature",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "9da4ff088451803c9365adb65434854af8d4f984b1ba1f901966c1bee9523813",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "rejected",
+          "error": null,
+          "matchedExpectation": true
+        },
+        {
+          "vector": "mldsa44_tampered_message",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "04655f9d1dde4f00129a7395a9d63d05ffd68f1254b3ded2e2d803f88267633d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "rejected",
+          "error": null,
+          "matchedExpectation": true
+        },
+        {
+          "vector": "mldsa44_wrong_pubkey",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "2423048fbf69371d4a9466b8907c55ed9a755fac581a1fadd3d657510b764d2d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "rejected",
+          "error": null,
+          "matchedExpectation": true
+        }
+      ],
+      "sourceCapabilities": {
+        "decode": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures decoded with verified fields"
+        },
+        "serialize": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures reserialized byte-for-byte"
+        },
+        "address_derivation": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures matched TryDeriveAddress for every ML-DSA-44 slot without native crypto"
+        },
+        "keygen": {
+          "status": "passed",
+          "detail": "Derived ML-DSA-44 wallet (BAwFLLhTTUFeGyrAGQmE9BFvyT3yRrabvfLXA8hZk3Kh, bump 255) and FIPS 204 seed (3G1wNTbUFHuGi1RXM2JahtkLNyrXmVBC6z6CzviXpUMM, bump 254) offline",
+          "walletAddress": "BAwFLLhTTUFeGyrAGQmE9BFvyT3yRrabvfLXA8hZk3Kh",
+          "walletBump": 255,
+          "rawSeedAddress": "3G1wNTbUFHuGi1RXM2JahtkLNyrXmVBC6z6CzviXpUMM",
+          "rawSeedBump": 254
+        },
+        "sign_ed25519_v2": {
+          "status": "passed",
+          "detail": "Offline Ed25519-only V2 build (229 B), exact round-trip, verify, and tamper rejection",
+          "bytes": 229
+        },
+        "sign": {
+          "status": "passed",
+          "detail": "Offline ML-DSA-44 V2 BuildV2 (3898 B), exact round-trip, VerifySignatures, and tamper rejection",
+          "bytes": 3898
+        },
+        "verify": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures verified (+tamper rejected) and 6/6 PQ vectors matched expected verify/reject"
+        },
+        "mixed_signers": {
+          "status": "passed",
+          "detail": "Offline mixed Ed25519 + ML-DSA-44 BuildV2, PartialSignV2, exact round-trip, and VerifySignatures (mlDsa44_payer=3995B, ed25519_payer=3995B)"
+        },
+        "edgenet_finalization": {
+          "status": "not_run_offline_policy",
+          "detail": "SolPQ verification harness is strictly offline (no live signing, RPC broadcast, or spending)."
+        }
+      },
+      "nugetComparison": {
+        "package": "Solana.Rpc",
+        "version": "10.0.0",
+        "runtime": {
+          "osDescription": "Alpine Linux v3.24",
+          "osArchitecture": "Arm64",
+          "runtimeIdentifier": "linux-musl-arm64",
+          "frameworkDescription": ".NET 10.0.16",
+          "mldsaIsSupported": true,
+          "solnetMlDsa44IsSupported": null
+        },
+        "summary": {
+          "v2FixturesTotal": 4,
+          "v2DecodeExact": 0,
+          "v2ReserializeExact": 0,
+          "v2Rejected": 4
+        },
+        "fixtures": [
+          {
+            "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+            "format": "legacy",
+            "cluster": "edgenet",
+            "bytes": 215,
+            "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "legacy",
+              "feePayer": "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+              "recentBlockhash": "A1RxwZRrqgXbW8qa44nHodhSsvaPaAganpVP1fVVc4i3",
+              "instructionsCount": 1,
+              "signaturesCount": 1
+            },
+            "reserializeStatus": "exact_match",
+            "reserializedBytes": 215,
+            "reserializedSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+            "format": "v0",
+            "cluster": "mainnet",
+            "bytes": 599,
+            "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "v0",
+              "feePayer": "DSTLUmT2ecyjmjQu8i6urqdvZfXoGkcRrFVgJCM4TnEG",
+              "recentBlockhash": "HasFPJpAotfGUxgAYCNWCqBtGscpJpdVyWXfvnqvL5G",
+              "instructionsCount": 3,
+              "signaturesCount": 2
+            },
+            "reserializeStatus": "different_bytes",
+            "reserializedBytes": 599,
+            "reserializedSha256": "1a2764cea8af472ef91dacc3b5eac95cfc43d82fa35f3d83e497725d807a6367",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+            "format": "v1",
+            "cluster": "mainnet",
+            "bytes": 1019,
+            "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "v1",
+              "feePayer": "4QDkxMwV7Eb7VXQe56nBME6ymjPHZR19XHiNU87qxzUM",
+              "recentBlockhash": "CfQNBA6L2bwzbKTHoaK6csa9MwTNfba3JvxruQWDwDyA",
+              "instructionsCount": 5,
+              "signaturesCount": 2
+            },
+            "reserializeStatus": "exact_match",
+            "reserializedBytes": 1019,
+            "reserializedSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 3898,
+            "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 3906,
+            "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 4013,
+            "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 8192,
+            "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          }
+        ],
+        "capabilities": {
+          "decode": {
+            "status": "rejected",
+            "detail": "0/4 TxV2 Edgenet fixtures decoded; Solana.Rpc 10.0.0 rejects TxV2"
+          },
+          "serialize": {
+            "status": "rejected",
+            "detail": "TxV2 serialization absent in Solana.Rpc 10.0.0"
+          },
+          "address_derivation": {
+            "status": "unsupported_in_build",
+            "detail": "MlDsa44Account.TryDeriveAddress absent in Solana.Rpc 10.0.0"
+          },
+          "keygen": {
+            "status": "unsupported_in_build",
+            "detail": "MlDsa44Account absent in Solana.Rpc 10.0.0"
+          },
+          "sign": {
+            "status": "unsupported_in_build",
+            "detail": "BuildV2 / MlDsa44Account absent in Solana.Rpc 10.0.0"
+          },
+          "verify": {
+            "status": "unsupported_in_build",
+            "detail": "TxV2 ML-DSA-44 VerifySignatures absent in Solana.Rpc 10.0.0"
+          },
+          "mixed_signers": {
+            "status": "unsupported_in_build",
+            "detail": "Typed V2 mixed-signer API absent in Solana.Rpc 10.0.0"
+          },
+          "edgenet_finalization": {
+            "status": "not_run_offline_policy",
+            "detail": "Solana.Rpc 10.0.0 cannot encode TxV2; SolPQ harness does not broadcast."
+          }
+        }
+      }
+    },
+    {
+      "id": "linux-ubuntu2404-openssl30",
+      "label": "Linux (Ubuntu 24.04.5 LTS, OpenSSL 3.0.13, .NET 10.0.16)",
+      "platform": "linux",
+      "verifiedAt": "2026-12-30T15:21:56Z",
+      "executionMode": "docker-offline-sandbox",
+      "command": "python3 scripts/verify_solnet_txv2.py --commit 545c32b4169cc24226dd87157db887cf9e2a6e05 --docker-image mcr.microsoft.com/dotnet/sdk:10.0 --target-framework net10.0 --skip-nuget",
+      "dockerImage": "mcr.microsoft.com/dotnet/sdk:10.0",
+      "dockerImageDigest": "mcr.microsoft.com/dotnet/sdk@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60",
+      "dotnetSdkVersion": "10.0.405",
+      "targetFramework": "net10.0",
+      "opensslLibrary": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "runtime": {
+        "osDescription": "Ubuntu 24.04.5 LTS",
+        "osArchitecture": "Arm64",
+        "runtimeIdentifier": "linux-arm64",
+        "frameworkDescription": ".NET 10.0.16",
+        "mldsaIsSupported": false,
+        "solnetMlDsa44IsSupported": false
+      },
+      "sourceSummary": {
+        "v2FixturesTotal": 4,
+        "v2DecodeExact": 4,
+        "v2ReserializeExact": 4,
+        "v2AddressDerivedAll": 4,
+        "v2VerifyPassed": 0,
+        "v2VerifyBlocked": 4,
+        "v2VerifyRejected": 0,
+        "pqVectorsTotal": 6,
+        "pqVectorsDecodeExact": 6,
+        "pqVectorsReserializeExact": 6,
+        "pqVectorsMatchedExpectation": 0,
+        "pqVectorsBlocked": 6
+      },
+      "sourceFixtures": [
+        {
+          "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+          "format": "legacy",
+          "cluster": "edgenet",
+          "bytes": 215,
+          "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "legacy",
+            "feePayer": "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+            "recentBlockhash": "A1RxwZRrqgXbW8qa44nHodhSsvaPaAganpVP1fVVc4i3",
+            "instructionsCount": 1,
+            "signaturesCount": 1
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 215,
+          "reserializedSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+          "format": "v0",
+          "cluster": "mainnet",
+          "bytes": 599,
+          "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v0",
+            "feePayer": "DSTLUmT2ecyjmjQu8i6urqdvZfXoGkcRrFVgJCM4TnEG",
+            "recentBlockhash": "HasFPJpAotfGUxgAYCNWCqBtGscpJpdVyWXfvnqvL5G",
+            "instructionsCount": 3,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 599,
+          "reserializedSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+          "format": "v1",
+          "cluster": "mainnet",
+          "bytes": 1019,
+          "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v1",
+            "feePayer": "4QDkxMwV7Eb7VXQe56nBME6ymjPHZR19XHiNU87qxzUM",
+            "recentBlockhash": "CfQNBA6L2bwzbKTHoaK6csa9MwTNfba3JvxruQWDwDyA",
+            "instructionsCount": 5,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 1019,
+          "reserializedSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3898,
+          "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "94nAhNfVJsLdxw1iPQrzhausyX52gAY4hdv7uQkPnomR",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 164,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3898,
+          "reserializedSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3906,
+          "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "GZTXvRhoD6BhC3rzycREnFsbh95hmgMbJfySXirtGhDc",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 172,
+            "computeUnitLimit": 50000,
+            "priorityFee": "25000",
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3906,
+          "reserializedSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 4013,
+          "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "AUuFCGoyvdmQ6YUh9MxcH15oBtsEugscbTPDdDeU755K",
+            "instructionsCount": 2,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 4,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 214,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "ed25519",
+                "schemeByte": 0,
+                "bump": 0,
+                "publicKeyLength": 0,
+                "signatureLength": 64,
+                "accountKey": "c7shF4DscfDXu5vZbkdj5MHLdfqbp9yn5P98ecds7Bx"
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 4013,
+          "reserializedSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 8192,
+          "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "5ybFtATDhDcaTv6LFrU1tgUnoG9MkvwrnKgaa4ay2Lz3",
+            "instructionsCount": 3,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 2,
+            "accountKeysCount": 5,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 724,
+            "computeUnitLimit": 400000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "addressDerived": true,
+                "derivedAddress": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 8192,
+          "reserializedSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        }
+      ],
+      "sourcePqVectors": [
+        {
+          "vector": "mldsa44_single_v2",
+          "expected": "verify",
+          "bytes": 3902,
+          "wireSha256": "7fe12d57c5f251304c016a06a286541ef2745dbf60a39c3f8fde3ca2ca01acd5",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_two_signer_12kib",
+          "expected": "verify",
+          "bytes": 8730,
+          "wireSha256": "99f0772135c3dbd5079f7412a030379d6ec9756907007afb47087b68896649d2",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mixed_ed25519_mldsa44_v2",
+          "expected": "verify",
+          "bytes": 4017,
+          "wireSha256": "d51017a4a8de784968bc02373064f75a725122cb48a34b721efb7005ead276e3",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_forged_signature",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "9da4ff088451803c9365adb65434854af8d4f984b1ba1f901966c1bee9523813",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_tampered_message",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "04655f9d1dde4f00129a7395a9d63d05ffd68f1254b3ded2e2d803f88267633d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_wrong_pubkey",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "2423048fbf69371d4a9466b8907c55ed9a755fac581a1fadd3d657510b764d2d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        }
+      ],
+      "sourceCapabilities": {
+        "decode": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures decoded with verified fields"
+        },
+        "serialize": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures reserialized byte-for-byte"
+        },
+        "address_derivation": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures matched TryDeriveAddress for every ML-DSA-44 slot without native crypto"
+        },
+        "keygen": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "sign_ed25519_v2": {
+          "status": "passed",
+          "detail": "Offline Ed25519-only V2 build (229 B), exact round-trip, verify, and tamper rejection",
+          "bytes": 229
+        },
+        "sign": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "verify": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException on 4/4 TxV2 fixtures and 6/6 PQ vectors (MLDsa.IsSupported=False)"
+        },
+        "mixed_signers": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "edgenet_finalization": {
+          "status": "not_run_offline_policy",
+          "detail": "SolPQ verification harness is strictly offline (no live signing, RPC broadcast, or spending)."
+        }
+      },
+      "nugetComparison": null
+    },
+    {
+      "id": "macos-arm64-net11",
+      "label": "macOS 27.2 (Apple Silicon arm64, .NET 11.0.1)",
+      "platform": "macos",
+      "verifiedAt": "2026-12-30T15:21:45Z",
+      "executionMode": "local-sandbox",
+      "command": "python3 scripts/verify_solnet_txv2.py --commit 545c32b4169cc24226dd87157db887cf9e2a6e05 --target-framework net11.0",
+      "dockerImage": null,
+      "dockerImageDigest": null,
+      "dotnetSdkVersion": "11.0.101",
+      "targetFramework": "net11.0",
+      "opensslLibrary": null,
+      "runtime": {
+        "osDescription": "macOS 27.2.0",
+        "osArchitecture": "Arm64",
+        "runtimeIdentifier": "osx-arm64",
+        "frameworkDescription": ".NET 11.0.1",
+        "mldsaIsSupported": false,
+        "solnetMlDsa44IsSupported": false
+      },
+      "sourceSummary": {
+        "v2FixturesTotal": 4,
+        "v2DecodeExact": 4,
+        "v2ReserializeExact": 4,
+        "v2AddressDerivedAll": 4,
+        "v2VerifyPassed": 0,
+        "v2VerifyBlocked": 4,
+        "v2VerifyRejected": 0,
+        "pqVectorsTotal": 6,
+        "pqVectorsDecodeExact": 6,
+        "pqVectorsReserializeExact": 6,
+        "pqVectorsMatchedExpectation": 0,
+        "pqVectorsBlocked": 6
+      },
+      "sourceFixtures": [
+        {
+          "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+          "format": "legacy",
+          "cluster": "edgenet",
+          "bytes": 215,
+          "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "legacy",
+            "feePayer": "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+            "recentBlockhash": "A1RxwZRrqgXbW8qa44nHodhSsvaPaAganpVP1fVVc4i3",
+            "instructionsCount": 1,
+            "signaturesCount": 1
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 215,
+          "reserializedSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+          "format": "v0",
+          "cluster": "mainnet",
+          "bytes": 599,
+          "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v0",
+            "feePayer": "DSTLUmT2ecyjmjQu8i6urqdvZfXoGkcRrFVgJCM4TnEG",
+            "recentBlockhash": "HasFPJpAotfGUxgAYCNWCqBtGscpJpdVyWXfvnqvL5G",
+            "instructionsCount": 3,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 599,
+          "reserializedSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+          "format": "v1",
+          "cluster": "mainnet",
+          "bytes": 1019,
+          "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v1",
+            "feePayer": "4QDkxMwV7Eb7VXQe56nBME6ymjPHZR19XHiNU87qxzUM",
+            "recentBlockhash": "CfQNBA6L2bwzbKTHoaK6csa9MwTNfba3JvxruQWDwDyA",
+            "instructionsCount": 5,
+            "signaturesCount": 2
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 1019,
+          "reserializedSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "not_applicable_control",
+          "signatureVerifyError": null,
+          "tamperRejectStatus": "not_applicable_control"
+        },
+        {
+          "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3898,
+          "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "94nAhNfVJsLdxw1iPQrzhausyX52gAY4hdv7uQkPnomR",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 164,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3898,
+          "reserializedSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 3906,
+          "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "GZTXvRhoD6BhC3rzycREnFsbh95hmgMbJfySXirtGhDc",
+            "instructionsCount": 1,
+            "signaturesCount": 1,
+            "requiredSignatures": 1,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 3,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 172,
+            "computeUnitLimit": 50000,
+            "priorityFee": "25000",
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 3906,
+          "reserializedSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 4013,
+          "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "AUuFCGoyvdmQ6YUh9MxcH15oBtsEugscbTPDdDeU755K",
+            "instructionsCount": 2,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 1,
+            "accountKeysCount": 4,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 214,
+            "computeUnitLimit": 200000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "ed25519",
+                "schemeByte": 0,
+                "bump": 0,
+                "publicKeyLength": 0,
+                "signatureLength": 64,
+                "accountKey": "c7shF4DscfDXu5vZbkdj5MHLdfqbp9yn5P98ecds7Bx"
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 4013,
+          "reserializedSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        },
+        {
+          "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+          "format": "v2",
+          "cluster": "edgenet",
+          "bytes": 8192,
+          "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "decodeStatus": "ok",
+          "decodeError": null,
+          "decodedFields": {
+            "version": "v2",
+            "feePayer": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+            "recentBlockhash": "5ybFtATDhDcaTv6LFrU1tgUnoG9MkvwrnKgaa4ay2Lz3",
+            "instructionsCount": 3,
+            "signaturesCount": 2,
+            "requiredSignatures": 2,
+            "readOnlySignedAccounts": 0,
+            "readOnlyUnsignedAccounts": 2,
+            "accountKeysCount": 5,
+            "feePayerHex": "a76bf120b20b7206f75147a42efd1d0e0f0ced92eaae5bc1cdadedda6784a065",
+            "messageBytes": 724,
+            "computeUnitLimit": 400000,
+            "priorityFee": null,
+            "loadedAccountsDataSizeLimit": 2097152,
+            "heapSize": null,
+            "signatures": [
+              {
+                "index": 0,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "addressDerived": true,
+                "derivedAddress": "CGYYtqxvS9KEMtTLP9JofHnwELAW8y9QNRe1xgcWWE1S",
+                "derivedAddressMatchesAccountKey": true
+              },
+              {
+                "index": 1,
+                "scheme": "mlDsa44",
+                "schemeByte": 1,
+                "bump": 252,
+                "publicKeyLength": 1312,
+                "signatureLength": 2420,
+                "accountKey": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "addressDerived": true,
+                "derivedAddress": "CbaxHy1QV7hp8ngYQczwQmEAdu7VgD8ixRK8iR9scCiz",
+                "derivedAddressMatchesAccountKey": true
+              }
+            ],
+            "allMlDsaAddressesMatchAccountKeys": true
+          },
+          "reserializeStatus": "exact_match",
+          "reserializedBytes": 8192,
+          "reserializedSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+          "reserializeError": null,
+          "signatureVerifyStatus": "environment_blocker",
+          "signatureVerifyError": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "tamperRejectStatus": "environment_blocker"
+        }
+      ],
+      "sourcePqVectors": [
+        {
+          "vector": "mldsa44_single_v2",
+          "expected": "verify",
+          "bytes": 3902,
+          "wireSha256": "7fe12d57c5f251304c016a06a286541ef2745dbf60a39c3f8fde3ca2ca01acd5",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_two_signer_12kib",
+          "expected": "verify",
+          "bytes": 8730,
+          "wireSha256": "99f0772135c3dbd5079f7412a030379d6ec9756907007afb47087b68896649d2",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mixed_ed25519_mldsa44_v2",
+          "expected": "verify",
+          "bytes": 4017,
+          "wireSha256": "d51017a4a8de784968bc02373064f75a725122cb48a34b721efb7005ead276e3",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_forged_signature",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "9da4ff088451803c9365adb65434854af8d4f984b1ba1f901966c1bee9523813",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_tampered_message",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "04655f9d1dde4f00129a7395a9d63d05ffd68f1254b3ded2e2d803f88267633d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        },
+        {
+          "vector": "mldsa44_wrong_pubkey",
+          "expected": "reject",
+          "bytes": 3902,
+          "wireSha256": "2423048fbf69371d4a9466b8907c55ed9a755fac581a1fadd3d657510b764d2d",
+          "decodeStatus": "ok",
+          "reserializeStatus": "exact_match",
+          "verifyStatus": "environment_blocker",
+          "error": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider.",
+          "matchedExpectation": false
+        }
+      ],
+      "sourceCapabilities": {
+        "decode": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures decoded with verified fields"
+        },
+        "serialize": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures reserialized byte-for-byte"
+        },
+        "address_derivation": {
+          "status": "passed",
+          "detail": "4/4 TxV2 Edgenet fixtures matched TryDeriveAddress for every ML-DSA-44 slot without native crypto"
+        },
+        "keygen": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "sign_ed25519_v2": {
+          "status": "passed",
+          "detail": "Offline Ed25519-only V2 build (229 B), exact round-trip, verify, and tamper rejection",
+          "bytes": 229
+        },
+        "sign": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "verify": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException on 4/4 TxV2 fixtures and 6/6 PQ vectors (MLDsa.IsSupported=False)"
+        },
+        "mixed_signers": {
+          "status": "environment_blocker",
+          "detail": "PlatformNotSupportedException: ML-DSA requires a supported .NET platform provider."
+        },
+        "edgenet_finalization": {
+          "status": "not_run_offline_policy",
+          "detail": "SolPQ verification harness is strictly offline (no live signing, RPC broadcast, or spending)."
+        }
+      },
+      "nugetComparison": {
+        "package": "Solana.Rpc",
+        "version": "10.0.0",
+        "runtime": {
+          "osDescription": "macOS 27.2.0",
+          "osArchitecture": "Arm64",
+          "runtimeIdentifier": "osx-arm64",
+          "frameworkDescription": ".NET 11.0.1",
+          "mldsaIsSupported": false,
+          "solnetMlDsa44IsSupported": null
+        },
+        "summary": {
+          "v2FixturesTotal": 4,
+          "v2DecodeExact": 0,
+          "v2ReserializeExact": 0,
+          "v2Rejected": 4
+        },
+        "fixtures": [
+          {
+            "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+            "format": "legacy",
+            "cluster": "edgenet",
+            "bytes": 215,
+            "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "legacy",
+              "feePayer": "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+              "recentBlockhash": "A1RxwZRrqgXbW8qa44nHodhSsvaPaAganpVP1fVVc4i3",
+              "instructionsCount": 1,
+              "signaturesCount": 1
+            },
+            "reserializeStatus": "exact_match",
+            "reserializedBytes": 215,
+            "reserializedSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+            "format": "v0",
+            "cluster": "mainnet",
+            "bytes": 599,
+            "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "v0",
+              "feePayer": "DSTLUmT2ecyjmjQu8i6urqdvZfXoGkcRrFVgJCM4TnEG",
+              "recentBlockhash": "HasFPJpAotfGUxgAYCNWCqBtGscpJpdVyWXfvnqvL5G",
+              "instructionsCount": 3,
+              "signaturesCount": 2
+            },
+            "reserializeStatus": "different_bytes",
+            "reserializedBytes": 599,
+            "reserializedSha256": "1a2764cea8af472ef91dacc3b5eac95cfc43d82fa35f3d83e497725d807a6367",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+            "format": "v1",
+            "cluster": "mainnet",
+            "bytes": 1019,
+            "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+            "decodeStatus": "ok",
+            "decodeError": null,
+            "decodedFields": {
+              "version": "v1",
+              "feePayer": "4QDkxMwV7Eb7VXQe56nBME6ymjPHZR19XHiNU87qxzUM",
+              "recentBlockhash": "CfQNBA6L2bwzbKTHoaK6csa9MwTNfba3JvxruQWDwDyA",
+              "instructionsCount": 5,
+              "signaturesCount": 2
+            },
+            "reserializeStatus": "exact_match",
+            "reserializedBytes": 1019,
+            "reserializedSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4",
+            "reserializeError": null,
+            "signatureVerifyStatus": "not_applicable_control",
+            "signatureVerifyError": null
+          },
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 3898,
+            "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 3906,
+            "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 4013,
+            "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "format": "v2",
+            "cluster": "edgenet",
+            "bytes": 8192,
+            "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4",
+            "decodeStatus": "rejected",
+            "decodeError": "ArgumentOutOfRangeException: Specified argument was out of the range of valid values.",
+            "decodedFields": null,
+            "reserializeStatus": "skipped",
+            "reserializedBytes": null,
+            "reserializedSha256": null,
+            "reserializeError": null,
+            "signatureVerifyStatus": "unsupported_in_build",
+            "signatureVerifyError": "Solana.Rpc 10.0.0 rejects TxV2 during deserialization and has no MlDsa44Account API."
+          }
+        ],
+        "capabilities": {
+          "decode": {
+            "status": "rejected",
+            "detail": "0/4 TxV2 Edgenet fixtures decoded; Solana.Rpc 10.0.0 rejects TxV2"
+          },
+          "serialize": {
+            "status": "rejected",
+            "detail": "TxV2 serialization absent in Solana.Rpc 10.0.0"
+          },
+          "address_derivation": {
+            "status": "unsupported_in_build",
+            "detail": "MlDsa44Account.TryDeriveAddress absent in Solana.Rpc 10.0.0"
+          },
+          "keygen": {
+            "status": "unsupported_in_build",
+            "detail": "MlDsa44Account absent in Solana.Rpc 10.0.0"
+          },
+          "sign": {
+            "status": "unsupported_in_build",
+            "detail": "BuildV2 / MlDsa44Account absent in Solana.Rpc 10.0.0"
+          },
+          "verify": {
+            "status": "unsupported_in_build",
+            "detail": "TxV2 ML-DSA-44 VerifySignatures absent in Solana.Rpc 10.0.0"
+          },
+          "mixed_signers": {
+            "status": "unsupported_in_build",
+            "detail": "Typed V2 mixed-signer API absent in Solana.Rpc 10.0.0"
+          },
+          "edgenet_finalization": {
+            "status": "not_run_offline_policy",
+            "detail": "Solana.Rpc 10.0.0 cannot encode TxV2; SolPQ harness does not broadcast."
+          }
+        }
+      }
+    }
+  ],
+  "upstreamReported": {
+    "edgenetFinalization": {
+      "status": "upstream_reported",
+      "independentlyRebroadcastBySolPQ": false,
+      "transaction": "906deb3829d863ea5405ef2b1e26884a109d4a1c10d3416e090b3718221b094b",
+      "slot": 3152557,
+      "bytes": 3963,
+      "lamports": 1000000,
+      "feeLamports": 10000,
+      "signers": "Mixed Ed25519 source + ML-DSA-44 fee payer",
+      "cluster": "Edgenet 5.0.0-alpha.2 (experimental; Devnet 4.5.2 rejected V2 during upstream check)",
+      "sourceUrl": "https://github.com/bmresearch/Solnet/blob/545c32b4169cc24226dd87157db887cf9e2a6e05/docs/articles/transaction_v2.md",
+      "explorerUrl": "https://explorer.solana.com/tx/906deb3829d863ea5405ef2b1e26884a109d4a1c10d3416e090b3718221b094b?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com"
+    }
+  },
+  "references": [
+    {
+      "label": "Solnet TxV2 documentation (pinned commit)",
+      "url": "https://github.com/bmresearch/Solnet/blob/545c32b4169cc24226dd87157db887cf9e2a6e05/docs/articles/transaction_v2.md"
+    },
+    {
+      "label": "Solnet MlDsa44Account implementation",
+      "url": "https://github.com/bmresearch/Solnet/blob/545c32b4169cc24226dd87157db887cf9e2a6e05/src/Solnet.Wallet/MlDsa44Account.cs"
+    },
+    {
+      "label": "Solnet VersionedTransaction.V2 implementation",
+      "url": "https://github.com/bmresearch/Solnet/blob/545c32b4169cc24226dd87157db887cf9e2a6e05/src/Solnet.Rpc/Models/VersionedTransaction.V2.cs"
+    },
+    {
+      "label": "Microsoft .NET cross-platform cryptography (ML-DSA)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography#ml-dsa"
+    },
+    {
+      "label": "Microsoft MLDsa.IsSupported API reference",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mldsa.issupported"
+    },
+    {
+      "label": "SIMD-0759: Typed Transaction Signers",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md"
+    }
+  ]
+}

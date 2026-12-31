@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Keep coordinated @noble/* releases in one PR instead of three separate PRs.
+      noble-crypto:
+        patterns:
+          - "@noble/*"
+      fontsource:
+        patterns:
+          - "@fontsource/*"
+          - "@fontsource-variable/*"
+      # First matching group wins. Keep the two package families above this rule.
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Fontsource 6 removed the static WOFF files used by next/og in lib/share.tsx.
+      - dependency-name: "@fontsource/geist"
+        versions: ["6.x"]
+      - dependency-name: "@fontsource/geist-mono"
+        versions: ["6.x"]
+      # CI runs node-version: 22 in .github/workflows/verify-scanners.yml.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

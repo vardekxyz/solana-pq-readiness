@@ -1,0 +1,123 @@
+# Local settings and credentials. Keep example configuration visible.
+.env*
+!.env.example
+!.env.*.example
+!.env.sample
+.vercel/
+.devgod/
+.scratch/
+
+# Next.js static export and package manager caches
+node_modules/
+.pnpm-store/
+/.next/
+/out/
+/public/badge/*/*.svg
+/public/repositories/*/*.json
+/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Playwright and coverage reports
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/coverage/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python environments, bytecode and tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Compatibility builds. Preserve lockfiles, fixtures and measured results.
+/compat/*/target/
+/replay/shred-count/target/
+/compat/crates/*/target/
+/compat/*/.src/
+/compat/dotnet/bin/
+/compat/dotnet/obj/
+/compat/jvm/build/
+/compat/jvm/.gradle/
+
+# Editor and OS temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Helius LaserStream harness outputs
+/replay/laserstream/out/
+
+# Local previews and launch drafts
+/site_preview.png
+/site_preview_v2.png
+/site_preview_logos.png
+/site_preview_simulator.png
+/hero.html
+/pq_scoreboard_hero.png
+/x_launch_draft.md
+bench/.src/
+bench/target/
+bench/results/infra-*.json
+
+# Operator-only files, including accidental copies outside the collector directory
+budget.json
+credentials.json
+auth.json
+keypair.json
+wallet-key.json
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.ndjson
+*.har
+*.log
+*.pem
+*.p12
+*.pfx
+*.key
+*.plist
+
+# Local identities, editor/agent state and package manager settings
+.ssh/
+.aws/
+.gnupg/
+.idea/
+.claude/
+.cursor/
+.orca/
+.codex/
+.gemini/
+.vscode/
+id_rsa
+id_ed25519
+.npmrc
+.netrc
+.pypirc
+cookies.txt
+*.jks
+
+# Local Infrastructure Lab captures and exporter input
+validator-io*.json
+validator-metrics*.json
+
+# Local paired-capture manifests
+validator-capture*.json

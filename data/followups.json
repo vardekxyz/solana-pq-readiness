@@ -1,0 +1,46 @@
+[
+  {
+    "repo": "helius-labs/helius-sdk",
+    "reason": "helius-sdk 5.0.1 is out. We tested 5.0.0."
+  },
+  {
+    "repo": "helius-labs/helius-sdk",
+    "reason": "package.json changed since the V2 test."
+  },
+  {
+    "repo": "jito-foundation/firebam",
+    "reason": "FireBAM 26.12.2 is out (v26.12.2). We read the ranking code of 26.12.0. Update data/size-rules.json."
+  },
+  {
+    "repo": "jito-foundation/firebam",
+    "reason": "FireBAM 26.12.2 is out. We tested 26.12.1."
+  },
+  {
+    "repo": "MeteoraAg/meteora-invent",
+    "reason": "A check changed: off_curve: PARTIAL to PASS, wire_limit: FAIL to PASS, txv2_config: FAIL to PASS, sdk_readiness: FAIL to PASS. Read the new code and update compat."
+  },
+  {
+    "repo": "okx/js-wallet-sdk",
+    "reason": "@okxweb3/coin-solana 2.4.17 is out. We tested 2.4.12."
+  },
+  {
+    "repo": "okx/js-wallet-sdk",
+    "reason": "bu-packages/coin-solana/src/lib changed since the V2 test."
+  },
+  {
+    "repo": "pq402/pq402",
+    "reason": "@pq402xyz/sdk 0.12.0 is out. We tested 0.11.1."
+  },
+  {
+    "repo": "smartcontractkit/chainlink-solana",
+    "reason": "go.mod changed since the V2 test."
+  },
+  {
+    "repo": "solana-foundation/solana-go",
+    "reason": "solana-go 2.5.0 is out. We tested 2.4.0."
+  },
+  {
+    "repo": "streamflow-finance/js-sdk",
+    "reason": "packages/common/package.json changed since the V2 test."
+  }
+]

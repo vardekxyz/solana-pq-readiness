@@ -1,0 +1,871 @@
+{
+  "action": "0c40420f000000000006",
+  "vaultTransactionBytes": 285,
+  "proposalBytes": 358,
+  "rows": [
+    {
+      "threshold": 2,
+      "route": "direct",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "A",
+            "B"
+          ],
+          "keys": 7,
+          "message": 286,
+          "bytes": 7754
+        }
+      ],
+      "peak": 7754,
+      "total": 7754,
+      "fees": 10000
+    },
+    {
+      "threshold": 2,
+      "route": "packed",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "A"
+          ],
+          "keys": 6,
+          "message": 484,
+          "bytes": 4218
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "B"
+          ],
+          "keys": 10,
+          "message": 399,
+          "bytes": 4133
+        }
+      ],
+      "peak": 4218,
+      "total": 8351,
+      "fees": 10000
+    },
+    {
+      "threshold": 2,
+      "route": "pair",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create, propose, approve together and execute",
+          "signers": [
+            "A",
+            "B"
+          ],
+          "keys": 12,
+          "message": 713,
+          "bytes": 8181
+        }
+      ],
+      "peak": 8181,
+      "total": 8181,
+      "fees": 10000
+    },
+    {
+      "threshold": 2,
+      "route": "split",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "A"
+          ],
+          "keys": 5,
+          "message": 410,
+          "bytes": 4144
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "A"
+          ],
+          "keys": 5,
+          "message": 228,
+          "bytes": 3962
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "A"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "B"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "B"
+          ],
+          "keys": 10,
+          "message": 383,
+          "bytes": 4117
+        }
+      ],
+      "peak": 4144,
+      "total": 20063,
+      "fees": 25000
+    },
+    {
+      "threshold": 2,
+      "route": "direct",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "sponsor",
+            "A",
+            "B"
+          ],
+          "keys": 8,
+          "message": 318,
+          "bytes": 7851
+        }
+      ],
+      "peak": 7851,
+      "total": 7851,
+      "fees": 15000
+    },
+    {
+      "threshold": 2,
+      "route": "packed",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 4315
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 11,
+          "message": 431,
+          "bytes": 4230
+        }
+      ],
+      "peak": 4315,
+      "total": 8545,
+      "fees": 20000
+    },
+    {
+      "threshold": 2,
+      "route": "pair",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create, propose, approve together and execute",
+          "signers": [
+            "sponsor",
+            "A",
+            "B"
+          ],
+          "keys": 13,
+          "message": 745,
+          "bytes": 8278
+        }
+      ],
+      "peak": 8278,
+      "total": 8278,
+      "fees": 15000
+    },
+    {
+      "threshold": 2,
+      "route": "split",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 442,
+          "bytes": 4241
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 260,
+          "bytes": 4059
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 11,
+          "message": 415,
+          "bytes": 4214
+        }
+      ],
+      "peak": 4241,
+      "total": 20548,
+      "fees": 50000
+    },
+    {
+      "threshold": 2,
+      "route": "direct",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "sponsor",
+            "A",
+            "B"
+          ],
+          "keys": 8,
+          "message": 318,
+          "bytes": 11520
+        }
+      ],
+      "peak": 11520,
+      "total": 11520,
+      "fees": 15000
+    },
+    {
+      "threshold": 2,
+      "route": "packed",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 7984
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 11,
+          "message": 431,
+          "bytes": 7899
+        }
+      ],
+      "peak": 7984,
+      "total": 15883,
+      "fees": 20000
+    },
+    {
+      "threshold": 2,
+      "route": "pair",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create, propose, approve together and execute",
+          "signers": [
+            "sponsor",
+            "A",
+            "B"
+          ],
+          "keys": 13,
+          "message": 745,
+          "bytes": 11947
+        }
+      ],
+      "peak": 11947,
+      "total": 11947,
+      "fees": 15000
+    },
+    {
+      "threshold": 2,
+      "route": "split",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 442,
+          "bytes": 7910
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 260,
+          "bytes": 7728
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 11,
+          "message": 415,
+          "bytes": 7883
+        }
+      ],
+      "peak": 7910,
+      "total": 38893,
+      "fees": 50000
+    },
+    {
+      "threshold": 3,
+      "route": "direct",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "A",
+            "B",
+            "C"
+          ],
+          "keys": 8,
+          "message": 319,
+          "bytes": 11521
+        }
+      ],
+      "peak": 11521,
+      "total": 11521,
+      "fees": 15000
+    },
+    {
+      "threshold": 3,
+      "route": "packed",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "A"
+          ],
+          "keys": 6,
+          "message": 484,
+          "bytes": 4218
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "B"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "C"
+          ],
+          "keys": 10,
+          "message": 399,
+          "bytes": 4133
+        }
+      ],
+      "peak": 4218,
+      "total": 12271,
+      "fees": 15000
+    },
+    {
+      "threshold": 3,
+      "route": "pair",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "A"
+          ],
+          "keys": 6,
+          "message": 484,
+          "bytes": 4218
+        },
+        {
+          "label": "B and C approve together and C executes",
+          "signers": [
+            "B",
+            "C"
+          ],
+          "keys": 11,
+          "message": 447,
+          "bytes": 7915
+        }
+      ],
+      "peak": 7915,
+      "total": 12133,
+      "fees": 15000
+    },
+    {
+      "threshold": 3,
+      "route": "split",
+      "payer": "member",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "A"
+          ],
+          "keys": 5,
+          "message": 410,
+          "bytes": 4144
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "A"
+          ],
+          "keys": 5,
+          "message": 228,
+          "bytes": 3962
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "A"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "B"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Approve proposal 3",
+          "signers": [
+            "C"
+          ],
+          "keys": 4,
+          "message": 186,
+          "bytes": 3920
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "C"
+          ],
+          "keys": 10,
+          "message": 383,
+          "bytes": 4117
+        }
+      ],
+      "peak": 4144,
+      "total": 23983,
+      "fees": 30000
+    },
+    {
+      "threshold": 3,
+      "route": "direct",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "sponsor",
+            "A",
+            "B",
+            "C"
+          ],
+          "keys": 9,
+          "message": 351,
+          "bytes": 11618
+        }
+      ],
+      "peak": 11618,
+      "total": 11618,
+      "fees": 20000
+    },
+    {
+      "threshold": 3,
+      "route": "packed",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 4315
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 11,
+          "message": 431,
+          "bytes": 4230
+        }
+      ],
+      "peak": 4315,
+      "total": 12562,
+      "fees": 30000
+    },
+    {
+      "threshold": 3,
+      "route": "pair",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 4315
+        },
+        {
+          "label": "B and C approve together and C executes",
+          "signers": [
+            "sponsor",
+            "B",
+            "C"
+          ],
+          "keys": 12,
+          "message": 479,
+          "bytes": 8012
+        }
+      ],
+      "peak": 8012,
+      "total": 12327,
+      "fees": 25000
+    },
+    {
+      "threshold": 3,
+      "route": "split",
+      "payer": "ed25519",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 442,
+          "bytes": 4241
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 260,
+          "bytes": 4059
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Approve proposal 3",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 4017
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 11,
+          "message": 415,
+          "bytes": 4214
+        }
+      ],
+      "peak": 4241,
+      "total": 24565,
+      "fees": 60000
+    },
+    {
+      "threshold": 3,
+      "route": "direct",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "TransferChecked",
+          "signers": [
+            "sponsor",
+            "A",
+            "B",
+            "C"
+          ],
+          "keys": 9,
+          "message": 351,
+          "bytes": 15287
+        }
+      ],
+      "peak": 15287,
+      "total": 15287,
+      "fees": 20000
+    },
+    {
+      "threshold": 3,
+      "route": "packed",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 7984
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Final approval + execute vault transaction",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 11,
+          "message": 431,
+          "bytes": 7899
+        }
+      ],
+      "peak": 7984,
+      "total": 23569,
+      "fees": 30000
+    },
+    {
+      "threshold": 3,
+      "route": "pair",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create vault transaction + proposal + first approval",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 7,
+          "message": 516,
+          "bytes": 7984
+        },
+        {
+          "label": "B and C approve together and C executes",
+          "signers": [
+            "sponsor",
+            "B",
+            "C"
+          ],
+          "keys": 12,
+          "message": 479,
+          "bytes": 11681
+        }
+      ],
+      "peak": 11681,
+      "total": 19665,
+      "fees": 25000
+    },
+    {
+      "threshold": 3,
+      "route": "split",
+      "payer": "ml-dsa",
+      "steps": [
+        {
+          "label": "Create vault transaction",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 442,
+          "bytes": 7910
+        },
+        {
+          "label": "Create proposal",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 6,
+          "message": 260,
+          "bytes": 7728
+        },
+        {
+          "label": "Approve proposal 1",
+          "signers": [
+            "sponsor",
+            "A"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Approve proposal 2",
+          "signers": [
+            "sponsor",
+            "B"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Approve proposal 3",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 5,
+          "message": 218,
+          "bytes": 7686
+        },
+        {
+          "label": "Execute vault transaction",
+          "signers": [
+            "sponsor",
+            "C"
+          ],
+          "keys": 11,
+          "message": 415,
+          "bytes": 7883
+        }
+      ],
+      "peak": 7910,
+      "total": 46579,
+      "fees": 60000
+    }
+  ]
+}

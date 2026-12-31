@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius JSON-RPC",
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "checkedAt": "2026-12-26T22:08:57.791Z",
+  "firstSlot": 486298511,
+  "lastSlot": 486357457,
+  "sampled": 40000,
+  "returned": 58878,
+  "returnedNotSampled": 18878,
+  "sampledNotReturned": 0,
+  "notReturned": 69,
+  "longestRun": {
+    "firstSlot": 486320433,
+    "lastSlot": 486357457,
+    "blocks": 37000
+  },
+  "matchedSlots": [
+    486298511,
+    486337441,
+    486357457,
+    486346352
+  ],
+  "sampledRanges": [
+    [
+      486298511,
+      486298567
+    ],
+    [
+      486298572,
+      486298659
+    ],
+    [
+      486298664,
+      486299447
+    ],
+    [
+      486299452,
+      486299522
+    ],
+    [
+      486304793,
+      486305792
+    ],
+    [
+      486316984,
+      486317983
+    ],
+    [
+      486320433,
+      486322655
+    ],
+    [
+      486322660,
+      486324763
+    ],
+    [
+      486324768,
+      486338455
+    ],
+    [
+      486338460,
+      486344975
+    ],
+    [
+      486344980,
+      486347378
+    ],
+    [
+      486347380,
+      486350199
+    ],
+    [
+      486350204,
+      486352107
+    ],
+    [
+      486352112,
+      486357457
+    ]
+  ],
+  "returnedRanges": [
+    [
+      486298511,
+      486298567
+    ],
+    [
+      486298572,
+      486298659
+    ],
+    [
+      486298664,
+      486299447
+    ],
+    [
+      486299452,
+      486299599
+    ],
+    [
+      486299604,
+      486299691
+    ],
+    [
+      486299696,
+      486299859
+    ],
+    [
+      486299864,
+      486301835
+    ],
+    [
+      486301840,
+      486302463
+    ],
+    [
+      486302468,
+      486310163
+    ],
+    [
+      486310168,
+      486311099
+    ],
+    [
+      486311104,
+      486312919
+    ],
+    [
+      486312924,
+      486322655
+    ],
+    [
+      486322660,
+      486324763
+    ],
+    [
+      486324768,
+      486338455
+    ],
+    [
+      486338460,
+      486344975
+    ],
+    [
+      486344980,
+      486347378
+    ],
+    [
+      486347380,
+      486350199
+    ],
+    [
+      486350204,
+      486352107
+    ],
+    [
+      486352112,
+      486357457
+    ]
+  ],
+  "summarySha256": [
+    "c017167e67e3c0ee27b9262e2100e8740a080b101c97dc80ea01b47c92ee72f1",
+    "525bd01ff8cc73b6d8d938a19f19c9143359926ccb4f3f9b8033d7c8974a061d",
+    "9a094214a8bf86ef04d0906e8d253780a300f8051f4a5fff20670675d7640d48",
+    "e3d6f7a314bb1af70994fe9feda71281310cdac6cd878501cfd491fe9f03fe53"
+  ],
+  "attribution": "Helius JSON-RPC. Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results.",
+  "support": {
+    "providerId": "helius",
+    "serviceId": "stream-coverage",
+    "category": "complimentary",
+    "label": "Infrastructure support",
+    "statement": "Helius provided complimentary infrastructure access for this research.",
+    "disclosure": "Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results."
+  }
+}

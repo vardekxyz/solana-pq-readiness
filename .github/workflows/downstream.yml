@@ -1,0 +1,123 @@
+name: Downstream compatibility replay
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [solpq-sdk-release]
+  pull_request:
+    paths:
+      - ".github/workflows/downstream.yml"
+      - "scripts/downstream.py"
+      - "compat/run.py"
+      - "compat/results.json"
+      - "compat/wires.json"
+      - "compat/invalid.json"
+      - "compat/read.mjs"
+      - "compat/wallets/**"
+      - "compat/pay/**"
+      - "compat/helius/**"
+      - "compat/providers/**"
+      - "compat/c/**"
+      - "compat/go-firehose/**"
+      - "compat/agave/**"
+      - "compat/views/**"
+      - "compat/shredstream/**"
+      - "compat/yellowstone/**"
+      - "compat/libraries/**"
+      - "compat/js/**"
+      - "compat/apps/snap.mjs"
+      - "compat/apps/snap.test.mjs"
+      - "compat/apps/pinned-source.mjs"
+      - "data/snap-reader.json"
+      - "lib/downstream.ts"
+      - "app/interop/Downstream.tsx"
+      - "app/interop.json/route.ts"
+permissions:
+  contents: read
+concurrency:
+  group: downstream-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+# Use standard public-repository VMs until included Blacksmith capacity is verified.
+jobs:
+  replay:
+    if: github.repository == 'vardekxyz/solpq-research'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [node, native, rust, stream]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_BUILD_JOBS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.group == 'node'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: compat/*/package-lock.json
+      - if: matrix.group == 'native'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: compat/go-firehose/go.mod
+          cache: false
+      - name: Locate Go module downloads
+        if: matrix.group == 'native'
+        id: gomod
+        run: echo "path=$(go env GOMODCACHE)/cache/download" >> "$GITHUB_OUTPUT"
+      - name: Cache Go module downloads
+        if: matrix.group == 'native'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.gomod.outputs.path }}
+          key: gomod-${{ runner.arch }}-${{ hashFiles('compat/go-firehose/go.mod', 'compat/go-firehose/go.sum') }}
+      - name: Select Rust for locked Agave dependencies
+        if: github.event_name == 'pull_request' && (matrix.group == 'rust' || matrix.group == 'stream')
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=1.100.1" >> "$GITHUB_ENV"
+      - name: Cache locked Rust downloads
+        if: matrix.group == 'rust' || matrix.group == 'stream'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.arch }}-${{ matrix.group }}-${{ hashFiles('compat/agave/Cargo.lock', 'compat/views/Cargo.lock', 'compat/shredstream/Cargo.lock', 'compat/yellowstone/Cargo.lock') }}
+      - name: Install protobuf compiler and native build tools
+        if: matrix.group == 'stream'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y protobuf-compiler clang libclang-dev cmake pkg-config libssl-dev
+      - name: Compare exact fixture outcomes
+        run: |
+          python3 scripts/downstream.py --group "${{ matrix.group }}" \
+            --output "$RUNNER_TEMP/downstream.json" --summary "$RUNNER_TEMP/downstream.md"
+      - name: Check report before sharing
+        id: privacy
+        if: always()
+        run: |
+          python3 scripts/check_public.py --export "$RUNNER_TEMP/downstream.json"
+          if test -f "$RUNNER_TEMP/downstream.md"; then
+            python3 scripts/check_public.py --export "$RUNNER_TEMP/downstream.md"
+            cat "$RUNNER_TEMP/downstream.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.privacy.outcome == 'success'
+        with:
+          name: downstream-${{ matrix.group }}
+          path: ${{ runner.temp }}/downstream.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Replay the pinned MetaMask fee normalizer
+        if: matrix.group == 'node'
+        run: |
+          npm ci --ignore-scripts --prefix compat/libraries --no-audit --no-fund
+          npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund
+          node --test compat/apps/snap.test.mjs
+          node compat/apps/snap.mjs --compare --json > "$RUNNER_TEMP/snap-reader.json"
+          diff -u data/snap-reader.json "$RUNNER_TEMP/snap-reader.json"

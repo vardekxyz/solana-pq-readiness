@@ -1,0 +1,258 @@
+{
+  "pairs": [
+    {
+      "top": {
+        "slot": 486446824,
+        "measured": 140,
+        "over12288": 0,
+        "blockhash": "6FE6o9LsU7VSRSG25FXgEeTjyXatMxw4YUSDE3K51hyz"
+      },
+      "peer": {
+        "slot": 486448636,
+        "measured": 101,
+        "over12288": 0,
+        "blockhash": "J1Xc5NPWQoBw8fvoU6xw8XWzayciMFMyQe6BcGXrQ1gV"
+      }
+    },
+    {
+      "top": {
+        "slot": 486445752,
+        "measured": 119,
+        "over12288": 100,
+        "blockhash": "Fum1zDRD1RVzPNJSHrxQ4CpTfe4geaRw8qYASU4qGpib"
+      },
+      "peer": {
+        "slot": 486445965,
+        "measured": 94,
+        "over12288": 0,
+        "blockhash": "2K3YfWmMSF2SWujjp3fcbUq1jJQj6BNAvDGxQ1zFNaRa"
+      }
+    },
+    {
+      "top": {
+        "slot": 486448977,
+        "measured": 117,
+        "over12288": 0,
+        "blockhash": "5kHywF9nHfiv4yTuuKrjitgQ4sbLVThQ8R1TwzDT6XVd"
+      },
+      "peer": {
+        "slot": 486448990,
+        "measured": 88,
+        "over12288": 0,
+        "blockhash": "G54yavfokNcokwrB5p5etwyk6FQVEjk181Jm8Fa9a3gg"
+      }
+    },
+    {
+      "top": {
+        "slot": 486448988,
+        "measured": 117,
+        "over12288": 1,
+        "blockhash": "iGaZjFYFHnn3MuAPJYmvMQmRBb3ZfuZm6DCfdZ4FGWZ"
+      },
+      "peer": {
+        "slot": 486454131,
+        "measured": 86,
+        "over12288": 0,
+        "blockhash": "BQQ1nYGq7PeqSh7bByQimkgWLc6rasykGHFqBBiN2hF"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446540,
+        "measured": 114,
+        "over12288": 0,
+        "blockhash": "9zLZWCgqWSDogcn7NiKukAtRBgtkgGZpkphmCdpBNufF"
+      },
+      "peer": {
+        "slot": 486447978,
+        "measured": 101,
+        "over12288": 8,
+        "blockhash": "H4kiUpzUZw1ypczbZnFPuueXuY8dDHYj65xJ4Awisoto"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446828,
+        "measured": 110,
+        "over12288": 1,
+        "blockhash": "5C3ebLEMV4X3Kfkxgymgwn7tZDS7ryPwvkhiCVtfLgdL"
+      },
+      "peer": {
+        "slot": 486451323,
+        "measured": 95,
+        "over12288": 0,
+        "blockhash": "ABzSFYwnZzLFpTPTX2nmi6NmEsTs9qCCfZF7uZb1iqbb"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446843,
+        "measured": 108,
+        "over12288": 0,
+        "blockhash": "6H4abjQkLBkFJkKJE1cx3xDwzYLrNE27ZrgCsy6qoaiZ"
+      },
+      "peer": {
+        "slot": 486441508,
+        "measured": 82,
+        "over12288": 0,
+        "blockhash": "9DfFp4KCUzhv2Jj4WdFTSyKpXVUqoVxaAZvCYDr4k5a"
+      }
+    },
+    {
+      "top": {
+        "slot": 486447982,
+        "measured": 108,
+        "over12288": 0,
+        "blockhash": "FBL1vUJxJWFgfqN9UvhRyYV3Mqx8m1xyVpqKVdSV7W1C"
+      },
+      "peer": {
+        "slot": 486448643,
+        "measured": 87,
+        "over12288": 1,
+        "blockhash": "FqygKENHCQuLYZvtvf9M1F8taTzH7HayUiE1YTc6Q5LD"
+      }
+    },
+    {
+      "top": {
+        "slot": 486446873,
+        "measured": 103,
+        "over12288": 1,
+        "blockhash": "9u9VEViSXziuWHrMG1eiRm5m7ir6hsWRdvKALTBeqRR6"
+      },
+      "peer": {
+        "slot": 486453336,
+        "measured": 98,
+        "over12288": 1,
+        "blockhash": "7DcuW2NcSpQwbShDfk8xRZjJhN5Lu2sro1VvJ32m5pPk"
+      }
+    },
+    {
+      "top": {
+        "slot": 486447459,
+        "measured": 103,
+        "over12288": 93,
+        "blockhash": "35VVAz15kNA4DM1KUJpxXLu5vxrbxkb4XNguihyKjonQ"
+      },
+      "peer": {
+        "slot": 486451294,
+        "measured": 87,
+        "over12288": 0,
+        "blockhash": "3W4wXyMdgaXBt2rgZWc7nEak9A9qEN3ZgPR5JdPKg1NL"
+      }
+    }
+  ],
+  "top": {
+    "measured": 1139,
+    "over12288": 196,
+    "successful": 733,
+    "successfulOver12288": 196,
+    "bySigner": [
+      {
+        "signers": 1,
+        "measured": 936,
+        "over12288": 0,
+        "successful": 530,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 2,
+        "measured": 7,
+        "over12288": 0,
+        "successful": 7,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 3,
+        "measured": 4,
+        "over12288": 4,
+        "successful": 4,
+        "successfulOver12288": 4
+      },
+      {
+        "signers": 4,
+        "measured": 0,
+        "over12288": 0,
+        "successful": 0,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 5,
+        "measured": 1,
+        "over12288": 1,
+        "successful": 1,
+        "successfulOver12288": 1
+      },
+      {
+        "signers": 6,
+        "measured": 1,
+        "over12288": 1,
+        "successful": 1,
+        "successfulOver12288": 1
+      },
+      {
+        "signers": 7,
+        "measured": 190,
+        "over12288": 190,
+        "successful": 190,
+        "successfulOver12288": 190
+      }
+    ]
+  },
+  "peer": {
+    "measured": 919,
+    "over12288": 10,
+    "successful": 367,
+    "successfulOver12288": 10,
+    "bySigner": [
+      {
+        "signers": 1,
+        "measured": 902,
+        "over12288": 0,
+        "successful": 350,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 2,
+        "measured": 5,
+        "over12288": 0,
+        "successful": 5,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 3,
+        "measured": 4,
+        "over12288": 2,
+        "successful": 4,
+        "successfulOver12288": 2
+      },
+      {
+        "signers": 4,
+        "measured": 8,
+        "over12288": 8,
+        "successful": 8,
+        "successfulOver12288": 8
+      },
+      {
+        "signers": 5,
+        "measured": 0,
+        "over12288": 0,
+        "successful": 0,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 6,
+        "measured": 0,
+        "over12288": 0,
+        "successful": 0,
+        "successfulOver12288": 0
+      },
+      {
+        "signers": 7,
+        "measured": 0,
+        "over12288": 0,
+        "successful": 0,
+        "successfulOver12288": 0
+      }
+    ]
+  }
+}

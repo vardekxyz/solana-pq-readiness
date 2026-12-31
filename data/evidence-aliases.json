@@ -1,0 +1,427 @@
+{
+  "0dotxyz/marginfi-v2": "a0b0805315605651c8480d43442f68a1e56f20dd",
+  "0dotxyz/p0-ts-sdk": "4e33b951d1a24b33856a6e1687d7dc0e199da071",
+  "Astralane/iris-rs": "9068240c2175606f005a7ca853b908cce09a2074",
+  "BitGo/BitGoJS": "8068cd48a1755adb663e0455a494ddde4db90e6f",
+  "BitGo/BitGoWASM": "b5fcfd626ae203646da588fcd312ff39e2a79d21",
+  "Blockdaemon/solana-accountsdb-plugin-kafka": "893c0d35f1e4a8ecfffa9353647141c107413ea2",
+  "Bonasa-Tech/manifest": {
+    "constellation": "725400ca93f0dc4b608b8498fd6e2a6421a82adb",
+    "pq": "10054177ef241ceaac49831a7de86a5c2cea5ce4"
+  },
+  "Bulk-trade/bulk-client": "7f0089886d309ad9af5b7880321777fb14656592",
+  "Crossmint/crossmint-sdk": {
+    "constellation": "096bcfbf916db770b395af15ec75bf7aa3505fed",
+    "pq": "849a215ab0f50ab4d59d35eba9c4e91a67046212"
+  },
+  "Ellipsis-Labs/phoenix-sdk": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+  "Ellipsis-Labs/phoenix-v1": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c",
+  "Ellipsis-Labs/plasma": "86fb3503e3a02c1dea2e8b6c2ed156d61a0b4a1b",
+  "Ellipsis-Labs/rise-public": "e181622f568c444ada2d2db217fa0ef49baddb6c",
+  "Jac0xb/lighthouse": "9590da87a77f0f32091b6e5bf10d257d2f1d236f",
+  "Kamino-Finance/farms-sdk": "cbfc66771d39f2d3ec698eb19e0f25c7a8ee8dce",
+  "Kamino-Finance/kfarms": "f4191331df7d3085e10183a280c00389d6e628c2",
+  "Kamino-Finance/klend": "412225a7feb01dde9eca7bb282279b21228ae595",
+  "Kamino-Finance/klend-sdk": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+  "Kamino-Finance/kliquidity-sdk": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+  "Kamino-Finance/kvault": "59d29856a6e0182a116f1733518ce9f47e84b787",
+  "Kamino-Finance/limo-sdk": "a88fb0f05262bdf51baecea105c13ec9bcb963dc",
+  "Kamino-Finance/scope": "eff5d61b35f21246c02c263087c57f80238f52e7",
+  "KeystoneHQ/keystone3-firmware": "254c4c41b7499488c0a7d69b09ad51927d3f1c53",
+  "LayerZero-Labs/LayerZero-v2": "9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+  "LedgerHQ/app-solana": "b53591062dca08c5440f59d978da44f69291a982",
+  "LedgerHQ/device-sdk-ts": "075877e4cad6851417503d533c7643359ecd03cb",
+  "Lightprotocol/light-protocol": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+  "LiteSVM/litesvm": {
+    "constellation": "0e1d068f631a3db7a6eef7745b926d6e9f921ea1",
+    "pq": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6"
+  },
+  "MetaMask/connect-monorepo": "b606a24752e1f5f8eb4c686cc630d08ae80da51d",
+  "MetaMask/internal-snaps": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+  "MetaMask/solana-wallet-standard": "5307d405b2588a69b1a1064c5ab17aa87af09f51",
+  "MeteoraAg/alpha-vault-sdk": "21a35de604b16604d7ad53123bbb8555dd3e11b2",
+  "MeteoraAg/damm-v1-sdk": {
+    "constellation": "c4ec8ff5f122dc21d66a91800fd71bf40c8a62d5",
+    "pq": "5386170f55d32deed0b4a128a36fd6a34d339610"
+  },
+  "MeteoraAg/damm-v2": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce",
+  "MeteoraAg/damm-v2-go": "d678affe6cbea230c00de9dbba35f78bae055f50",
+  "MeteoraAg/damm-v2-sdk": {
+    "constellation": "38d953af7d6dc2fbb119073cee8ce3a195a6a493",
+    "pq": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0"
+  },
+  "MeteoraAg/dbc-go": "e37ee48ae05fe9250f64a900817df0b2fdee0cf0",
+  "MeteoraAg/dlmm-pro-sdk": {
+    "constellation": "ce0caf1402b38c68abf6821cf50d4b1960e35d7a",
+    "pq": "75625229d07d54552370a7786cf7faa8cf794ae0"
+  },
+  "MeteoraAg/dlmm-sdk": {
+    "constellation": "da1ce975d018240c77516cfd4a3f050a94a8c20a",
+    "pq": "60a7606d20dce8235679512a974482cef71836df"
+  },
+  "MeteoraAg/dynamic-bonding-curve": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127",
+  "MeteoraAg/dynamic-bonding-curve-sdk": {
+    "constellation": "ac72f07d3244afac23dda6927dfe0ac2d8f9377f",
+    "pq": "3d6bdafa6a943058987dc2a218010cc4a45eb764"
+  },
+  "MeteoraAg/dynamic-fee-sharing": "94880e2f2c70f8bb5d74202453254deb30a027a0",
+  "MeteoraAg/dynamic-fee-sharing-sdk": "e94394066bf32f127e70973a00819f6c328bc172",
+  "MeteoraAg/liquidity-distributor-sdk": "5d3bc65fc6a01cac052e8919e16f4a4f2d12e5a9",
+  "MeteoraAg/met-lock-sdk": {
+    "constellation": "fb0d6336d0a4d036ed5c4f7cd0135f3273a6341e",
+    "pq": "df3d824577ffb7e358bdb927669c8cc2fa6fe158"
+  },
+  "MeteoraAg/meteora-invent": "bdc994c3f9e91253a419fd27e6d9f95d77aaba7c",
+  "MeteoraAg/presale-sdk": "de60813c9b4a5b2647b963f5bf6155a3c7c01bec",
+  "MeteoraAg/stake-for-fee-sdk": "f47a354a9fb4b6fad2c3d1abb5c7d78995bdf112",
+  "MeteoraAg/vault-sdk": "39687df74ec8dcd9072402b65cee7431e621abcf",
+  "MeteoraAg/zap-sdk": {
+    "constellation": "a44ba111b5acc583671dd82eb941d2c1e46cd73b",
+    "pq": "6ea614064089e231af8be22333d458859686a4c7"
+  },
+  "Mythic-Project/governance-sdk": "7a36450c45ef52fd52b857df18a456cea9fa23fc",
+  "Mythic-Project/governance-ui": "8c2aa483af7a876dee901625e5a9ed1098e59e88",
+  "Mythic-Project/solana-program-library": "5afaf6f5c85700277a54584d85ef737fda0a8903",
+  "Nagesy7/qubitstead-policy-vault": {
+    "constellation": "7bf60cb83244f8a24f6d1a5a421adf5c651938ca",
+    "pq": "6f167bb24d66f65194bad33eedbf121325286318"
+  },
+  "OneKeyHQ/app-monorepo": {
+    "constellation": "b3706ef56f622e5e7584fa551f8c75c348939295",
+    "pq": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe"
+  },
+  "OneKeyHQ/hardware-js-sdk": {
+    "constellation": "f4cc3bc990ba1b97d783a570f6e41c61b8291991",
+    "pq": "00259aa6d4048950f08afb82deccdeb5d97a2ce4"
+  },
+  "OpenZeppelin/openzeppelin-relayer": {
+    "constellation": "3c5e86c7ff2e85c8ddab79636663e8426a190487",
+    "pq": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227"
+  },
+  "Overclock-Validator/mithril": {
+    "constellation": "9f8ab3629146d1a77b89ac10fcf5f1e03eb7b187",
+    "pq": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca"
+  },
+  "SolanaNameService/sns-sdk": "536f0cbf3c882bc3e4b22396fe8d2213eb00bf25",
+  "Squads-Protocol/public-v4-client": "02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591",
+  "Squads-Protocol/smart-account-program": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+  "Squads-Protocol/v4": "8c41b259aea113d2160f2581498262e32c440dba",
+  "WalletConnect/walletconnect-solana-adapter": "ac921585d572c74a7822be522ba2a4225d25eb39",
+  "Web3Auth/web3auth-web": "96c23154f88800eea2b459f7194408e84f78753d",
+  "allbridge-io/allbridge-core-js-sdk": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+  "anagrambuild/swig-ts": "5ca5557244c858245f247b49ffe4a0a9b3a0943d",
+  "anagrambuild/swig-wallet": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+  "anza-xyz/agave": "3e2d2a39374b71f33cffdc3f4217edda50b5e43a",
+  "anza-xyz/agave-block-production": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+  "anza-xyz/agave-sdk": "fa6de876ed81c1ec9023f7df47d2d49dd9e7e6b0",
+  "anza-xyz/kit": "68a76502621c7a18106eef1395e23440fef681d2",
+  "anza-xyz/kit-plugins": {
+    "constellation": "8381f413d3727a47eff7a774952d4b8c9dc9469e",
+    "pq": "2a165a9a043b27c9cc3c9b72676332959c9f1d91"
+  },
+  "anza-xyz/mollusk": "01995b1103c3d53b8a7e675afe44457ad6570baf",
+  "anza-xyz/pinocchio": "545b17efcbc2552e4e64127c38ef65b73de7f249",
+  "anza-xyz/solana-sdk": "938fca9e49cd56f0ae3db2344f6d6ec2cf180953",
+  "anza-xyz/svm": "11d56df5e356e0a68ac9cef4a001346b4c9475d8",
+  "anza-xyz/tpu-tools": "c390772a042edf986353df8d711bf5075350b5f7",
+  "anza-xyz/wallet-adapter": "3663416165b9a1af734c451e588b40cacd7091c1",
+  "anza-xyz/wallet-standard": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+  "apfitzge/agave": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+  "asymmetric-research/crucible": "1edb139154e3dbeabd26eb8ff1835ef35cd85451",
+  "axelarnetwork/axelar-amplifier-solana": "007229e5c441c2a3ce571cdcf85011251180df0e",
+  "bloXroute-Labs/solana-gateway": "6768347d682efde465055b5d67391b29e54d9ed2",
+  "bloXroute-Labs/solana-trader-quic-client-rust": "d693c29e42a9df943ea981d258c57ce993bad990",
+  "blockworks-foundation/mango-v4": "ee671d24bb4f9386adc2d146f5180d4760838222",
+  "blueshift-gg/quasar": "b0de7db4cd271654a2dcf78807dd865e98e0b339",
+  "blueshift-gg/solana-falcon512": "0ee114f669c08bbaa37a607eb596db0214bd762f",
+  "blueshift-gg/vector": {
+    "constellation": "cff2dafd3b62e667faf0a6778f31b81dee22d11d",
+    "pq": "07d7ca379268e9fad099725ae10c0f5ec957e1af"
+  },
+  "bmresearch/Solnet": {
+    "constellation": "13c4487264f2616b489ee9d500b916354c772ac3",
+    "pq": "545c32b4169cc24226dd87157db887cf9e2a6e05"
+  },
+  "circlefin/solana-cctp-contracts": "ec16e95d28ee47f7832df4203ae07b5981d146fc",
+  "circlefin/solana-gateway-contracts": "7509ee04ac16dae3887e2f32b01fb03c77768479",
+  "codama-idl/codama": {
+    "constellation": "65286a565b0bceba62425587ed6ee4c9541c37e5",
+    "pq": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b"
+  },
+  "coinbase/cdp-sdk": "91e48a6f775d14d0f45292583829e39b59596c21",
+  "cubist-labs/CubeSigner-TypeScript-SDK": "29db4857f25bb971f183efce012283eb97c45885",
+  "debridge-finance/debridge-solana-sdk": "e442dd77f2cab1082a7140be3602314567e4b4b6",
+  "debridge-finance/solana-tx-parser-public": "d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d",
+  "exponent-finance/exponent-core": "8a429680adfae32d74b4e4a3757730d0727b3a1a",
+  "fireblocks/solana-web3-adapter": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f",
+  "firedancer-io/agave": "b9b952e8cff664772328ca22ba00a6b5d4c71316",
+  "firedancer-io/firedancer": {
+    "constellation": "2182226e77d93be91140172b9a8b0da84fcbfb27",
+    "pq": "8b3a8384f375291d96c1fa622a8937c53529615f"
+  },
+  "gemwalletcom/wallet": "fab7f3f8083c037683be8a1cdb0ea3c381ec05c2",
+  "gillsdk/gill": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+  "gmsol-labs/gmx-solana": {
+    "constellation": "7745fb430cfbd73551f1b0eea804fc4716496a00",
+    "pq": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4"
+  },
+  "harmonic/salsa": "76eab104b146e66a5683636e754c954338640fa2",
+  "harmonic/samba": "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
+  "helium/helium-program-library": "abf491d032c769bc94779b41d17cd9923527c479",
+  "helium/tuktuk": "482e9afe08188312e8bca3dc463f4a75ce2db011",
+  "helius-labs/atlas-priority-fee-estimator": "d15db477f400cc7e295837e13e50d785ea3c7965",
+  "helius-labs/helius-rust-sdk": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+  "helius-labs/helius-sdk": {
+    "constellation": "9895478222b216ad12c9f0d8d75a0c4aa19d0cc6",
+    "pq": "4163583530e913ed39f9063823bf50978cce12a2"
+  },
+  "helius-labs/laserstream-sdk": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+  "helius-labs/photon": "fe892b040f1e81e325490eecbd82d538cf02eaa1",
+  "hyperlane-xyz/hyperlane-monorepo": "017221139bf38094b34dcf59fc2056ce302bf0d9",
+  "igneous-labs/S": "66de438b9e049aacc193b5795d26ac055d86d770",
+  "igneous-labs/inf-1.5": "d057423a6999adf65f67710748ad5d1a3f083a80",
+  "igneous-labs/sanctum-router-sdk": "86b987abc1d179210a9a6bb26158341470add27a",
+  "jito-foundation/firebam": "feb3952428db2e2580bccf269ccf2c79612e0000",
+  "jito-foundation/geyser-grpc-plugin": "c9a99618303ccbbea32989088fa3b1523b43979b",
+  "jito-foundation/jito-programs": "71221ce5cf7c798fdccbd9cf0d62792253291d3f",
+  "jito-foundation/jito-solana": "6dae515f3fac2479ed4c222936c4099ef33c11a6",
+  "jito-foundation/jito-tip-router": {
+    "constellation": "d1180173539e343f14f1730095f3f4fd14659bc8",
+    "pq": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1"
+  },
+  "jito-foundation/restaking": "3ca67182bc6294edf996dc13508555a80bc1fbe1",
+  "jito-foundation/stakenet": {
+    "constellation": "b583c749f047f88bfcca99df1d9fce3706888f39",
+    "pq": "cad5228658cd5530a6039c5b3534175613ecb7a8"
+  },
+  "jito-labs/jito-ts": "77e94053c4293de71e100b8b42b592ad7d2e567d",
+  "jito-labs/shredstream-proxy": "b96e369f3165600c02182e3d8e1d01b6aada9fdb",
+  "jup-ag/cli": "67783e135833aee3a38af6a9e60a8d561bf15a37",
+  "jup-ag/jupiter-lend": "7960a14a5a760abc41db3ed1395dc5cb56a1f8db",
+  "jup-ag/jupiter-quote-api-node": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+  "jup-ag/jupusd-program": "d3c5d07937f785cc9b746888dd619f2ee78455c6",
+  "jup-ag/plugin": "fa6f76813817f031af61c60319f43695a9d7abcc",
+  "jup-ag/rfq-webhook-toolkit": "845dee6372b12177a102f23553d45b1254560b23",
+  "kevinheavey/solders": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+  "lamports-dev/richat": {
+    "constellation": "9c1f144c4aa83e1dd07d4fecbb7910f24b55027c",
+    "pq": "45e8df4c674d14c7e81c17a30740e31271ee31a7"
+  },
+  "lazor-kit/lazor-kit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+  "lazor-kit/lazorkit-protocol": "78c85f397beaccdb0b2f0d3441972ca499b4722d",
+  "lifinance/sdk": {
+    "constellation": "6c7e372abb091992cc2dae5b0e84ff8c689312fc",
+    "pq": "5c3823be2ad349f27dc52d501e05dab63f835a2f"
+  },
+  "magicblock-labs/delegation-program": "2f5322b969da5c4393e506f78bc3fc72c22b134c",
+  "magicblock-labs/ephemeral-rollups-sdk": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+  "magicblock-labs/magicblock-validator": {
+    "constellation": "71429484a6fe953862686522e44f6ab3de79ad13",
+    "pq": "cde1a80e99d300dd06f869332312f35864ecd5bb"
+  },
+  "magiclabs/magic-js": "cd41433d93aad58ce6af8829c9676daeec840e84",
+  "marinade-finance/liquid-staking-program": "ee498aa559e9def323ea87d8f84c2e7a3b5ccca2",
+  "marinade-finance/marinade-ts-sdk": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+  "marinade-finance/validator-bonds": "27b039720c59f333b401af767043339314db746f",
+  "mayan-finance/swap-sdk": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+  "metaDAOproject/programs": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a",
+  "metaplex-foundation/cli": {
+    "constellation": "21695df326bfde9ce9fbba007579e4dd8368a946",
+    "pq": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176"
+  },
+  "metaplex-foundation/digital-asset-rpc-infrastructure": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+  "metaplex-foundation/mpl-bubblegum": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0",
+  "metaplex-foundation/mpl-candy-machine": "0244d066c0e85526c4a138655160821380866a95",
+  "metaplex-foundation/mpl-core": "c85a8f2749db92dba69111b79916df1cf523fded",
+  "metaplex-foundation/mpl-core-candy-machine": "f3df373339a16ee647a4cbb6cf79ef6815e81283",
+  "metaplex-foundation/mpl-hybrid": "8ed3cce6c50fb55fe32fc495171896d6902e2041",
+  "metaplex-foundation/mpl-token-metadata": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
+  "metaplex-foundation/mpl-toolbox": "8853c6ce5b35919442bc70c06853f4ab8f1cc053",
+  "metaplex-foundation/umi": "f442dabbe69d5e43cdb0e61e9703268b6ec227fe",
+  "mrgnlabs/mrgn-ts": "adcfdae468b784ed264976d4fe44722fb0b60903",
+  "nosana-ci/nosana-programs": "79b69715642e650538995ac78d5920885f1929fe",
+  "okx/go-wallet-sdk": "89c5153f4669b0d81658b37bae902b62d495d574",
+  "okx/js-wallet-sdk": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+  "openbook-dex/openbook-v2": "f3e17421e675b083b584867594bf3cf4f675d156",
+  "orao-network/solana-vrf": "d274a8e55e356e5148467c95009534dbb2c5bdd6",
+  "orca-so/tx-sender": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7",
+  "orca-so/whirlpools": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+  "paladin-bladesmith/paladin-solana": "fae920dda9c8086a5e1d5ae54759ac0d275e41ac",
+  "paulmillr/micro-sol-signer": "e721ac0b67f6881ee237219632b384d6651b3b86",
+  "pq402/pq402": {
+    "constellation": "9a262de2b2f4f5c53151980ba57e3f135ee392c0",
+    "pq": "cd29f2a48d3e2b154649ae6165d8ea50ab8b80d8"
+  },
+  "privy-io/node-sdk": "b7392fac448b5caa1f20abff1d2b98db0d62c459",
+  "pyth-network/pyth-crosschain": {
+    "constellation": "22d153271b63d1fd78a5d25ed8f29487ec7bc62b",
+    "pq": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21"
+  },
+  "qavvi/qavvi-agent-kit": "aefca47ae8fa62b3e8ceb31ad187508f118036a2",
+  "quicknode/sdk": "8344bd0899652cba121d61ae949f7964fd121a7e",
+  "rakurai-io/rakurai-validator": "acbe5d424b337afc5dbb5fe232ee30f01a27ee40",
+  "raydium-io/raydium-amm": "4287e6fc88afa10554db0e1bfe61704a131b0f10",
+  "raydium-io/raydium-clmm": {
+    "constellation": "7eb1844e23285189be168f7735ef558fba802c36",
+    "pq": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6"
+  },
+  "raydium-io/raydium-cp-swap": {
+    "constellation": "4de13496fb3d80a69265cc9765f497f13a877908",
+    "pq": "3d69122790e97cd6aff24e8ba95940793773f58c"
+  },
+  "raydium-io/raydium-sdk-V2": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+  "regolith-labs/ore": {
+    "constellation": "f6e655ffb26f4f6fdd8de1160ee37343039b3c95",
+    "pq": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c"
+  },
+  "regolith-labs/steel": "03159e546e88207b7a3f17ca368e4282f8053d74",
+  "relayprotocol/relay-kit": "11c03bf72c96d09017198a8eef143e774bee8174",
+  "reown-com/appkit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+  "rpcpool/preconfs-client": "f5d656640354b8fa2216f1fa625396d069f01c23",
+  "rpcpool/yellowstone-faithful": "c2c484c9ea7b651906565fcbfa3ecd899da2193d",
+  "rpcpool/yellowstone-fumarole": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+  "rpcpool/yellowstone-grpc": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+  "rpcpool/yellowstone-jet": "20773ef0d7c3708a8363deb313e69139b58d7bad",
+  "rpcpool/yellowstone-shield": "816425e2e3e2a47fe524e6ded661cc55a26550a7",
+  "rpcpool/yellowstone-whirligig-client": "3c0f6df984406ec20cb35142307385852a86eedd",
+  "samuelvanderwaal/metaboss": "923db032dd2f041495efdcf16a05457286093c5e",
+  "sava-software/sava": "66197f64abeb8c7945701f8b53aadcaed999defc",
+  "sevenlabs-hq/carbon": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+  "smartcontractkit/chainlink-ccip": {
+    "constellation": "6a57984c7c7cac7bf60613074f9b0d245e1ebb1f",
+    "pq": "5b75fb3f62887408ce1be3be35e2b6592e526405"
+  },
+  "smartcontractkit/chainlink-data-streams-solana": "893d2340254935fb947c95b6aa8e9e245c65ddc4",
+  "smartcontractkit/chainlink-solana": "2b8b24ffb4a3fce4f890a8280558368283e30d23",
+  "solana-foundation/anchor": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+  "solana-foundation/connectorkit": "3928c1fd3bc0458c63ecc76b7a298dd1549d38d5",
+  "solana-foundation/explorer": "0d432e58de5577db553bf7ca2d4eb4dc53797abf",
+  "solana-foundation/kora": "ac3b17f807d4165be11c2f3fb1d142e9b3d14f2b",
+  "solana-foundation/mosaic": "6ee34f79b6593663723be30a3361f7699755256e",
+  "solana-foundation/pay": "664cfa741fcea1b35f6ad810665d55b43910b9f1",
+  "solana-foundation/pay-kit": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+  "solana-foundation/payment-channels": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
+  "solana-foundation/solana-attestation-service": {
+    "constellation": "8b900148b5ddf53ae197e6373648b28304b2c6fd",
+    "pq": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489"
+  },
+  "solana-foundation/solana-developer-platform": {
+    "constellation": "6f6af49f19e0aa3d7c7a6c45b29c19c855030954",
+    "pq": "74c89163b702f8fb5b39dada40713a7c04d9ed23"
+  },
+  "solana-foundation/solana-go": "a289c7b6c6ab0c9a88a9dc521f620b9af4f1d3f4",
+  "solana-foundation/solana-keychain": "554715b9010eb3bf815b42acba2d11ef3e01da21",
+  "solana-foundation/solana-private-channels": "ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e",
+  "solana-foundation/solana-web3.js": "a29849da1f4eddadff78258d6055b39dc237bc51",
+  "solana-foundation/subscriptions": "282c0151ce2d1c9c8af85105543842268bcb63e1",
+  "solana-foundation/surfpool": "da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b",
+  "solana-foundation/token-acl": "36e16b12d0b78c0ba9e7ec590642dd5068d713be",
+  "solana-foundation/txtx": "1c5f76b35703759843fcb1e147596a293842b6f2",
+  "solana-mobile/mobile-wallet-adapter": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+  "solana-mobile/seeker-connect": "86cce47afb87ce816d9bbdf776dc2942391923c9",
+  "solana-mobile/web3-core": "8fa2a35ec8a928adcf7ddd969b68150655c24789",
+  "solana-playground/solana-playground": {
+    "constellation": "ce72a90022b1d9008cc3b3c4a60b4fd8f560751d",
+    "pq": "2a8bdb48815e8db912ade5c4de532d6ffba07391"
+  },
+  "solana-program/account-compression": "d9c46a98cb54b20c08082ff1ab47697847576005",
+  "solana-program/address-lookup-table": {
+    "constellation": "b68a5ebc7597d6417a492417bd98365033979643",
+    "pq": "5ce921dc33031948b8faa6df19440c9022e8b662"
+  },
+  "solana-program/associated-token-account": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
+  "solana-program/compute-budget": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b",
+  "solana-program/ed25519": "8caacdc07085c8fb4a929a255f42bedbd0678317",
+  "solana-program/ed25519-pokos-program": "7dfab6fd35a6d69329cfbbc234346fb974274001",
+  "solana-program/feature-gate": "b3af994251045828648fd32efe2ac4978e16cb9c",
+  "solana-program/libraries": "3eee6b1e46c2a53fb8081d6971554eceb9b2b51a",
+  "solana-program/loader-v3": "dab80b6b2a179bdc6981f4b90e163805b413f396",
+  "solana-program/loader-v4": "b49f57575b9bb6c46a57e843c06768ab5a524da6",
+  "solana-program/memo": {
+    "constellation": "7a35c8f2a93a174ae54d4792ee0d26e86462d798",
+    "pq": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2"
+  },
+  "solana-program/pq-key-registry": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+  "solana-program/program-metadata": {
+    "constellation": "5f31bef4c38db64ddeef820544ea872b570e6599",
+    "pq": "e08d477014f897e3a3cbdabfb01ea26e86260262"
+  },
+  "solana-program/programmatic-signer": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
+  "solana-program/record": {
+    "constellation": "9e1df8ac4a79506255ef572680c58193a499b87a",
+    "pq": "c1b4c3f64a71f06cf718695649ff8de671d0fa72"
+  },
+  "solana-program/secp256r1": "55f37c42d6caab17e6d281626793fe1808b7772f",
+  "solana-program/single-pool": {
+    "constellation": "f10faa083ac837104fc3142340b1b3198a98c380",
+    "pq": "39576cdc008f9f24216b306447a3c954a18c6ef8"
+  },
+  "solana-program/stake": {
+    "constellation": "f79e01f72e3d53d735734fd6bd85abf0dc05f4c3",
+    "pq": "7e6eeb5645a104a6dcb87aded81851d1c983297c"
+  },
+  "solana-program/stake-pool": {
+    "constellation": "a52631d57aa81e4aa7e511b5af79e21faea04e34",
+    "pq": "98889d02bcc3c59e5184fe6ec2586261f6ac109a"
+  },
+  "solana-program/system": "664c4f9ee93d12ad278c1e602e4ba4bcb369deca",
+  "solana-program/token": "a33cf713bb4372a7fdfd530deb43d72db6c5b939",
+  "solana-program/token-2022": "23050008d15d60009e59f751df398b20ee801fa8",
+  "solana-program/token-group": {
+    "constellation": "d24d60ec1bdc46c3dc108e2a88d33d205aaff410",
+    "pq": "389c0dcf44a5b0720788eb29d07fc73092726c3c"
+  },
+  "solana-program/token-metadata": {
+    "constellation": "02cd873d16a1c3215ed9ceec5874db7198b54b6b",
+    "pq": "a8f510a4bdf2936da89fe561730466c7302b6af9"
+  },
+  "solana-program/token-wrap": {
+    "constellation": "7ccbb2c22da763bca01f87f0444e233cddef28f9",
+    "pq": "6f5da9e873664ff76cc158a9f65f1cd1d13404cd"
+  },
+  "solana-program/transfer-hook": {
+    "constellation": "eb3b0a5c14ae1a02dcb2e2c9ef26210e355267a6",
+    "pq": "31aedef13c78aa4343de8aeea15e76f2e9783943"
+  },
+  "solana-program/zk-elgamal-proof": {
+    "constellation": "6366a8acbe66f5263c41edc81c7eb43b17649e26",
+    "pq": "eac70cf565329e608b3d4b94458417434c0bfef7"
+  },
+  "solana-rpc/cloudbreak": "e4d8bc08f74ac576af782337a0d07f6ef573e674",
+  "solana-rpc/shipstern": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+  "solana-rpc/superbank": {
+    "constellation": "0a74e7d55c24798f21e661bbf1b43643098845c0",
+    "pq": "a7bfbdde98a1a16103b6586986fb2ce389d40981"
+  },
+  "solayer-labs/solayer-cli": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+  "solendprotocol/solana-program-library": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+  "solflare-wallet/solflare-sdk": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+  "staratlasmeta/star_frame": "d13c1f13a76e7fb106ab62876989899b300e4727",
+  "streamflow-finance/js-sdk": "8295ae33629248d650805f695f4b4d068af4feed",
+  "streamingfast/firehose-solana": "642371265bc3a2222f15591cff797ec626f567b8",
+  "streamingfast/substreams-solana": "f000294c8a5ae398f375554bb39290b1b3bf1cd1",
+  "subsquid/squid-sdk": {
+    "constellation": "3dafc6c550098b167f8c31f6dbfb14132f653d13",
+    "pq": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf"
+  },
+  "switchboard-xyz/solana-sdk": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+  "temporalxyz/nozomi-quic-client": "a3a8c37ec461705446f88394654089f498b75045",
+  "temporalxyz/nozomi-sdk": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2",
+  "tensor-foundation/marketplace": "8be7f2c3d60c18871e0913b5f837408eeb69047d",
+  "tetherto/wdk-wallet-solana": "90b4651534c6d81f64413507da7724e9d1e797c6",
+  "tkhq/sdk": {
+    "constellation": "03cec29f6af24d17c51dfd11098fb0af1c2cb996",
+    "pq": "2b124645504b506d349432277d2c6f2a9dcb49d4"
+  },
+  "tkhq/solana-parser": "89e43c852e05d610fe0bea253e57b25de0d9a629",
+  "trezor/trezor-suite": "ab41249d57bb5ea2e9e70bfc6f722278301dd1c7",
+  "trustwallet/wallet-core": "71059267f03eaf5f4024da36aa9717857ebdadc7",
+  "velocity-exchange/protocol-v2": "13e8e9b8d614f3b62e3a65a8c372c819e6529aeb",
+  "wormhole-foundation/native-token-transfers": "cea0383e8ab83952f4eec7cb0d750153a806cec2",
+  "wormhole-foundation/wormhole": "6c77a63b2cbc16b645f5a4398df3299392755b1f",
+  "wormhole-foundation/wormhole-sdk-ts": {
+    "constellation": "e0b58162f2181e854a92d67d471ae4adb3cc6374",
+    "pq": "74fd69af7ced3d6a43770ee60a3e60c6c078117a"
+  },
+  "x402-foundation/x402": "b8fa6bdbdc8ccca63cad0d6c33305551dce9cbae"
+}

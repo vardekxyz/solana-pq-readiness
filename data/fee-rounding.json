@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "repo": "MetaMask/internal-snaps",
+  "commit": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+  "path": "packages/solana-wallet-snap/src/core/fees/FeeCalculator.ts",
+  "sha256": "413cad6d757714c73a5f5c2ba8b4a2f52b791924f7c0f7de5da5229119066922",
+  "method": "pinnedFloorComparedWithDocumentedCeil",
+  "scope": "Pinned arithmetic comparison and optional unsigned getFeeForMessage reads. No wallet connection, signing, submission, confirmation, or balance access.",
+  "cases": [
+    {
+      "units": 200000,
+      "microLamports": 0,
+      "pinnedPriorityLamports": 0,
+      "documentedPriorityLamports": 0,
+      "differs": false
+    },
+    {
+      "units": 200000,
+      "microLamports": 1,
+      "pinnedPriorityLamports": 0,
+      "documentedPriorityLamports": 1,
+      "differs": true
+    },
+    {
+      "units": 200000,
+      "microLamports": 5,
+      "pinnedPriorityLamports": 1,
+      "documentedPriorityLamports": 1,
+      "differs": false
+    },
+    {
+      "units": 200001,
+      "microLamports": 5,
+      "pinnedPriorityLamports": 1,
+      "documentedPriorityLamports": 2,
+      "differs": true
+    }
+  ],
+  "live": {
+    "endpoint": "https://api.mainnet-beta.solana.com",
+    "checkedAt": "2026-12-27T03:03:59.860Z",
+    "formats": [
+      {
+        "format": "legacy",
+        "observations": [
+          {
+            "units": 200000,
+            "microLamports": 0,
+            "slot": 486440103,
+            "feeLamports": 5000
+          },
+          {
+            "units": 200000,
+            "microLamports": 1,
+            "slot": 486440103,
+            "feeLamports": 5001
+          },
+          {
+            "units": 200000,
+            "microLamports": 5,
+            "slot": 486440104,
+            "feeLamports": 5001
+          },
+          {
+            "units": 200001,
+            "microLamports": 5,
+            "slot": 486440104,
+            "feeLamports": 5002
+          }
+        ]
+      },
+      {
+        "format": "v0",
+        "observations": [
+          {
+            "units": 200000,
+            "microLamports": 0,
+            "slot": 486440104,
+            "feeLamports": 5000
+          },
+          {
+            "units": 200000,
+            "microLamports": 1,
+            "slot": 486440104,
+            "feeLamports": 5001
+          },
+          {
+            "units": 200000,
+            "microLamports": 5,
+            "slot": 486440104,
+            "feeLamports": 5001
+          },
+          {
+            "units": 200001,
+            "microLamports": 5,
+            "slot": 486440104,
+            "feeLamports": 5002
+          }
+        ]
+      }
+    ]
+  }
+}

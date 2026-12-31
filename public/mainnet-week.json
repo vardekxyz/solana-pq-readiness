@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "source": "Helius JSON-RPC",
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "start": "2026-12-19",
+  "endExclusive": "2026-12-26",
+  "planned": 10080,
+  "unavailable": [
+    483408442,
+    483622520,
+    485338880,
+    485555497
+  ],
+  "bounds": [
+    483195114,
+    483593807,
+    483993304,
+    484392462,
+    484791221,
+    485190544,
+    485589431,
+    485989081
+  ],
+  "days": [
+    {
+      "date": "2026-12-19",
+      "blocks": 1439,
+      "measured": 456710,
+      "over8192": 14330,
+      "over12288": 2321
+    },
+    {
+      "date": "2026-12-20",
+      "blocks": 1439,
+      "measured": 428419,
+      "over8192": 14664,
+      "over12288": 2291
+    },
+    {
+      "date": "2026-12-21",
+      "blocks": 1440,
+      "measured": 517542,
+      "over8192": 14137,
+      "over12288": 2334
+    },
+    {
+      "date": "2026-12-22",
+      "blocks": 1440,
+      "measured": 565109,
+      "over8192": 16282,
+      "over12288": 2392
+    },
+    {
+      "date": "2026-12-23",
+      "blocks": 1440,
+      "measured": 537900,
+      "over8192": 18001,
+      "over12288": 2830
+    },
+    {
+      "date": "2026-12-24",
+      "blocks": 1438,
+      "measured": 513001,
+      "over8192": 20858,
+      "over12288": 2591
+    },
+    {
+      "date": "2026-12-25",
+      "blocks": 1440,
+      "measured": 506844,
+      "over8192": 16703,
+      "over12288": 2445
+    }
+  ],
+  "methodology": {
+    "selection": "Midpoint slot of each of 1440 equal slot intervals per UTC day. Unavailable targets excluded without replacement.",
+    "scope": "Encodable non-vote transactions including execution failures. Overflows are modeled. Every signer uses ML-DSA-44 unless a model group specifies otherwise.",
+    "programs": "Tracked top-level program groups, once per transaction, overlapping.",
+    "curve": "Counts strictly over each wire limit from 8192 through 16384 bytes in 512-byte steps.",
+    "highLoad": "Top tenth of sampled blocks by non-vote execution CU, ties by ascending slot.",
+    "packing": "Paired, observed-order packing per sampled block with 5 MiB, 56 bytes overhead per row and 100M execution CU. Skip rows over the wire cap, then check CU before bytes. The constrained list includes all slots with budget drops under either cap. No extra verification cost, contention or elapsed time modeled.",
+    "slots": "/mainnet-week-slots.csv"
+  },
+  "blocks": 10076,
+  "nonVotes": 3525525,
+  "unencodable": 0,
+  "missingCu": 0,
+  "cu": 148073618146,
+  "groups": {
+    "all": {
+      "measured": 3525525,
+      "over8192": 114975,
+      "over12288": 17204
+    },
+    "success": {
+      "measured": 2379769,
+      "over8192": 109189,
+      "over12288": 16769
+    },
+    "static": {
+      "measured": 3105902,
+      "over8192": 87204,
+      "over12288": 14775
+    },
+    "signers:1": {
+      "measured": 3343133,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "success:1": {
+      "measured": 2203836,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "static:1": {
+      "measured": 2952511,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "model:payer": {
+      "measured": 3525525,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "model:sponsored": {
+      "measured": 3525525,
+      "over8192": 26477,
+      "over12288": 5826
+    },
+    "model:funded": {
+      "measured": 3525525,
+      "over8192": 82158,
+      "over12288": 7978
+    },
+    "model:wallets": {
+      "measured": 3525525,
+      "over8192": 96990,
+      "over12288": 13156
+    },
+    "model:all": {
+      "measured": 3525525,
+      "over8192": 114975,
+      "over12288": 17204
+    },
+    "failed": {
+      "measured": 1145756,
+      "over8192": 5786,
+      "over12288": 435
+    },
+    "failed:1": {
+      "measured": 1139297,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "signers:2": {
+      "measured": 146027,
+      "over8192": 78610,
+      "over12288": 0
+    },
+    "success:2": {
+      "measured": 140043,
+      "over8192": 73299,
+      "over12288": 0
+    },
+    "static:2": {
+      "measured": 120324,
+      "over8192": 54137,
+      "over12288": 0
+    },
+    "lookup": {
+      "measured": 419623,
+      "over8192": 27771,
+      "over12288": 2429
+    },
+    "lookup:1": {
+      "measured": 390622,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "signers:3": {
+      "measured": 24158,
+      "over8192": 24158,
+      "over12288": 4997
+    },
+    "success:3": {
+      "measured": 24010,
+      "over8192": 24010,
+      "over12288": 4889
+    },
+    "static:3": {
+      "measured": 21034,
+      "over8192": 21034,
+      "over12288": 2742
+    },
+    "program:Pump.fun": {
+      "measured": 677213,
+      "over8192": 22670,
+      "over12288": 827
+    },
+    "program:Token-2022": {
+      "measured": 147122,
+      "over8192": 13052,
+      "over12288": 9734
+    },
+    "program:Jupiter v6": {
+      "measured": 91370,
+      "over8192": 11061,
+      "over12288": 136
+    },
+    "program:Orca Whirlpools": {
+      "measured": 14176,
+      "over8192": 221,
+      "over12288": 4
+    },
+    "lookup:3": {
+      "measured": 3124,
+      "over8192": 3124,
+      "over12288": 2255
+    },
+    "program:Raydium": {
+      "measured": 25372,
+      "over8192": 1128,
+      "over12288": 3
+    },
+    "lookup:2": {
+      "measured": 25703,
+      "over8192": 24473,
+      "over12288": 0
+    },
+    "program:Meteora DLMM": {
+      "measured": 13744,
+      "over8192": 893,
+      "over12288": 11
+    },
+    "program:Squads v4": {
+      "measured": 70,
+      "over8192": 12,
+      "over12288": 3
+    },
+    "program:Drift (Velocity)": {
+      "measured": 4764,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "failed:2": {
+      "measured": 5984,
+      "over8192": 5311,
+      "over12288": 0
+    },
+    "program:Kamino Lending": {
+      "measured": 4021,
+      "over8192": 62,
+      "over12288": 0
+    },
+    "signers:4+": {
+      "measured": 12207,
+      "over8192": 12207,
+      "over12288": 12207
+    },
+    "success:4+": {
+      "measured": 11880,
+      "over8192": 11880,
+      "over12288": 11880
+    },
+    "static:4+": {
+      "measured": 12033,
+      "over8192": 12033,
+      "over12288": 12033
+    },
+    "lookup:4+": {
+      "measured": 174,
+      "over8192": 174,
+      "over12288": 174
+    },
+    "program:marginfi v2": {
+      "measured": 428,
+      "over8192": 0,
+      "over12288": 0
+    },
+    "failed:3": {
+      "measured": 148,
+      "over8192": 148,
+      "over12288": 108
+    },
+    "failed:4+": {
+      "measured": 327,
+      "over8192": 327,
+      "over12288": 327
+    }
+  },
+  "curve": [
+    114975,
+    69199,
+    49850,
+    39498,
+    36770,
+    36689,
+    36423,
+    32165,
+    17204,
+    12328,
+    12238,
+    12223,
+    12208,
+    12207,
+    11894,
+    9023,
+    5806
+  ],
+  "packing": [
+    {
+      "adoption": 10,
+      "adopted": 352533,
+      "unencodable": 0,
+      "over8192": 11456,
+      "over12288": 1670,
+      "missingCu": 0,
+      "observedCu": 148073618146,
+      "originalBytes": 3937389561,
+      "modeledBytes": 5333525439,
+      "originalShreds": 4093689,
+      "modeledShreds": 5543495,
+      "packed8": 3514069,
+      "packed12": 3523855,
+      "packedBytes8": 5210066513,
+      "packedBytes12": 5302300102,
+      "packedCu8": 146452159754,
+      "packedCu12": 147916485083,
+      "cuLimited8": 0,
+      "cuLimited12": 0,
+      "byteLimited8": 0,
+      "byteLimited12": 0
+    },
+    {
+      "adoption": 25,
+      "adopted": 881594,
+      "unencodable": 0,
+      "over8192": 28692,
+      "over12288": 4331,
+      "missingCu": 0,
+      "observedCu": 148073618146,
+      "originalBytes": 3937389561,
+      "modeledBytes": 7431697379,
+      "originalShreds": 4093689,
+      "modeledShreds": 7722251,
+      "packed8": 3496833,
+      "packed12": 3521194,
+      "packedBytes8": 7119980815,
+      "packedBytes12": 7350055574,
+      "packedCu8": 144046793077,
+      "packedCu12": 147670595590,
+      "cuLimited8": 0,
+      "cuLimited12": 0,
+      "byteLimited8": 0,
+      "byteLimited12": 0
+    },
+    {
+      "adoption": 50,
+      "adopted": 1762344,
+      "unencodable": 0,
+      "over8192": 57568,
+      "over12288": 8628,
+      "missingCu": 0,
+      "observedCu": 148073618146,
+      "originalBytes": 3937389561,
+      "modeledBytes": 10923089272,
+      "originalShreds": 4093689,
+      "modeledShreds": 11347803,
+      "packed8": 3467928,
+      "packed12": 3516854,
+      "packedBytes8": 10298295055,
+      "packedBytes12": 10760410625,
+      "packedCu8": 140006955913,
+      "packedCu12": 147282333251,
+      "cuLimited8": 0,
+      "cuLimited12": 0,
+      "byteLimited8": 29,
+      "byteLimited12": 43
+    },
+    {
+      "adoption": 100,
+      "adopted": 3525525,
+      "unencodable": 0,
+      "over8192": 114975,
+      "over12288": 17204,
+      "missingCu": 0,
+      "observedCu": 148073618146,
+      "originalBytes": 3937389561,
+      "modeledBytes": 17909106585,
+      "originalShreds": 4093689,
+      "modeledShreds": 18602238,
+      "packed8": 3408703,
+      "packed12": 3506303,
+      "packedBytes8": 16653936005,
+      "packedBytes12": 17576215188,
+      "packedCu8": 131891620924,
+      "packedCu12": 146417242003,
+      "cuLimited8": 0,
+      "cuLimited12": 0,
+      "byteLimited8": 1847,
+      "byteLimited12": 2018
+    }
+  ],
+  "packingOutcomes": [
+    {
+      "adoption": 10,
+      "more": 5972,
+      "equal": 4104,
+      "fewer": 0,
+      "constrained": []
+    },
+    {
+      "adoption": 25,
+      "more": 8778,
+      "equal": 1298,
+      "fewer": 0,
+      "constrained": []
+    },
+    {
+      "adoption": 50,
+      "more": 9826,
+      "equal": 249,
+      "fewer": 1,
+      "constrained": [
+        {
+          "slot": 485956748,
+          "wireGain": 4,
+          "packed8": 2147,
+          "packed12": 2137,
+          "byteLimited8": 29,
+          "byteLimited12": 43,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        }
+      ]
+    },
+    {
+      "adoption": 100,
+      "more": 10052,
+      "equal": 17,
+      "fewer": 7,
+      "constrained": [
+        {
+          "slot": 484276456,
+          "wireGain": 18,
+          "packed8": 1030,
+          "packed12": 1013,
+          "byteLimited8": 148,
+          "byteLimited12": 183,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 484760621,
+          "wireGain": 18,
+          "packed8": 1113,
+          "packed12": 1101,
+          "byteLimited8": 90,
+          "byteLimited12": 120,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 484339102,
+          "wireGain": 16,
+          "packed8": 1051,
+          "packed12": 1040,
+          "byteLimited8": 0,
+          "byteLimited12": 27,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 483204666,
+          "wireGain": 6,
+          "packed8": 1145,
+          "packed12": 1137,
+          "byteLimited8": 30,
+          "byteLimited12": 44,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 483196636,
+          "wireGain": 8,
+          "packed8": 1230,
+          "packed12": 1224,
+          "byteLimited8": 631,
+          "byteLimited12": 645,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 485443864,
+          "wireGain": 15,
+          "packed8": 1082,
+          "packed12": 1076,
+          "byteLimited8": 46,
+          "byteLimited12": 67,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 485956748,
+          "wireGain": 10,
+          "packed8": 1267,
+          "packed12": 1265,
+          "byteLimited8": 902,
+          "byteLimited12": 914,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 484874551,
+          "wireGain": 25,
+          "packed8": 1091,
+          "packed12": 1102,
+          "byteLimited8": 0,
+          "byteLimited12": 14,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        },
+        {
+          "slot": 485441371,
+          "wireGain": 17,
+          "packed8": 1058,
+          "packed12": 1071,
+          "byteLimited8": 0,
+          "byteLimited12": 4,
+          "cuLimited8": 0,
+          "cuLimited12": 0
+        }
+      ]
+    }
+  ],
+  "highLoad": {
+    "blocks": 1008,
+    "nonVotes": 529468,
+    "unencodable": 0,
+    "missingCu": 0,
+    "cu": 32359786143,
+    "groups": {
+      "all": {
+        "measured": 529468,
+        "over8192": 14465,
+        "over12288": 1970
+      },
+      "success": {
+        "measured": 325987,
+        "over8192": 13091,
+        "over12288": 1876
+      },
+      "static": {
+        "measured": 468757,
+        "over8192": 11030,
+        "over12288": 1666
+      },
+      "signers:1": {
+        "measured": 506574,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "success:1": {
+        "measured": 304560,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "static:1": {
+        "measured": 449452,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "model:payer": {
+        "measured": 529468,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "model:sponsored": {
+        "measured": 529468,
+        "over8192": 3000,
+        "over12288": 626
+      },
+      "model:funded": {
+        "measured": 529468,
+        "over8192": 10038,
+        "over12288": 812
+      },
+      "model:wallets": {
+        "measured": 529468,
+        "over8192": 12373,
+        "over12288": 1446
+      },
+      "model:all": {
+        "measured": 529468,
+        "over8192": 14465,
+        "over12288": 1970
+      },
+      "failed": {
+        "measured": 203481,
+        "over8192": 1374,
+        "over12288": 94
+      },
+      "failed:1": {
+        "measured": 202014,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "program:Pump.fun": {
+        "measured": 85580,
+        "over8192": 2764,
+        "over12288": 157
+      },
+      "program:Token-2022": {
+        "measured": 17422,
+        "over8192": 1433,
+        "over12288": 977
+      },
+      "lookup": {
+        "measured": 60711,
+        "over8192": 3435,
+        "over12288": 304
+      },
+      "lookup:1": {
+        "measured": 57122,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "program:Raydium": {
+        "measured": 6742,
+        "over8192": 117,
+        "over12288": 0
+      },
+      "signers:2": {
+        "measured": 18587,
+        "over8192": 10158,
+        "over12288": 0
+      },
+      "success:2": {
+        "measured": 17218,
+        "over8192": 8882,
+        "over12288": 0
+      },
+      "static:2": {
+        "measured": 15453,
+        "over8192": 7178,
+        "over12288": 0
+      },
+      "lookup:2": {
+        "measured": 3134,
+        "over8192": 2980,
+        "over12288": 0
+      },
+      "signers:3": {
+        "measured": 3008,
+        "over8192": 3008,
+        "over12288": 671
+      },
+      "success:3": {
+        "measured": 2979,
+        "over8192": 2979,
+        "over12288": 646
+      },
+      "static:3": {
+        "measured": 2575,
+        "over8192": 2575,
+        "over12288": 389
+      },
+      "program:Jupiter v6": {
+        "measured": 32371,
+        "over8192": 1876,
+        "over12288": 17
+      },
+      "program:Meteora DLMM": {
+        "measured": 3578,
+        "over8192": 162,
+        "over12288": 2
+      },
+      "lookup:3": {
+        "measured": 433,
+        "over8192": 433,
+        "over12288": 282
+      },
+      "program:Orca Whirlpools": {
+        "measured": 4123,
+        "over8192": 28,
+        "over12288": 1
+      },
+      "program:Drift (Velocity)": {
+        "measured": 513,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "failed:2": {
+        "measured": 1369,
+        "over8192": 1276,
+        "over12288": 0
+      },
+      "program:Kamino Lending": {
+        "measured": 1197,
+        "over8192": 31,
+        "over12288": 0
+      },
+      "signers:4+": {
+        "measured": 1299,
+        "over8192": 1299,
+        "over12288": 1299
+      },
+      "success:4+": {
+        "measured": 1230,
+        "over8192": 1230,
+        "over12288": 1230
+      },
+      "static:4+": {
+        "measured": 1277,
+        "over8192": 1277,
+        "over12288": 1277
+      },
+      "program:marginfi v2": {
+        "measured": 53,
+        "over8192": 0,
+        "over12288": 0
+      },
+      "failed:3": {
+        "measured": 29,
+        "over8192": 29,
+        "over12288": 25
+      },
+      "lookup:4+": {
+        "measured": 22,
+        "over8192": 22,
+        "over12288": 22
+      },
+      "program:Squads v4": {
+        "measured": 5,
+        "over8192": 1,
+        "over12288": 0
+      },
+      "failed:4+": {
+        "measured": 69,
+        "over8192": 69,
+        "over12288": 69
+      }
+    },
+    "curve": [
+      14465,
+      8871,
+      6213,
+      4750,
+      4358,
+      4349,
+      4313,
+      3719,
+      1970,
+      1315,
+      1299,
+      1299,
+      1299,
+      1299,
+      1264,
+      1032,
+      587
+    ],
+    "packing": [
+      {
+        "adoption": 10,
+        "adopted": 53229,
+        "unencodable": 0,
+        "over8192": 1465,
+        "over12288": 198,
+        "missingCu": 0,
+        "observedCu": 32359786143,
+        "originalBytes": 604614907,
+        "modeledBytes": 813092594,
+        "originalShreds": 628345,
+        "modeledShreds": 844848,
+        "packed8": 528003,
+        "packed12": 529270,
+        "packedBytes8": 797595138,
+        "packedBytes12": 809532378,
+        "packedCu8": 32137436018,
+        "packedCu12": 32336832650,
+        "cuLimited8": 0,
+        "cuLimited12": 0,
+        "byteLimited8": 0,
+        "byteLimited12": 0
+      },
+      {
+        "adoption": 25,
+        "adopted": 132392,
+        "unencodable": 0,
+        "over8192": 3635,
+        "over12288": 498,
+        "missingCu": 0,
+        "observedCu": 32359786143,
+        "originalBytes": 604614907,
+        "modeledBytes": 1123412070,
+        "originalShreds": 628345,
+        "modeledShreds": 1167074,
+        "packed8": 525833,
+        "packed12": 528970,
+        "packedBytes8": 1084663071,
+        "packedBytes12": 1114297410,
+        "packedCu8": 31809076405,
+        "packedCu12": 32303567954,
+        "cuLimited8": 0,
+        "cuLimited12": 0,
+        "byteLimited8": 0,
+        "byteLimited12": 0
+      },
+      {
+        "adoption": 50,
+        "adopted": 264702,
+        "unencodable": 0,
+        "over8192": 7270,
+        "over12288": 980,
+        "missingCu": 0,
+        "observedCu": 32359786143,
+        "originalBytes": 604614907,
+        "modeledBytes": 1641838980,
+        "originalShreds": 628345,
+        "modeledShreds": 1705441,
+        "packed8": 522169,
+        "packed12": 528445,
+        "packedBytes8": 1564557584,
+        "packedBytes12": 1623790916,
+        "packedCu8": 31262066886,
+        "packedCu12": 32252708615,
+        "cuLimited8": 0,
+        "cuLimited12": 0,
+        "byteLimited8": 29,
+        "byteLimited12": 43
+      },
+      {
+        "adoption": 100,
+        "adopted": 529468,
+        "unencodable": 0,
+        "over8192": 14465,
+        "over12288": 1970,
+        "missingCu": 0,
+        "observedCu": 32359786143,
+        "originalBytes": 604614907,
+        "modeledBytes": 2679399761,
+        "originalShreds": 628345,
+        "modeledShreds": 2782837,
+        "packed8": 513156,
+        "packed12": 525480,
+        "packedBytes8": 2517203477,
+        "packedBytes12": 2634207930,
+        "packedCu8": 30123251333,
+        "packedCu12": 32066693197,
+        "cuLimited8": 0,
+        "cuLimited12": 0,
+        "byteLimited8": 1847,
+        "byteLimited12": 2018
+      }
+    ],
+    "packingOutcomes": [
+      {
+        "adoption": 10,
+        "more": 691,
+        "equal": 317,
+        "fewer": 0,
+        "constrained": []
+      },
+      {
+        "adoption": 25,
+        "more": 908,
+        "equal": 100,
+        "fewer": 0,
+        "constrained": []
+      },
+      {
+        "adoption": 50,
+        "more": 993,
+        "equal": 14,
+        "fewer": 1,
+        "constrained": [
+          {
+            "slot": 485956748,
+            "wireGain": 4,
+            "packed8": 2147,
+            "packed12": 2137,
+            "byteLimited8": 29,
+            "byteLimited12": 43,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          }
+        ]
+      },
+      {
+        "adoption": 100,
+        "more": 999,
+        "equal": 2,
+        "fewer": 7,
+        "constrained": [
+          {
+            "slot": 484276456,
+            "wireGain": 18,
+            "packed8": 1030,
+            "packed12": 1013,
+            "byteLimited8": 148,
+            "byteLimited12": 183,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 484760621,
+            "wireGain": 18,
+            "packed8": 1113,
+            "packed12": 1101,
+            "byteLimited8": 90,
+            "byteLimited12": 120,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 484339102,
+            "wireGain": 16,
+            "packed8": 1051,
+            "packed12": 1040,
+            "byteLimited8": 0,
+            "byteLimited12": 27,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 483204666,
+            "wireGain": 6,
+            "packed8": 1145,
+            "packed12": 1137,
+            "byteLimited8": 30,
+            "byteLimited12": 44,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 483196636,
+            "wireGain": 8,
+            "packed8": 1230,
+            "packed12": 1224,
+            "byteLimited8": 631,
+            "byteLimited12": 645,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 485443864,
+            "wireGain": 15,
+            "packed8": 1082,
+            "packed12": 1076,
+            "byteLimited8": 46,
+            "byteLimited12": 67,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 485956748,
+            "wireGain": 10,
+            "packed8": 1267,
+            "packed12": 1265,
+            "byteLimited8": 902,
+            "byteLimited12": 914,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 484874551,
+            "wireGain": 25,
+            "packed8": 1091,
+            "packed12": 1102,
+            "byteLimited8": 0,
+            "byteLimited12": 14,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          },
+          {
+            "slot": 485441371,
+            "wireGain": 17,
+            "packed8": 1058,
+            "packed12": 1071,
+            "byteLimited8": 0,
+            "byteLimited12": 4,
+            "cuLimited8": 0,
+            "cuLimited12": 0
+          }
+        ]
+      }
+    ],
+    "minCu": 24490371,
+    "maxCu": 47772461
+  },
+  "programReplay": {
+    "program": "Squads v4",
+    "blocks": 65,
+    "signers": {
+      "1": {
+        "measured": 47,
+        "over8192": 0,
+        "over12288": 0,
+        "successful": 47
+      },
+      "2": {
+        "measured": 14,
+        "over8192": 3,
+        "over12288": 0,
+        "successful": 14
+      },
+      "3": {
+        "measured": 9,
+        "over8192": 9,
+        "over12288": 3,
+        "successful": 9
+      }
+    }
+  },
+  "provenance": {
+    "generatedAt": "2026-12-26T19:53:51.302Z",
+    "modelVersion": 1,
+    "csvSha256": "97b27bd23d5073ee4e7ce023d756597f56e9695a42086e86819bfb7e3d4f9361",
+    "modelSha256": {
+      "base58.ts": "713ac20d88e4f8caf499625784d10b3be9da072c117a7e64705511f277f33c3d",
+      "model.ts": "ee7bc28d7e2f3f3927f838d7ec731b5d9d207b2af82dc8d82c40b8ca734b14be",
+      "wire.ts": "c14f04327d85bd59f27a9044ab610ce6034124bb71eead015e60d088323566a3",
+      "scenarios.ts": "b2eccd6ddc43edcfed68a1c3f5cc37dd4ee4ab396e34db504ed0c5195f56aeb2",
+      "packing.ts": "d8a223c3e1a696d74f509e2b45b1fdd9ab51d44869af9d4b9904b3b3849c9e3a",
+      "slot.ts": "b772d86fbf056ed477757614a7b703fcc1f9be6c5eed27f1d5fb8e066206ef89",
+      "week-model.ts": "cea86efeaed66bd720a0f8196b559a2b06d96c02904e9b57e528956ee7e93eda",
+      "rpc.ts": "064688082059c93980680b1bb07ca6ba32d97a510c8f0ac894c8b42bc2db6c7c",
+      "week-summary.ts": "870e9750bb7f6b0257490b6dc9f8ce20a03d52d1be536d8bc9f81a0909e56dc0",
+      "slot-csv.ts": "9d187bbeb4ea2997b964fc00d9a2369d719a75dd556b0ca2f50652b7d3af4d3d",
+      "program-signers.ts": "d58277fb9e3314922ef84ee4efa3c0853fd09e5876990690c6b116a95c9ac515"
+    },
+    "validation": "fixtures/check_week.py compares three predetermined slots per day against the Python reference at 17 limits and four adoption levels. --capacity also checks up to 50 budget-constrained slots. This is a spot check only."
+  },
+  "attribution": "Helius JSON-RPC. Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results.",
+  "support": {
+    "providerId": "helius",
+    "serviceId": "mainnet-week",
+    "category": "complimentary",
+    "label": "Infrastructure support",
+    "statement": "Helius provided complimentary infrastructure access for this research.",
+    "disclosure": "Helius provided complimentary infrastructure access for this research. SolPQ independently developed the methodology, ran the benchmarks and analyzed the results."
+  }
+}

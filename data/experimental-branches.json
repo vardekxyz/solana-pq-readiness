@@ -1,0 +1,168 @@
+[
+  {
+    "repo": "solana-foundation/solana-web3.js",
+    "name": "Solana web3.js",
+    "observedAt": "2026-12-27",
+    "branch": "experimental/pq",
+    "sha": "a48228058f34ad91a645c2746ae3214dce3f03d2",
+    "defaultSha": "7e01fff866bec36da6d25a74b028903b2905aa89",
+    "releaseCompared": "v3.2.1",
+    "status": "experimental-source",
+    "summary": "The V2 transaction package adds an ML-DSA-44 keypair and derives a typed signer address.",
+    "evidence": [
+      {
+        "label": "Signer implementation",
+        "path": "packages/web3.js-transaction-v2/src/ml-dsa-44-keypair.ts",
+        "line": 41
+      },
+      {
+        "label": "V2 example",
+        "path": "examples/pq/src/v2-transaction.ts",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "repo": "solana-foundation/pay-kit",
+    "name": "Pay Kit",
+    "observedAt": "2026-12-27",
+    "branch": "feat/pq-mpp-session",
+    "sha": "5b87a390b5de94d54ad88095d99bc0cf8c600f2a",
+    "defaultSha": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+    "releaseCompared": "pay-kit-v0.15.1",
+    "status": "experimental-source",
+    "summary": "The Rust client encodes typed V2 signatures. An Edgenet test describes a payment session using ML-DSA-44 signers and vouchers.",
+    "evidence": [
+      {
+        "label": "Typed encoding",
+        "path": "rust/crates/kit/src/core/pq/typed_tx.rs",
+        "line": 2
+      },
+      {
+        "label": "Edgenet test source",
+        "path": "rust/crates/integration-tests/tests/pq_session_edgenet.rs",
+        "line": 1
+      }
+    ]
+  },
+  {
+    "repo": "solana-foundation/payment-channels",
+    "name": "Payment Channels",
+    "observedAt": "2026-12-27",
+    "branch": "feat/pq-ml-dsa-vouchers",
+    "sha": "15dc74de07366dc23a5f32aa47079a3626f9cb77",
+    "defaultSha": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
+    "releaseCompared": null,
+    "status": "experimental-source",
+    "summary": "The optional pq feature adds ML-DSA-44 signer key accounts and typed vouchers. The program manifest enables a separate dependency for that feature.",
+    "packageChecks": [
+      {
+        "registry": "npm",
+        "name": "@payment-channels/client",
+        "url": "https://registry.npmjs.org/@payment-channels%2fclient",
+        "httpStatus": 404
+      },
+      {
+        "registry": "crates.io",
+        "name": "payment_channels",
+        "url": "https://index.crates.io/pa/ym/payment_channels",
+        "httpStatus": 404
+      },
+      {
+        "registry": "crates.io",
+        "name": "payment_channels_client",
+        "url": "https://index.crates.io/pa/ym/payment_channels_client",
+        "httpStatus": 404
+      }
+    ],
+    "evidence": [
+      {
+        "label": "Signer allocation",
+        "path": "program/payment_channels/src/instructions/allocate_signer_key.rs",
+        "line": 1
+      },
+      {
+        "label": "Typed vouchers",
+        "path": "program/payment_channels/src/instructions/helpers/typed_voucher.rs",
+        "line": 1
+      },
+      {
+        "label": "Feature manifest",
+        "path": "program/payment_channels/Cargo.toml",
+        "line": 21
+      }
+    ]
+  },
+  {
+    "repo": "anagrambuild/swig-wallet",
+    "name": "Swig Wallet",
+    "observedAt": "2026-12-27",
+    "branch": "feat/post-quantum-authorities",
+    "sha": "12673f5c6f17fc41270a82aa28292fd4c3572c56",
+    "defaultSha": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+    "releaseCompared": "upgrade-11-c64127837995",
+    "comparisonSha": "c64127837995818ef5d1e161bbc367391a1b5765",
+    "status": "experimental-source",
+    "summary": "Swig adds ML-DSA-44 and Falcon-512 wallet authorities. These checks happen inside the wallet program and do not establish validator support for V2 transactions.",
+    "evidence": [
+      {
+        "label": "ML-DSA-44 authority",
+        "path": "state/src/authority/mldsa44.rs",
+        "line": 371
+      },
+      {
+        "label": "Falcon-512 authority",
+        "path": "state/src/authority/falcon512.rs",
+        "line": 411
+      }
+    ]
+  },
+  {
+    "repo": "sava-software/sava",
+    "name": "Sava",
+    "observedAt": "2026-12-27",
+    "branch": "feat/simd-0759-v2-transactions",
+    "sha": "5e70dd15139c777c09f42d810d832cff3c921124",
+    "defaultSha": "66197f64abeb8c7945701f8b53aadcaed999defc",
+    "releaseCompared": "25.13.6",
+    "comparisonSha": "a6cacef55022a3e3d3572327c66a837380bad580",
+    "status": "experimental-source",
+    "summary": "The Java SDK adds an ML-DSA-44 signer and assembles typed V2 transactions.",
+    "evidence": [
+      {
+        "label": "Java signer",
+        "path": "sava-core/src/main/java/software/sava/core/accounts/MlDsa44Signer.java",
+        "line": 93
+      },
+      {
+        "label": "V2 assembly",
+        "path": "sava-core/src/main/java/software/sava/core/tx/V2Transaction.java",
+        "line": 114
+      }
+    ]
+  },
+  {
+    "repo": "smartcontractkit/chainlink-solana",
+    "name": "Chainlink Solana",
+    "observedAt": "2026-12-27",
+    "branch": "df-28835-v2-read-compat",
+    "sha": "5dda740f1e1e7d9e0ffbbe5162548ebf02cf9f53",
+    "defaultSha": "2b8b24ffb4a3fce4f890a8280558368283e30d23",
+    "releaseCompared": "v1.3.1",
+    "comparisonSha": "dacd724b798a58ba1dece0a48d771286fbbc1108",
+    "status": "experimental-source",
+    "summary": "The RPC decoder reads typed V2 signature lengths and includes an ML-DSA-44 test fixture. This covers reading only. The comparison tag belongs to Chainlink Solana, separate from the solana-go reader.",
+    "evidence": [
+      {
+        "label": "RPC decoder",
+        "path": "pkg/solana/client/transaction.go",
+        "line": 78
+      },
+      {
+        "label": "Fixture source",
+        "path": "pkg/solana/client/transaction_test.go",
+        "line": 34
+      }
+    ]
+  }
+]

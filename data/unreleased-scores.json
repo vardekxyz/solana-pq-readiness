@@ -1,0 +1,12 @@
+[
+  {
+    "repo": "solana-foundation/solana-go",
+    "base": "4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+    "main": "a289c7b6c6ab0c9a88a9dc521f620b9af4f1d3f4",
+    "mainSourceScore": 80,
+    "pull": 556,
+    "head": "cf3e56bb9805bac3b742cbdcb1a5d97ba3d60bae",
+    "sourceScore": 100,
+    "scanner": "891cfb65eccfd12447d3bed5891beddd34ac8198"
+  }
+]

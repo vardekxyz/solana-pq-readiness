@@ -1,0 +1,343 @@
+{
+  "aggregate": {
+    "controls": {
+      "blocks": 10,
+      "nonVotes": 6362,
+      "observedCu": 232953267,
+      "token2022": {
+        "measured": 269,
+        "over12288": 8
+      },
+      "total": {
+        "measured": 6362,
+        "over12288": 8
+      }
+    },
+    "peaks": {
+      "blocks": 10,
+      "nonVotes": 6364,
+      "observedCu": 232719020,
+      "token2022": {
+        "measured": 2024,
+        "over12288": 1763
+      },
+      "total": {
+        "measured": 6364,
+        "over12288": 1773
+      }
+    }
+  },
+  "limitations": "This observational match balances only block-level activity, compute, and time proximity. It cannot establish causality or balance instruction mix, signer count, fees, leader behavior, account state, or overlapping program attribution.",
+  "methodology": "Fixed peak rows are matched greedily without replacement to remaining slots by Euclidean distance over standardized log1p(nonVotes), standardized log1p(observedCu), and normalized slot distance. Token-2022 program calls and all outcomes are excluded from control selection; ascending slot is the tie-break.",
+  "pairs": [
+    {
+      "control": {
+        "nonVotes": 814,
+        "observedCu": 30627963,
+        "slot": 486388056,
+        "token2022": {
+          "measured": 47,
+          "over12288": 0
+        },
+        "total": {
+          "measured": 814,
+          "over12288": 0
+        }
+      },
+      "distance": 0.04108,
+      "peak": {
+        "nonVotes": 807,
+        "observedCu": 30894329,
+        "slot": 486386881,
+        "token2022": {
+          "measured": 234,
+          "over12288": 216
+        },
+        "total": {
+          "measured": 807,
+          "over12288": 216
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 693,
+        "observedCu": 27335213,
+        "slot": 486382924,
+        "token2022": {
+          "measured": 17,
+          "over12288": 0
+        },
+        "total": {
+          "measured": 693,
+          "over12288": 0
+        }
+      },
+      "distance": 0.03465,
+      "peak": {
+        "nonVotes": 695,
+        "observedCu": 27257918,
+        "slot": 486378397,
+        "token2022": {
+          "measured": 224,
+          "over12288": 194
+        },
+        "total": {
+          "measured": 695,
+          "over12288": 194
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 700,
+        "observedCu": 22419173,
+        "slot": 486357732,
+        "token2022": {
+          "measured": 46,
+          "over12288": 0
+        },
+        "total": {
+          "measured": 700,
+          "over12288": 0
+        }
+      },
+      "distance": 0.02994,
+      "peak": {
+        "nonVotes": 701,
+        "observedCu": 22268883,
+        "slot": 486354890,
+        "token2022": {
+          "measured": 197,
+          "over12288": 185
+        },
+        "total": {
+          "measured": 701,
+          "over12288": 195
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 812,
+        "observedCu": 25092866,
+        "slot": 486374237,
+        "token2022": {
+          "measured": 10,
+          "over12288": 1
+        },
+        "total": {
+          "measured": 812,
+          "over12288": 1
+        }
+      },
+      "distance": 0.05347,
+      "peak": {
+        "nonVotes": 817,
+        "observedCu": 24713491,
+        "slot": 486373545,
+        "token2022": {
+          "measured": 231,
+          "over12288": 176
+        },
+        "total": {
+          "measured": 817,
+          "over12288": 176
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 602,
+        "observedCu": 18663347,
+        "slot": 486333529,
+        "token2022": {
+          "measured": 29,
+          "over12288": 1
+        },
+        "total": {
+          "measured": 602,
+          "over12288": 1
+        }
+      },
+      "distance": 0.02822,
+      "peak": {
+        "nonVotes": 597,
+        "observedCu": 18642106,
+        "slot": 486333526,
+        "token2022": {
+          "measured": 194,
+          "over12288": 171
+        },
+        "total": {
+          "measured": 597,
+          "over12288": 171
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 500,
+        "observedCu": 31062111,
+        "slot": 486363674,
+        "token2022": {
+          "measured": 9,
+          "over12288": 0
+        },
+        "total": {
+          "measured": 500,
+          "over12288": 0
+        }
+      },
+      "distance": 0.01996,
+      "peak": {
+        "nonVotes": 501,
+        "observedCu": 31222245,
+        "slot": 486364932,
+        "token2022": {
+          "measured": 202,
+          "over12288": 171
+        },
+        "total": {
+          "measured": 501,
+          "over12288": 171
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 440,
+        "observedCu": 17845104,
+        "slot": 486377913,
+        "token2022": {
+          "measured": 15,
+          "over12288": 3
+        },
+        "total": {
+          "measured": 440,
+          "over12288": 3
+        }
+      },
+      "distance": 0.01835,
+      "peak": {
+        "nonVotes": 438,
+        "observedCu": 17864782,
+        "slot": 486379261,
+        "token2022": {
+          "measured": 177,
+          "over12288": 170
+        },
+        "total": {
+          "measured": 438,
+          "over12288": 170
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 621,
+        "observedCu": 14637562,
+        "slot": 486337425,
+        "token2022": {
+          "measured": 53,
+          "over12288": 1
+        },
+        "total": {
+          "measured": 621,
+          "over12288": 1
+        }
+      },
+      "distance": 0.0246,
+      "peak": {
+        "nonVotes": 624,
+        "observedCu": 14553991,
+        "slot": 486337171,
+        "token2022": {
+          "measured": 180,
+          "over12288": 162
+        },
+        "total": {
+          "measured": 624,
+          "over12288": 162
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 619,
+        "observedCu": 22113396,
+        "slot": 486417992,
+        "token2022": {
+          "measured": 29,
+          "over12288": 2
+        },
+        "total": {
+          "measured": 619,
+          "over12288": 2
+        }
+      },
+      "distance": 0.02661,
+      "peak": {
+        "nonVotes": 620,
+        "observedCu": 22234386,
+        "slot": 486420712,
+        "token2022": {
+          "measured": 217,
+          "over12288": 161
+        },
+        "total": {
+          "measured": 620,
+          "over12288": 161
+        }
+      }
+    },
+    {
+      "control": {
+        "nonVotes": 561,
+        "observedCu": 23156532,
+        "slot": 486355990,
+        "token2022": {
+          "measured": 14,
+          "over12288": 0
+        },
+        "total": {
+          "measured": 561,
+          "over12288": 0
+        }
+      },
+      "distance": 0.02222,
+      "peak": {
+        "nonVotes": 564,
+        "observedCu": 23066889,
+        "slot": 486355401,
+        "token2022": {
+          "measured": 168,
+          "over12288": 157
+        },
+        "total": {
+          "measured": 564,
+          "over12288": 157
+        }
+      }
+    }
+  ],
+  "population": {
+    "blocks": 122430,
+    "nonVotes": 52517411,
+    "observedCu": 1695431677146,
+    "token2022": {
+      "measured": 2438106,
+      "over12288": 137202
+    },
+    "total": {
+      "measured": 52517411,
+      "over12288": 209170
+    }
+  },
+  "range": {
+    "firstSlot": 486298511,
+    "lastSlot": 486439999
+  },
+  "sampleCommit": "22e6c9e",
+  "schemaVersion": 1
+}

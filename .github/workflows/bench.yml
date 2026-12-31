@@ -1,0 +1,26 @@
+name: Benchmark signature checks and shredding
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # A shared virtual machine. It shows that the harness runs on x86, not what a validator reaches.
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential clang libclang-dev cmake perl pkg-config protobuf-compiler
+      - run: python3 bench/run.py github-runner --allow-busy
+      - run: python3 scripts/check_public.py --export bench/results/github-runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmark
+          path: bench/results/github-runner.json

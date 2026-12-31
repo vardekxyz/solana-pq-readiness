@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "types": ["node"],
+    "module": "commonjs",
+    "rootDir": "..",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "outDir": "../node_modules/.cache/current-edgenet"
+  },
+  "files": ["current-edgenet-cli.ts"]
+}

@@ -1,0 +1,136 @@
+# Historical asset scope
+
+The inventory below describes the predecessor repository. The research distribution contains none of the listed site marks or logo files.
+
+# Third-Party Assets, Brand Marks, and Provenance Notice
+
+The MIT License in [LICENSE](LICENSE) governs the first-party source code and documentation authored by `solana-pq-readiness` contributors. It does **not** grant rights in or relicense third-party brand logos bundled in this repository, nor does it grant trademark rights in project or third-party names and marks.
+
+## First-party brand and site assets
+
+The following five assets are first-party Vardek / SolPQ project brand and site marks, tracked separately from the third-party logos below. Root [LICENSE](LICENSE) does not include a trademark license; do not use Vardek or SolPQ names or marks to imply endorsement or official affiliation:
+
+| Path | Description | Recorded commit |
+| --- | --- | --- |
+| `public/brand/vardek-logo-white.svg` | Vardek wordmark/lockup | `d424411` (`2026-12-27`) |
+| `public/favicon.svg` | SolPQ Focal Lattice favicon (SVG) | `48baa2b` (`2026-12-21`), updated `393eec9` (`2026-12-23`) |
+| `public/favicon.ico` | SolPQ favicon (ICO) | `48baa2b` (`2026-12-21`), updated `393eec9` (`2026-12-23`) |
+| `public/apple-touch-icon.png` | SolPQ touch icon (PNG) | `48baa2b` (`2026-12-21`), updated `393eec9` (`2026-12-23`) |
+| `public/filaments.svg` | SolPQ background graphic | `00c8feb` (`2026-12-26`) |
+
+## Third-party brand logos (93 assets — not under MIT)
+
+This repository includes **93 third-party brand logo files** (`92` `.webp` icons under `public/logos/` and `1` `.svg` logo at `public/providers/helius.svg`).
+
+- **Rights & non-relicensing:** All third-party names, logos, and trademarks remain the property of their respective owners. None of these 93 assets are relicensed under the MIT License in [LICENSE](LICENSE).
+- **Purpose & non-endorsement:** Third-party marks appear solely for nominative identification of indexed open-source repositories (`lib/logos.ts`) and disclosed benchmark infrastructure providers (`public/providers.json`). Inclusion does not imply endorsement, sponsorship, or affiliation.
+- **Recorded provenance limits:**
+  - For the `92` files in `public/logos/*.webp`, Git history records the commit dates and revisions in which each file entered the repository (`48baa2b`/`452d08c` on `2026-12-21` — initially added as PNG and converted to WebP — plus `6f93001` on `2026-12-23`, `de60c83` on `2026-12-24`, and `682509a` on `2026-12-24`). Upstream download URLs and written trademark or redistribution grants are **not recorded in repository history** and are not claimed here.
+  - For `public/providers/helius.svg` (added in `5f0c7e7` on `2026-12-26`), `public/providers.json` records a `benchmark-access` complimentary infrastructure disclosure (`startedOn: 2026-12-26`). That disclosure documents benchmark attribution only and does **not** constitute a general public sublicense for downstream redistributors.
+- **Downstream redistribution:** Anyone forking, mirroring, or redistributing this repository must independently verify permission to use third-party logos or remove `public/logos/` and `public/providers/` prior to redistribution.
+- **Rights-holder requests:** Rights holders seeking removal, replacement, or attribution updates may open an issue at https://github.com/vardekxyz/solpq-research/issues/new or contact Vardek at https://vardek.xyz/contact.
+
+### Disclosed provider asset (1 file)
+
+| Path | Added (`.svg`) | Manifest reference |
+| --- | --- | --- |
+| `public/providers/helius.svg` | `2026-12-26` (`5f0c7e7`) | `public/providers.json` (`helius` / `benchmark-access`) |
+
+### Indexed repository logos (92 files)
+
+Referenced by 247 indexed repository entries in `lib/logos.ts` (92 unique logo slugs matching the 92 files under `public/logos/`). Entries marked `452d08c` were converted from PNG files originally committed in `48baa2b` on `2026-12-21`.
+
+| Path | Added (`.webp`) | Mapped GitHub owner(s) (`lib/logos.ts`) |
+| --- | --- | --- |
+| `public/logos/allbridge.webp` | `2026-12-24` (`682509a`) | `allbridge-io` (1 repo) |
+| `public/logos/anchor.webp` | `2026-12-21` (`452d08c`) | `solana-foundation` (1 repo) |
+| `public/logos/anza.webp` | `2026-12-21` (`452d08c`) | `anza-xyz`, `apfitzge` (13 repos) |
+| `public/logos/astralane.webp` | `2026-12-24` (`682509a`) | `Astralane` (1 repo) |
+| `public/logos/asymmetric-research.webp` | `2026-12-24` (`682509a`) | `asymmetric-research` (1 repo) |
+| `public/logos/axelar.webp` | `2026-12-23` (`6f93001`) | `axelarnetwork` (1 repo) |
+| `public/logos/bitgo.webp` | `2026-12-23` (`6f93001`) | `BitGo` (2 repos) |
+| `public/logos/blockdaemon.webp` | `2026-12-24` (`682509a`) | `Blockdaemon` (1 repo) |
+| `public/logos/bloxroute.webp` | `2026-12-24` (`682509a`) | `bloXroute-Labs` (2 repos) |
+| `public/logos/blueshift.webp` | `2026-12-24` (`682509a`) | `blueshift-gg` (3 repos) |
+| `public/logos/bulk.webp` | `2026-12-24` (`682509a`) | `Bulk-trade` (1 repo) |
+| `public/logos/chainlink.webp` | `2026-12-23` (`6f93001`) | `smartcontractkit` (3 repos) |
+| `public/logos/circle.webp` | `2026-12-21` (`452d08c`) | `circlefin` (2 repos) |
+| `public/logos/codama.webp` | `2026-12-21` (`452d08c`) | `codama-idl` (1 repo) |
+| `public/logos/coinbase.webp` | `2026-12-23` (`6f93001`) | `coinbase` (1 repo) |
+| `public/logos/crossmint.webp` | `2026-12-24` (`682509a`) | `Crossmint` (1 repo) |
+| `public/logos/cubist.webp` | `2026-12-24` (`682509a`) | `cubist-labs` (1 repo) |
+| `public/logos/debridge.webp` | `2026-12-21` (`452d08c`) | `debridge-finance` (2 repos) |
+| `public/logos/drift.webp` | `2026-12-21` (`452d08c`) | `velocity-exchange` (1 repo) |
+| `public/logos/ellipsis.webp` | `2026-12-21` (`452d08c`) | `Ellipsis-Labs` (4 repos) |
+| `public/logos/exponent.webp` | `2026-12-24` (`682509a`) | `exponent-finance` (1 repo) |
+| `public/logos/fireblocks.webp` | `2026-12-23` (`6f93001`) | `fireblocks` (1 repo) |
+| `public/logos/firedancer.webp` | `2026-12-21` (`452d08c`) | `firedancer-io` (2 repos) |
+| `public/logos/gem-wallet.webp` | `2026-12-24` (`682509a`) | `gemwalletcom` (1 repo) |
+| `public/logos/gill.webp` | `2026-12-21` (`452d08c`) | `gillsdk` (1 repo) |
+| `public/logos/gmx-solana.webp` | `2026-12-24` (`682509a`) | `gmsol-labs` (1 repo) |
+| `public/logos/helium.webp` | `2026-12-21` (`452d08c`) | `helium` (2 repos) |
+| `public/logos/helius.webp` | `2026-12-21` (`452d08c`) | `helius-labs` (5 repos) |
+| `public/logos/hyperlane.webp` | `2026-12-23` (`6f93001`) | `hyperlane-xyz` (1 repo) |
+| `public/logos/jito.webp` | `2026-12-21` (`452d08c`) | `jito-foundation`, `jito-labs` (9 repos) |
+| `public/logos/jupiter.webp` | `2026-12-21` (`452d08c`) | `jup-ag` (6 repos) |
+| `public/logos/kamino.webp` | `2026-12-21` (`452d08c`) | `Kamino-Finance` (8 repos) |
+| `public/logos/keystone.webp` | `2026-12-23` (`6f93001`) | `KeystoneHQ` (1 repo) |
+| `public/logos/layerzero.webp` | `2026-12-21` (`452d08c`) | `LayerZero-Labs` (1 repo) |
+| `public/logos/lazorkit.webp` | `2026-12-23` (`6f93001`) | `lazor-kit` (2 repos) |
+| `public/logos/ledger.webp` | `2026-12-21` (`452d08c`) | `LedgerHQ` (2 repos) |
+| `public/logos/lifi.webp` | `2026-12-24` (`682509a`) | `lifinance` (1 repo) |
+| `public/logos/light-protocol.webp` | `2026-12-21` (`452d08c`) | `Lightprotocol` (1 repo) |
+| `public/logos/lighthouse.webp` | `2026-12-24` (`682509a`) | `Jac0xb` (1 repo) |
+| `public/logos/litesvm.webp` | `2026-12-21` (`452d08c`) | `LiteSVM` (1 repo) |
+| `public/logos/magic.webp` | `2026-12-24` (`682509a`) | `magiclabs` (1 repo) |
+| `public/logos/magicblock.webp` | `2026-12-21` (`452d08c`) | `magicblock-labs` (3 repos) |
+| `public/logos/mango.webp` | `2026-12-21` (`452d08c`) | `blockworks-foundation` (1 repo) |
+| `public/logos/manifest.webp` | `2026-12-21` (`452d08c`) | `Bonasa-Tech` (1 repo) |
+| `public/logos/marginfi.webp` | `2026-12-21` (`452d08c`) | `0dotxyz`, `mrgnlabs` (3 repos) |
+| `public/logos/marinade.webp` | `2026-12-21` (`452d08c`) | `marinade-finance` (3 repos) |
+| `public/logos/mayan.webp` | `2026-12-21` (`452d08c`) | `mayan-finance` (1 repo) |
+| `public/logos/metadao.webp` | `2026-12-24` (`682509a`) | `metaDAOproject` (1 repo) |
+| `public/logos/metamask.webp` | `2026-12-24` (`682509a`) | `MetaMask` (3 repos) |
+| `public/logos/metaplex.webp` | `2026-12-21` (`452d08c`) | `metaplex-foundation` (10 repos) |
+| `public/logos/meteora.webp` | `2026-12-21` (`452d08c`) | `MeteoraAg` (19 repos) |
+| `public/logos/mithril.webp` | `2026-12-24` (`682509a`) | `Overclock-Validator` (1 repo) |
+| `public/logos/nosana.webp` | `2026-12-24` (`682509a`) | `nosana-ci` (1 repo) |
+| `public/logos/okx.webp` | `2026-12-23` (`6f93001`) | `okx` (2 repos) |
+| `public/logos/onekey.webp` | `2026-12-24` (`682509a`) | `OneKeyHQ` (2 repos) |
+| `public/logos/openbook.webp` | `2026-12-21` (`452d08c`) | `openbook-dex` (1 repo) |
+| `public/logos/openzeppelin.webp` | `2026-12-24` (`682509a`) | `OpenZeppelin` (1 repo) |
+| `public/logos/orao.webp` | `2026-12-24` (`682509a`) | `orao-network` (1 repo) |
+| `public/logos/orca.webp` | `2026-12-21` (`452d08c`) | `orca-so` (2 repos) |
+| `public/logos/privy.webp` | `2026-12-24` (`682509a`) | `privy-io` (1 repo) |
+| `public/logos/pyth.webp` | `2026-12-21` (`452d08c`) | `pyth-network` (1 repo) |
+| `public/logos/quicknode.webp` | `2026-12-24` (`682509a`) | `quicknode` (1 repo) |
+| `public/logos/raydium.webp` | `2026-12-21` (`452d08c`) | `raydium-io` (4 repos) |
+| `public/logos/regolith.webp` | `2026-12-21` (`452d08c`) | `regolith-labs` (2 repos) |
+| `public/logos/relay.webp` | `2026-12-24` (`682509a`) | `relayprotocol` (1 repo) |
+| `public/logos/reown.webp` | `2026-12-23` (`6f93001`) | `reown-com` (1 repo) |
+| `public/logos/rpcpool.webp` | `2026-12-21` (`452d08c`) | `rpcpool`, `solana-rpc` (10 repos) |
+| `public/logos/sanctum.webp` | `2026-12-21` (`452d08c`) | `igneous-labs` (3 repos) |
+| `public/logos/sevenlabs.webp` | `2026-12-21` (`452d08c`) | `sevenlabs-hq` (1 repo) |
+| `public/logos/sns.webp` | `2026-12-24` (`682509a`) | `SolanaNameService` (1 repo) |
+| `public/logos/solana-foundation.webp` | `2026-12-21` (`452d08c`) | `solana-foundation` (17 repos) |
+| `public/logos/solana-mobile.webp` | `2026-12-21` (`452d08c`) | `solana-mobile` (2 repos) |
+| `public/logos/solana-program.webp` | `2026-12-21` (`452d08c`) | `solana-program` (27 repos) |
+| `public/logos/solayer.webp` | `2026-12-21` (`452d08c`) | `solayer-labs` (1 repo) |
+| `public/logos/solend.webp` | `2026-12-21` (`452d08c`) | `solendprotocol` (1 repo) |
+| `public/logos/solflare.webp` | `2026-12-21` (`452d08c`) | `solflare-wallet` (1 repo) |
+| `public/logos/sqd.webp` | `2026-12-24` (`682509a`) | `subsquid` (1 repo) |
+| `public/logos/squads.webp` | `2026-12-21` (`452d08c`) | `Squads-Protocol` (3 repos) |
+| `public/logos/star-atlas.webp` | `2026-12-24` (`682509a`) | `staratlasmeta` (1 repo) |
+| `public/logos/streamflow.webp` | `2026-12-21` (`452d08c`) | `streamflow-finance` (1 repo) |
+| `public/logos/streamingfast.webp` | `2026-12-24` (`682509a`) | `streamingfast` (2 repos) |
+| `public/logos/swig.webp` | `2026-12-23` (`6f93001`) | `anagrambuild` (2 repos) |
+| `public/logos/switchboard.webp` | `2026-12-21` (`452d08c`) | `switchboard-xyz` (1 repo) |
+| `public/logos/temporal.webp` | `2026-12-24` (`de60c83`) | `temporalxyz` (2 repos) |
+| `public/logos/tensor.webp` | `2026-12-21` (`452d08c`) | `tensor-foundation` (1 repo) |
+| `public/logos/tether.webp` | `2026-12-24` (`682509a`) | `tetherto` (1 repo) |
+| `public/logos/trezor.webp` | `2026-12-23` (`6f93001`) | `trezor` (1 repo) |
+| `public/logos/turnkey.webp` | `2026-12-21` (`452d08c`) | `tkhq` (2 repos) |
+| `public/logos/walletconnect.webp` | `2026-12-24` (`682509a`) | `WalletConnect` (1 repo) |
+| `public/logos/web3auth.webp` | `2026-12-24` (`682509a`) | `Web3Auth` (1 repo) |
+| `public/logos/wormhole.webp` | `2026-12-21` (`452d08c`) | `wormhole-foundation` (3 repos) |
+| `public/logos/x402.webp` | `2026-12-23` (`6f93001`) | `x402-foundation` (1 repo) |

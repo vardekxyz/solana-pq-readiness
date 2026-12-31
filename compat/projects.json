@@ -1,0 +1,374 @@
+{
+ "anza-xyz/agave": {
+  "package": "agave-transaction-view",
+  "version": "10.1.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+  ]
+ },
+ "jito-foundation/jito-solana": {
+  "package": "agave-transaction-view",
+  "version": "10.1.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+  ]
+ },
+ "harmonic/salsa": {
+  "package": "agave-transaction-view",
+  "version": "10.1.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+  ]
+ },
+ "firedancer-io/agave": {
+  "package": "agave-transaction-view",
+  "version": "10.1.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+  ]
+ },
+ "rakurai-io/rakurai-validator": {
+  "package": "agave-transaction-view",
+  "version": "10.1.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\n"
+  ],
+  "objects": {
+   "solana-sdk": "66b1d6be952f60cab04b97f46e3fe3c8793d7699"
+  }
+ },
+ "anza-xyz/agave-block-production": {
+  "package": "agave-transaction-view",
+  "version": "7.0.0",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"7.0.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"1b8c52171e8afbe9c1f32996b71fa12fed24cf4c061651198f2d861886405a76\"\n"
+  ]
+ },
+ "paladin-bladesmith/paladin-solana": {
+  "package": "agave-transaction-view",
+  "version": "3.1.4",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"3.1.4\"\n"
+  ],
+  "objects": {
+   "transaction-view/src": "48ce60d8e4a5dab567201583c39d7e7ba5198376"
+  }
+ },
+ "apfitzge/agave": {
+  "package": "agave-transaction-view",
+  "version": "c166a83a",
+  "entry": "TransactionView::try_new_sanitized",
+  "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+  "source_built": true,
+  "lock": [
+   "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"git+https://github.com/blueshift-gg/agave-sdk?rev=c166a83aac9916df582248527c81256b0e2aec05#c166a83aac9916df582248527c81256b0e2aec05\"\n"
+  ]
+ },
+ "x402-foundation/x402": {
+  "package": "@x402/svm",
+  "version": "2.35.0",
+  "entry": "decodeTransactionFromPayload",
+  "objects": {
+   "typescript/packages/mechanisms/svm/src/utils.ts": "a07210bba336ff3cc1593e52183d46239191e907",
+   "typescript/packages/mechanisms/svm/package.json": "005c3e4d9fc775b6e6959168c09a59fcb1112a8b"
+  }
+ },
+ "streamflow-finance/js-sdk": {
+  "package": "@streamflow/common",
+  "version": "13.5.0",
+  "entry": "deserializeRawTransaction",
+  "objects": {
+   "packages/common/solana/lib/deserialize-raw-transaction.ts": "51e8f29aef1a0355bad6a2629ce6526f31360417",
+   "packages/common/package.json": "588ab083d918b16bc8273a515c866754201e3410"
+  }
+ },
+ "trezor/trezor-suite": {
+  "package": "@trezor/network-solana",
+  "version": "10.0.1",
+  "entry": "createTransactionShimFromHex",
+  "objects": {
+   "networks/solana/network-solana/src/runtime/shim.ts": "d4d58d85aec96803721c23c824d6231deb855607",
+   "networks/solana/network-solana/package.json": "2ed40ecf2c776a1b17c7afdfa5e6d9eb0edccb74"
+  }
+ },
+ "helius-labs/helius-sdk": {
+  "package": "helius-sdk",
+  "version": "5.0.0",
+  "entry": "decodePreconfFrame",
+  "objects": {
+   "src/websockets/preconfWs.ts": "140682f567ca58c6f2ae375b56bcd0b1f1e1a9ab",
+   "package.json": "3f40e82147e19ba859621991e8f8263360ab4d72"
+  }
+ },
+ "solana-foundation/kora": {
+  "package": "kora-lib",
+  "version": "3.1.0",
+  "entry": "TransactionUtil::decode_b64_transaction",
+  "objects": {
+   "crates/lib/src/transaction/transaction.rs": "680ea905087229957eb31866c9821ea1dcb82676"
+  },
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+   "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+  ]
+ },
+ "solana-foundation/surfpool": {
+  "package": "surfpool-core",
+  "version": "1.12.0",
+  "entry": "decode_and_deserialize",
+  "objects": {
+   "crates/core/src/rpc/utils.rs": "fd25bd16ae5c87976b5238aa76a7536266852232"
+  },
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+   "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+  ]
+ },
+ "solana-foundation/explorer": {
+  "package": "Solana Explorer parsers",
+  "version": "c3a7400e",
+  "entry": "decodeWireTransaction",
+  "source_built": true,
+  "commit": "c3a7400e0a9d3929380c357063af2f53411d805e",
+  "objects": {
+   "packages/parsers/src/transaction": "74b740d9412530c7c1502c5b95c033d21db2def3",
+   "packages/parsers/package.json": "7f776d480a0225a9cea2288ddf0d40a9d0a5e710"
+  }
+ },
+ "okx/js-wallet-sdk": {
+  "package": "@okxweb3/coin-solana",
+  "version": "2.4.12",
+  "entry": "web3.VersionedTransaction.deserialize",
+  "source_built": true,
+  "commit": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+  "objects": {
+   "bu-packages/coin-solana/src/lib": "b635a330f91a8bb2c6f27a8a89cc4b2cd3c36c69"
+  }
+ },
+ "KeystoneHQ/keystone3-firmware": {
+  "package": "Keystone Solana app",
+  "version": "fb78f3f6",
+  "entry": "message::Message::read_exact",
+  "source_built": true,
+  "commit": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
+  "objects": {
+   "rust/apps/solana/src": "5cb10f082f8b3eb8b50314b5c794fd31a010fe8e"
+  }
+ },
+ "rpcpool/yellowstone-jet": {
+  "package": "yellowstone-jet",
+  "version": "4773928c",
+  "entry": "solana::decode_and_deserialize",
+  "source_built": true,
+  "commit": "4773928cda91885ffd4179b8276f96c25ffdd1f8",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+   "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+  ],
+  "objects": {
+   "apps/jet/src/solana.rs": "92d763f6fbaeaab40b1d3cd0ac4a1a38ea3dd7c4"
+  }
+ },
+ "solana-foundation/pay": {
+  "package": "@solana/pay",
+  "version": "1.2.0",
+  "entry": "fetchTransaction",
+  "objects": {
+   "typescript/packages/solana-pay/core/src/fetchTransaction.ts": "e456c8466ad470bf311a97aa10828c0a275aa499",
+   "typescript/packages/solana-pay/core/package.json": "175168d24ab4dca00bb61ecfb351e6a03c23d064"
+  }
+ },
+ "marinade-finance/marinade-ts-sdk": {
+  "package": "@marinade.finance/marinade-ts-sdk",
+  "version": "6.1.0",
+  "entry": "getRefNativeStakeSOLTx",
+  "objects": {
+   "src/marinade-native-stake.ts": "4c68ecb7b3b0f7c1ea3a70604db24e4988b3e1b1",
+   "package.json": "608c440361bc3e11135a84693f89ff8d17291d08"
+  }
+ },
+ "helium/helium-program-library": {
+  "package": "@helium/spl-utils",
+  "version": "0.16.1",
+  "entry": "bulkSendRawTransactions",
+  "objects": {
+   "packages/spl-utils/src/transaction.ts": "bd9fd8ea9eebbdc244e957f8a09b7190faada478",
+   "packages/spl-utils/package.json": "528e72bcb598fc4cd23e36198928e7a6567a0ab7"
+  }
+ },
+ "hyperlane-xyz/hyperlane-monorepo": {
+  "package": "@hyperlane-xyz/sealevel-sdk",
+  "version": "46.0.0",
+  "entry": "buildForkReplayTransaction",
+  "objects": {
+   "typescript/svm-sdk/src/fork/svm-fork-manager.ts": "35dd7dd8ed4eabf9b5459f5d38b7337191bdea98",
+   "typescript/svm-sdk/package.json": "6e00b27be5be3807f1f64b7c21987fa7ffb71945"
+  }
+ },
+ "velocity-exchange/protocol-v2": {
+  "package": "@drift-labs/sdk",
+  "version": "2.156.0",
+  "entry": "ForwardOnlyTxSender.sendRawTransaction",
+  "objects": {
+   "sdk/src/tx/forwardOnlyTxSender.ts": "157733902b526b7feb5ed80b31cf5b652b9750c5",
+   "sdk/package.json": "14a6b9a11229102b1108728b1819cc5d035400d2"
+  }
+ },
+ "BitGo/BitGoJS": {
+  "package": "@bitgo/sdk-coin-sol",
+  "version": "8.24.0",
+  "entry": "Transaction.fromRawTransaction",
+  "controls": [
+   "legacy"
+  ],
+  "objects": {
+   "modules/sdk-coin-sol/src/lib/transaction.ts": "6e4187b6466568a66bcdf06e40703c61787d3b55",
+   "modules/sdk-coin-sol/package.json": "f5ebe33a8c25d907181c06015b20b4b0e39b76fc"
+  }
+ },
+ "mrgnlabs/mrgn-ts": {
+  "package": "marginfi-v2-ui",
+  "version": "adcfdae4",
+  "entry": "sendBundle handler",
+  "source_built": true,
+  "commit": "adcfdae468b784ed264976d4fe44722fb0b60903",
+  "objects": {
+   "apps/marginfi-v2-ui/src/pages/api/bundles/sendBundle.ts": "4640de725cba626bddec96883ac3935e259ff184",
+   "apps/marginfi-v2-ui/package.json": "1b4aa0763b38c461d99b3ab08eb343132b6e169c"
+  }
+ },
+ "jito-labs/shredstream-proxy": {
+  "package": "solana-entry",
+  "version": "2.2.1",
+  "entry": "bincode::deserialize::<Vec<Entry>>",
+  "used_at": "proxy/src/deshred.rs",
+  "lock": [
+   "name = \"solana-entry\"\nversion = \"2.2.1\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"17eeec2852ad402887e80aa59506eee7d530d27b8c321f4824f8e2e7fe3e8cb2\"\n"
+  ],
+  "objects": {
+   "proxy/src/deshred.rs": "6172e9afa43d4b248744b87a52a76f4ac287e538"
+  }
+ },
+ "smartcontractkit/chainlink-solana": {
+  "package": "solana-go",
+  "version": "1.24.0",
+  "entry": "solana.TransactionFromBase64",
+  "used_at": "pkg/solana/solana_service.go",
+  "objects": {
+   "pkg/solana/solana_service.go": "f726f0fd98543ef496715a14cb07c69c991e44d3",
+   "go.mod": "0aeb34da368c69b9ddae38d08b6cc844bf112808"
+  }
+ },
+ "sevenlabs-hq/carbon": {
+  "package": "solana-transaction (wincode)",
+  "version": "5.1.0",
+  "entry": "Transaction::as_parsed",
+  "used_at": "datasources/jetstreamer-datasource/src/jetstreamer_firehose/transaction.rs",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"5.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"42290144aa921d303c2401f8f4c5c08b0c5dbd8977942cca32320d0ed54cc754\"\n",
+   "name = \"wincode\"\nversion = \"0.6.1\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"bfc6339f1ba427bf7ad7c42403b28e524832ba2ddb5eef1bb2cc3b85db6b7b75\"\n"
+  ],
+  "objects": {
+   "datasources/jetstreamer-datasource/src/jetstreamer_firehose/transaction.rs": "7196ab5d983dabafde182d254f35fa523ff7add0"
+  }
+ },
+ "rpcpool/preconfs-client": {
+  "package": "solana-transaction",
+  "version": "4.3.0",
+  "entry": "parse::parse",
+  "used_at": "preconfs-client/src/parse.rs",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+   "name = \"wincode\"\nversion = \"0.6.1\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"bfc6339f1ba427bf7ad7c42403b28e524832ba2ddb5eef1bb2cc3b85db6b7b75\"\n"
+  ],
+  "objects": {
+   "preconfs-client/src/parse.rs": "aac19dd21f836ae6a4431b44a5881b90a96b723b"
+  }
+ },
+ "solana-rpc/shipstern": {
+  "package": "solana-transaction",
+  "version": "4.3.0",
+  "entry": "wincode::deserialize_exact",
+  "used_at": "crates/preconf-source/src/convert.rs",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n"
+  ],
+  "objects": {
+   "crates/preconf-source/src/convert.rs": "41ed1d7033367220059b0afe3673cb938da49c65"
+  }
+ },
+ "solayer-labs/solayer-cli": {
+  "package": "@solana/web3.js",
+  "version": "1.95.3",
+  "entry": "VersionedTransaction.deserialize",
+  "used_at": "swqos/actions/swqos.ts",
+  "objects": {
+   "swqos/actions/swqos.ts": "e86ba745d1f22523574d297356e98889f17682cc",
+   "yarn.lock": "2e8227b772e640d606117102c72f4d3564966ad8"
+  }
+ },
+ "paulmillr/micro-sol-signer": {
+  "package": "micro-sol-signer",
+  "version": "0.8.2",
+  "entry": "TransactionRaw.decode",
+  "used_at": "src/index.ts",
+  "objects": {
+   "src/index.ts": "9ebe65da32cc34b0d4170895eaaf50ed01420558"
+  }
+ },
+ "tkhq/solana-parser": {
+  "package": "solana_parser",
+  "entry": "parse_transaction",
+  "source_built": true,
+  "version": "89e43c85",
+  "commit": "89e43c852e05d610fe0bea253e57b25de0d9a629",
+  "objects": {
+   "src/solana/parser.rs": "0fedfe6830cd999b4f6025d02a678b64c4856751"
+  }
+ },
+ "gemwalletcom/wallet": {
+  "package": "gem_solana",
+  "entry": "transaction::decode_transaction",
+  "source_built": true,
+  "version": "9226882a",
+  "commit": "9226882a2f3601b2173fa384bc2468fdc4303672",
+  "objects": {
+   "core/crates/gem_solana/src/transaction.rs": "7415f28d72dc7b61fc572294af52e0a973c8c98e",
+   "core/crates/gem_solana/src/types": "948afec5b96b9e4d0976929b453e12c0f09d8db9"
+  }
+ },
+ "qavvi/qavvi-agent-kit": {
+  "package": "@qavvi/capsules",
+  "version": "0.37.0",
+  "entry": "inspectReadiness",
+  "objects": {
+   "src/capsules/readiness-inspect.js": "3244c6275bef8ac0d8c0ef65ab79f2250062754f",
+   "src/capsules/typed-signers.js": "15d0f901d26c517485524292229309ab98cdb9e3"
+  }
+ },
+ "pq402/pq402": {
+  "package": "@pq402xyz/sdk",
+  "version": "0.11.1",
+  "entry": "parseTransactionV2",
+  "controls": [
+   "v2"
+  ],
+  "objects": {
+   "packages/sdk/src/solana/txv2.ts": "8635f6797e435b671c3edeaa20a23e8cbe65d6c6"
+  }
+ }
+}

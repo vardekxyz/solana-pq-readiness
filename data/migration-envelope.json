@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "offline_migration_campaign_capacity_envelope",
+  "limits": {
+    "compute_units": 50000000,
+    "account_compute_units": 20000000,
+    "entry_bytes": 5242880
+  },
+  "registration_shape_source": "scripts/migration.py",
+  "frozen_input": {
+    "fee_rows": 101978,
+    "nearly_full_blocks": 30,
+    "nearly_full_transactions": 19601,
+    "account_rows": 19601,
+    "fee_file": "replay/fees.csv.gz",
+    "account_file": "replay/inclusion.csv.gz",
+    "entry_overhead_bytes": 56
+  },
+  "shares_percent": [
+    10,
+    25,
+    50
+  ],
+  "sampled_block_residuals": {
+    "requested_compute_remaining": {
+      "0": 0,
+      "50": 0,
+      "100": 0
+    },
+    "charged_compute_remaining": {
+      "0": 15623,
+      "50": 843848,
+      "100": 4834924
+    },
+    "entry_bytes_remaining": {
+      "0": 4123033,
+      "50": 4454750,
+      "100": 4787023
+    }
+  },
+  "interpretation": {
+    "dedicated_quota": "Integer registrations fitting in an independent compute-and-entry-byte fraction of one block.",
+    "after_requested_aggregate": "Arithmetic registrations that fit after the frozen requested-compute and entry-byte aggregates, capped by the requested quota. Charged-compute residual is context only and is never used as an admission count.",
+    "does_not_estimate": [
+      "active wallets or campaign participation",
+      "fees, rank, arrival, inclusion, or transaction delay",
+      "lock conflicts, bundles, tips, or later blocks",
+      "token-account movement, user completion, or chain-wide duration"
+    ]
+  },
+  "models": {
+    "unique_payer": {
+      "shape": {
+        "requested_compute_units": 3838,
+        "entry_bytes": 342,
+        "shared_account_compute_units": null
+      },
+      "dedicated_quota_registrations": {
+        "10": 1302,
+        "25": 3256,
+        "50": 6513
+      },
+      "after_requested_aggregate_registrations": {
+        "10": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        },
+        "25": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        },
+        "50": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        }
+      }
+    },
+    "shared_sponsor": {
+      "shape": {
+        "requested_compute_units": 4858,
+        "entry_bytes": 438,
+        "shared_account_compute_units": 4858
+      },
+      "dedicated_quota_registrations": {
+        "10": 1029,
+        "25": 2573,
+        "50": 4116
+      },
+      "after_requested_aggregate_registrations": {
+        "10": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        },
+        "25": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        },
+        "50": {
+          "0": 0,
+          "50": 0,
+          "100": 0
+        }
+      }
+    }
+  }
+}

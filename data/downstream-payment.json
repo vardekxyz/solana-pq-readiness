@@ -1,0 +1,216 @@
+{
+  "slot": 1119607,
+  "wireSha256": "bf1bc21f778b8da3f55553fb773d5105514c3e1124988564cb5d65bef9bc2800",
+  "bytes": 3898,
+  "scope": "Offline replay of the saved Edgenet payment. Forwarding bytes is separate from reading them. No execution, application or mainnet claim.",
+  "observations": [
+    {
+      "probe": "wallets",
+      "name": "@solana/wallet-standard-wallet-adapter-base",
+      "version": "1.1.7",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:40.438141+00:00"
+    },
+    {
+      "probe": "pay",
+      "name": "@solana/pay",
+      "version": "1.2.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:42.657940+00:00"
+    },
+    {
+      "probe": "helius",
+      "name": "helius-labs/helius-sdk",
+      "version": "5.0.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:44.010581+00:00"
+    },
+    {
+      "probe": "providers",
+      "name": "@solana/web3.js",
+      "version": "1.77.4",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:46.186952+00:00"
+    },
+    {
+      "probe": "providers",
+      "name": "@solana/web3.js",
+      "version": "1.98.1",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:46.186952+00:00"
+    },
+    {
+      "probe": "providers",
+      "name": "@solana/web3.js",
+      "version": "1.98.4",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:46.186952+00:00"
+    },
+    {
+      "probe": "providers",
+      "name": "@solana/kit",
+      "version": "5.5.1",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:46.186952+00:00"
+    },
+    {
+      "probe": "providers",
+      "name": "@solana/kit",
+      "version": "6.10.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:46.186952+00:00"
+    },
+    {
+      "probe": "c",
+      "name": "Firedancer",
+      "version": "26.12.2",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:54.196047+00:00"
+    },
+    {
+      "probe": "c",
+      "name": "Harmonic Firedancer",
+      "version": "26.11.5",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:54.196047+00:00"
+    },
+    {
+      "probe": "c",
+      "name": "FireBAM",
+      "version": "26.12.1",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:54.196047+00:00"
+    },
+    {
+      "probe": "c",
+      "name": "Ledger Solana app",
+      "version": "1.18.1",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:54.196047+00:00"
+    },
+    {
+      "probe": "go-firehose",
+      "name": "solana-go",
+      "version": "1.23.1-0.20260904133908-937b5507386a",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:19:56.582916+00:00"
+    },
+    {
+      "probe": "agave",
+      "name": "agave-transaction-view",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:13.049320+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "anza-xyz/agave",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "jito-foundation/jito-solana",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "harmonic/salsa",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "firedancer-io/agave",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "rakurai-io/rakurai-validator",
+      "version": "10.1.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "anza-xyz/agave-block-production",
+      "version": "7.0.0",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "views",
+      "name": "paladin-bladesmith/paladin-solana",
+      "version": "3.1.4",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:20:28.319269+00:00"
+    },
+    {
+      "probe": "shredstream",
+      "name": "jito-labs/shredstream-proxy",
+      "version": "2.2.1",
+      "operation": "read",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:21:45.184735+00:00"
+    },
+    {
+      "probe": "yellowstone",
+      "name": "yellowstone-grpc",
+      "version": "18.0.2",
+      "operation": "read",
+      "result": "not supported",
+      "testedAt": "2026-12-29T22:23:43.536554+00:00"
+    },
+    {
+      "probe": "wallets",
+      "name": "@phantom/parsers",
+      "version": "2.0.5",
+      "operation": "forwards bytes",
+      "result": "unchanged",
+      "testedAt": "2026-12-29T22:23:34.915409+00:00"
+    },
+    {
+      "probe": "wallets",
+      "name": "@phantom/parsers",
+      "version": "2.0.5",
+      "operation": "reads signed transaction",
+      "result": "returns null",
+      "testedAt": "2026-12-29T22:23:34.915409+00:00"
+    },
+    {
+      "probe": "wallets",
+      "name": "@solflare-wallet/sdk",
+      "version": "1.4.3",
+      "operation": "reads signed transaction (web3.js 1.99.0)",
+      "result": "cannot read",
+      "testedAt": "2026-12-29T22:23:34.915409+00:00"
+    }
+  ]
+}

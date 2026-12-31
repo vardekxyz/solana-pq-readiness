@@ -1,0 +1,234 @@
+{
+  "checked_at": "2026-12-29T22:40:47Z",
+  "registry": "https://github.com/solana-foundation/solana-validator-client-ids",
+  "mainnet_slot": 487564546,
+  "indexed_stake_pct": 99.5,
+  "clients": [
+    {
+      "id": 6,
+      "name": "Agave Bam",
+      "gossip": "AgaveBam",
+      "repo": "jito-foundation/jito-solana",
+      "index": [
+        "jito-foundation/jito-solana"
+      ],
+      "note": "Jito-Solana reports this ID once it connects to BAM.",
+      "stake_pct": 39.13,
+      "validators": 337
+    },
+    {
+      "id": 10,
+      "name": "HarmonicAgave",
+      "gossip": "HarmonicAgave",
+      "repo": "harmonic/salsa",
+      "index": [
+        "harmonic/salsa"
+      ],
+      "note": "",
+      "stake_pct": 22.3,
+      "validators": 66
+    },
+    {
+      "id": 1,
+      "name": "Jito Labs",
+      "gossip": "JitoLabs",
+      "repo": "jito-foundation/jito-solana",
+      "index": [
+        "jito-foundation/jito-solana"
+      ],
+      "note": "",
+      "stake_pct": 20.75,
+      "validators": 101
+    },
+    {
+      "id": 9,
+      "name": "HarmonicFiredancer",
+      "gossip": "HarmonicFiredancer",
+      "repo": "harmonic/samba",
+      "index": [
+        "harmonic/samba"
+      ],
+      "note": "",
+      "stake_pct": 8.24,
+      "validators": 43
+    },
+    {
+      "id": 5,
+      "name": "Firedancer",
+      "gossip": "Firedancer",
+      "repo": "firedancer-io/firedancer",
+      "index": [
+        "firedancer-io/firedancer"
+      ],
+      "note": "",
+      "stake_pct": 3.55,
+      "validators": 26
+    },
+    {
+      "id": 12,
+      "name": "FireBAM",
+      "gossip": "FireBAM",
+      "repo": "jito-foundation/firebam",
+      "index": [
+        "jito-foundation/firebam"
+      ],
+      "note": "",
+      "stake_pct": 3.25,
+      "validators": 29
+    },
+    {
+      "id": 3,
+      "name": "Agave",
+      "gossip": "Agave",
+      "repo": "anza-xyz/agave",
+      "index": [
+        "anza-xyz/agave"
+      ],
+      "note": "",
+      "stake_pct": 1.48,
+      "validators": 25
+    },
+    {
+      "id": 8,
+      "name": "Rakurai",
+      "gossip": "Rakurai",
+      "repo": "rakurai-io/rakurai-validator",
+      "index": [
+        "rakurai-io/rakurai-validator"
+      ],
+      "note": "",
+      "stake_pct": 0.59,
+      "validators": 3
+    },
+    {
+      "id": 16,
+      "name": "MithrilHarmonic",
+      "gossip": "MithrilHarmonic",
+      "repo": "Overclock-Validator/mithril",
+      "index": [
+        "Overclock-Validator/mithril"
+      ],
+      "note": "",
+      "stake_pct": 0.24,
+      "validators": 2
+    },
+    {
+      "id": 13,
+      "name": "Raiku",
+      "gossip": "Raiku",
+      "repo": null,
+      "index": [],
+      "note": "We found no public source.",
+      "stake_pct": 0.1,
+      "validators": 1
+    },
+    {
+      "id": 0,
+      "name": "Solana Labs",
+      "gossip": "SolanaLabs",
+      "repo": "solana-labs/solana",
+      "index": [],
+      "note": "Archived in January 2025. Agave replaced it.",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 2,
+      "name": "Frankendancer",
+      "gossip": "Frankendancer",
+      "repo": "firedancer-io/firedancer",
+      "index": [
+        "firedancer-io/firedancer",
+        "firedancer-io/agave"
+      ],
+      "note": "Firedancer networking code with an Agave runtime.",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 4,
+      "name": "Agave Paladin",
+      "gossip": "AgavePaladin",
+      "repo": "paladin-bladesmith/paladin-solana",
+      "index": [
+        "paladin-bladesmith/paladin-solana"
+      ],
+      "note": "",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 7,
+      "name": "Sig",
+      "gossip": "Sig",
+      "repo": "Syndica/sig",
+      "index": [],
+      "note": "Written in Zig, which the scanner cannot read.",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 11,
+      "name": "HarmonicFrankendancer",
+      "gossip": "HarmonicFrankendancer",
+      "repo": "harmonic/samba",
+      "index": [
+        "harmonic/samba"
+      ],
+      "note": "",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 14,
+      "name": "FrankenBAM",
+      "gossip": "FrankenBAM",
+      "repo": "jito-foundation/firebam",
+      "index": [
+        "jito-foundation/firebam"
+      ],
+      "note": "",
+      "stake_pct": 0.0,
+      "validators": 0
+    },
+    {
+      "id": 15,
+      "name": "Mithril",
+      "gossip": "Mithril",
+      "repo": "Overclock-Validator/mithril",
+      "index": [
+        "Overclock-Validator/mithril"
+      ],
+      "note": "",
+      "stake_pct": 0.0,
+      "validators": 0
+    }
+  ],
+  "other": [
+    {
+      "gossip": "Unknown(17)",
+      "stake_pct": 0.26,
+      "validators": 12
+    },
+    {
+      "gossip": "Unknown(59253)",
+      "stake_pct": 0.06,
+      "validators": 1
+    },
+    {
+      "gossip": "Not in gossip",
+      "stake_pct": 0.06,
+      "validators": 45
+    },
+    {
+      "gossip": "Unknown(18511)",
+      "stake_pct": 0.0,
+      "validators": 1
+    },
+    {
+      "gossip": "Unknown(19534)",
+      "stake_pct": 0.0,
+      "validators": 1
+    }
+  ]
+}
