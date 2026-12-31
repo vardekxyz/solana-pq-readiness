@@ -18,12 +18,28 @@ the [research results](../research.md) or [verify a bundle](../web-export.md).
 
 ## Evidence crosswalk
 
-- On 24 December 2026 the roadmap recorded both 8 KB V1 transactions
-  (SIMD-0742) and V2 transactions (SIMD-0759) as active on Edgenet.
-  These were dated observations of feature accounts, not current activation claims.
-  Source: lines 148–155 of lib/roadmap.ts at
-  `47db1b1bed6f3378926d6c5b7516e397e5e74047`, SHA-256
-  `313c244a6a5bb8adcec5212e81c8372abb2631be128cb1891e0ac9641f78ccea`.
+### Edgenet feature observations
+
+On 24 December 2026 the original roadmap reported the following feature
+account readings. The last column in each saved row was Edgenet.
+
+| Feature | Recorded Edgenet value |
+| --- | --- |
+| 8 KB V1 transactions (SIMD-0742) | Active |
+| V2 transactions (SIMD-0759) | Active |
+
+These are historical observations. The source recorded no raw account
+responses with those rows. If the original repository becomes private,
+readers without access cannot independently verify the source hash or
+reconstruct the readings from this summary. This record makes no claim
+about current activation.
+
+Source file `lib/roadmap.ts`, lines 148–155 at
+`47db1b1bed6f3378926d6c5b7516e397e5e74047`
+SHA-256 `313c244a6a5bb8adcec5212e81c8372abb2631be128cb1891e0ac9641f78ccea`
+
+### Other historical inputs
+
 - The token holdout script and data retain the bytes from
   `80cfcfa3e18ad4da0d0e60f93bdbb96396f8d9d6`.
 - The four validator-speed inputs in [benchmarks.json](../../data/benchmarks.json)
