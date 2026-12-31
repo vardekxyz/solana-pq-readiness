@@ -1,6 +1,6 @@
 # Helius LaserStream mainnet PQ congestion benchmark (TxV2 + ML-DSA-44)
 
-This harness reads mainnet blocks from Helius, rebuilds every non-vote transaction as a TxV2 message with ML-DSA-44 signers, and reports which transactions would exceed the 8,192 B and 12,288 B caps. It lives in [replay/laserstream/](./) of [vardekxyz/solana-pq-readiness](https://github.com/vardekxyz/solana-pq-readiness) and uses the same byte model as [replay/blocks.py](../blocks.py).
+This harness reads mainnet blocks from Helius, rebuilds every non-vote transaction as a TxV2 message with ML-DSA-44 signers, and reports which transactions would exceed the 8,192 B and 12,288 B caps. It lives in [replay/laserstream/](./) of [vardekxyz/solpq-research](https://github.com/vardekxyz/solpq-research) and uses the same byte model as [replay/blocks.py](../blocks.py).
 
 Three modes share one decoder and byte model.
 
@@ -374,7 +374,7 @@ Helius LaserStream supplied the fixed slot ranking. The replay checks each block
 
 ### Signer counts in the Token-2022 volume study
 
-The [fixed volume study](https://github.com/vardekxyz/solana-pq-readiness/blob/80cfcfa3e18ad4da0d0e60f93bdbb96396f8d9d6/data/token-holdout.json) used Helius LaserStream to rank 15,000 blocks by direct Token-2022 transaction count. It paired the ten busiest blocks with ten other blocks using direct volume, non-vote count, observed compute and slot proximity. Neither selection step used modeled overflow.
+The [fixed volume study](https://github.com/vardekxyz/solpq-research/blob/8994088adb99d077539db3014c26358dccb1b960/data/token-holdout.json) used Helius LaserStream to rank 15,000 blocks by direct Token-2022 transaction count. It paired the ten busiest blocks with ten other blocks using direct volume, non-vote count, observed compute and slot proximity. Neither selection step used modeled overflow.
 
 From `replay/laserstream`, run `node --import tsx src/token-volume.ts --fetch` to replay the twenty finalized blocks via the public Solana RPC. For offline replay, replace `--fetch` with a directory of saved `getBlock` results named `<slot>.json` without RPC envelopes. Compare stdout with [the pinned pairs and signer counts](token-volume.json). The published run used the wire model at `d4daba8`. A rerun uses your checked-out model.
 
@@ -395,7 +395,7 @@ We replayed the same twenty blocks and twenty more from the next 3,000 slots (48
 
 Two earlier blocks accounted for all 190 seven-signer transactions. Nine later blocks accounted for 355 four-signer overflows. All 355 originally succeeded. Their first direct Token-2022 instruction started with byte 8 in 343 cases and byte 15 in 12. The tag alone cannot establish what the other instructions did or which signer roles were necessary.
 
-The follow-up used [the same selection function](https://github.com/vardekxyz/solana-pq-readiness/blob/80cfcfa3e18ad4da0d0e60f93bdbb96396f8d9d6/scripts/token_holdout.py) on a separate contiguous slot range. To reproduce selection, read the journal's ordered JSON results for those slots and pass them to `select_pairs(rows, 10)`. Only direct measured transaction count, non-vote count, observed compute and slot enter selection. The two windows differ in length, and the later pairs differ by as many as 95 direct transactions. These are descriptive comparisons of selected blocks.
+The follow-up used [the same selection function](https://github.com/vardekxyz/solpq-research/blob/8994088adb99d077539db3014c26358dccb1b960/scripts/token_holdout.py) on a separate contiguous slot range. To reproduce selection, read the journal's ordered JSON results for those slots and pass them to `select_pairs(rows, 10)`. Only direct measured transaction count, non-vote count, observed compute and slot enter selection. The two windows differ in length, and the later pairs differ by as many as 95 direct transactions. These are descriptive comparisons of selected blocks.
 
 Run `node --import tsx src/token-recurrence.ts --fetch` from `replay/laserstream`, or replace `--fetch` with a directory of all forty saved block results. Compare stdout with [the pinned recurrence report](token-recurrence.json). The replay verifies both ordered pair digests before requests and checks every finalized blockhash and direct transaction and overflow count. The first direct tag is -1 when instruction data is empty.
 
