@@ -142,57 +142,120 @@ class Paired(unittest.TestCase):
             self.assertEqual(control.remaining(*args), [])
             self.assertEqual(control.remaining(*args), [])
 
-    def test_only_reconciled_empty_run_crosses_main(self):
+    def test_jan1_frozen_deferral(self):
         old = dict(day="2027-01-01", main="e8ff38ea0cd46bc7bb03a8697199179959c28e6b", sequence=0,
                    pins=[["0dotxyz/marginfi-v2", "a0b0805315605651c8480d43442f68a1e56f20dd"]])
         self.assertEqual(scan.digest(old), control.EMPTY_REQUEST)
         checkpoint = dict(run=53116177400, lines=[], partial=True)
         self.assertEqual(scan.digest(checkpoint), "a3c38a8a97f1e083238e46703398a8e49d466b40098d3b683df8f71ce8ed6293")
-        with tempfile.TemporaryDirectory() as tmp, patch.object(control, "pending", side_effect=lambda *_: old["pins"][:]), \
-                patch.object(control.subprocess, "run") as ancestry:
+        pins = old["pins"] + [[n, SHA] for n in scan.ITEMS if n not in (old["pins"][0][0], control.PLUGIN[0])]
+        pins = pins[:88] + [control.PLUGIN] + pins[88:196]
+        with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             args = (directory, old["day"], SHA, control.JAN1_MANIFEST)
+            history = []
 
             def add(req, result):
                 path = directory / f"paired-{old['day']}-{scan.digest(req)}.request"
                 path.write_text(scan.encode(req))
-                if result is not None:
-                    path.with_suffix(".checkpoint").write_text(scan.encode(result))
+                path.with_suffix(".checkpoint").write_text(scan.encode(result))
+                if req["sequence"] <= 12:
+                    history.append((req["sequence"], scan.digest(req), scan.digest(result)))
                 return path
 
-            with self.assertRaises(ValueError):
-                control.remaining(*args)
-            path = add(old, None)
-            with self.assertRaises(ValueError):
-                control.remaining(*args)
-            for change in (dict(partial=False), dict(run=1), dict(lines=["unknown"]),
-                           dict(lines=["SOLPQ1 invalid"]), dict(partial=1), dict(status="pending")):
-                add(old, checkpoint | change)
+            def success(req, run):
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log):
+                    scan.emit(req, lambda *_: DATA)
+                return dict(run=run, partial=False, lines=log.getvalue().splitlines())
+
+            first = add(old, checkpoint)
+            for i in range(1, 13):
+                start = 0 if i == 1 else 1 + (i - 2) * 8
+                req = old | dict(main=control.JAN1_MAIN, sequence=i, pins=pins[start:1 if i == 1 else start+8])
+                result = success(req, i)
+                if i == 12:
+                    result.update(run=53135179645, partial=True, lines=result["lines"][:7])
+                last = add(req, result)
+
+            # Substitute synthetic history hashes only. Exercise real chain recovery and selection.
+            changes = "scripts/paired_control.py\ntests/test_paired_source.py\n"
+            with contextlib.ExitStack() as stack:
+                mock = stack.enter_context
+                mock(patch.object(control, "pending", side_effect=lambda *_: pins[:]))
+                mock(patch.object(control, "JAN1_HISTORY", scan.digest(history)))
+                mock(patch.object(control, "PLUGIN_REQUEST", scan.digest(req)))
+                mock(patch.object(control, "PLUGIN_CHECKPOINT", scan.digest(result)))
+                ancestry = mock(patch.object(control.subprocess, "run"))
+                git = mock(patch.object(control.subprocess, "check_output"))
+                git.side_effect = lambda cmd, **kw: control.JAN1_MAIN if cmd[1] == "rev-parse" else changes
+                self.assertEqual(control.remaining(*args), pins[88:])
+                ancestry.assert_called_with(["git", "merge-base", "--is-ancestor", control.QUALIFIED_MAIN, SHA], check=True)
+                with self.assertRaises(ValueError):
+                    control.remaining(directory, "2027-01-02", SHA, control.JAN1_MANIFEST)
+                ancestry.side_effect = control.subprocess.CalledProcessError(1, "git")
+                with self.assertRaises(control.subprocess.CalledProcessError):
+                    control.remaining(*args)
+                ancestry.side_effect = None
+                # A canonical, otherwise valid older receipt must still match the sealed history.
+                prior = directory / f"paired-{old['day']}-{history[1][1]}.checkpoint"
+                raw = prior.read_bytes()
+                prior.write_text(scan.encode(json.loads(raw) | dict(run=999)))
                 with self.assertRaises(ValueError):
                     control.remaining(*args)
-            add(old, checkpoint)
-            self.assertEqual(control.remaining(*args), old["pins"])
-            ancestry.assert_called_with(["git", "merge-base", "--is-ancestor", control.QUALIFIED_MAIN, SHA], check=True)
-            ancestry.side_effect = control.subprocess.CalledProcessError(1, "git")
-            with self.assertRaises(control.subprocess.CalledProcessError):
-                control.remaining(*args)
-            ancestry.side_effect = None
-            path.write_text(scan.encode(old) + " ")
-            with self.assertRaises(ValueError):
-                control.remaining(*args)
-            add(old, checkpoint)
-            current = old | dict(main=SHA, sequence=1)
-            for req, run in ((current, 53116177400), (old | dict(sequence=1), 2), (current | dict(sequence=0), 2)):
-                other = add(req, checkpoint | dict(run=run))
+                prior.write_bytes(raw)
+                for parent, files in ((SHA, changes), (control.JAN1_MAIN, changes + "audit.py\n")):
+                    with patch.object(control.subprocess, "check_output", side_effect=[parent, files]), self.assertRaises(ValueError):
+                        control.remaining(*args)
+                for path in (first, last, first.with_suffix(".checkpoint"), last.with_suffix(".checkpoint")):
+                    raw = path.read_bytes()
+                    path.unlink()
+                    with self.assertRaises(ValueError):
+                        control.remaining(*args)
+                    path.write_bytes(raw + b" ")
+                    with self.assertRaises(ValueError):
+                        control.remaining(*args)
+                    path.write_bytes(raw)
+                for path in (first, last):
+                    cp = path.with_suffix(".checkpoint")
+                    raw = cp.read_bytes()
+                    for change in (dict(partial=False), dict(run=1), dict(lines=["unknown"]),
+                                   dict(lines=["SOLPQ1 invalid"]), dict(partial=1), dict(status="pending")):
+                        cp.write_text(scan.encode(json.loads(raw) | change))
+                        with self.assertRaises(ValueError):
+                            control.remaining(*args)
+                    cp.write_bytes(raw)
+
+                next_req = old | dict(main=SHA, sequence=13, pins=pins[89:97])
+                for change, run in ((dict(sequence=12), 13), (dict(sequence=14), 13), ({}, 1),
+                                    (dict(main=control.JAN1_MAIN), 13), (dict(pins=pins[90:98]), 13),
+                                    (dict(pins=pins[88:96]), 13), (dict(pins=pins[1:9]), 13)):
+                    bad = next_req | change
+                    other = add(bad, success(bad, run))
+                    with self.assertRaises(ValueError):
+                        control.remaining(*args)
+                    other.unlink()
+                    other.with_suffix(".checkpoint").unlink()
+
+                preflight = mock(patch.object(control, "preflight"))
+                api = mock(patch.object(control, "api", return_value={"workflow_runs": []}))
+                mock(contextlib.redirect_stdout(io.StringIO()))
+                for i, start in enumerate(range(89, 197, 8), 13):
+                    control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 8)
+                    sent = json.loads(api.call_args.args[1]["inputs"]["batch"])
+                    self.assertEqual(sent, next_req | dict(sequence=i, pins=pins[start:start+8]))
+                    path = directory / f"paired-{old['day']}-{scan.digest(sent)}.request"
+                    self.assertEqual(json.loads(path.read_bytes()), sent)
+                    with self.assertRaises(ValueError):
+                        control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 8)
+                    path.with_suffix(".checkpoint").write_text(scan.encode(success(sent, i)))
+                self.assertEqual(control.remaining(*args), [control.PLUGIN])
                 with self.assertRaises(ValueError):
-                    control.remaining(*args)
-                other.unlink()
-                other.with_suffix(".checkpoint").unlink()
-            log = io.StringIO()
-            with contextlib.redirect_stdout(log):
-                scan.emit(current, lambda *_: DATA)
-            add(current, dict(run=2, partial=False, lines=log.getvalue().splitlines()))
-            self.assertEqual(control.remaining(*args), [])
+                    control.reconcile(*args)
+                with self.assertRaises(ValueError):
+                    control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 8)
+                self.assertEqual(preflight.call_count, 14)
+                self.assertEqual(api.call_count, 42)
 
     def test_untrusted_manifest_and_expired_cost_review(self):
         with tempfile.TemporaryDirectory() as tmp:
