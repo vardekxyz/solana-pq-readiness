@@ -101,11 +101,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check the runner's Rust and Cargo against the pinned release
+        run: |
+          set -euo pipefail
+          toolchain=1.100.1
+          if rustc_version=$(rustup run stable rustc --version) &&
+             cargo_version=$(rustup run stable cargo --version) &&
+             [[ "$rustc_version" == "rustc 1.100.1 (20ddd0171 2026-11-25)" ]] &&
+             [[ "$cargo_version" == "cargo 1.100.1 (3acc79c0c 2026-11-05)" ]]; then
+            toolchain=stable
+          fi
+          echo "RUSTUP_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
       - name: Start clean locked Rust build during Node setup
         run: |
           python3 scripts/ci_overlap.py start edgenet <<'SH'
-          rustup toolchain install 1.100.1 --profile minimal --no-self-update
-          export RUSTUP_TOOLCHAIN=1.100.1
+          if [[ "$RUSTUP_TOOLCHAIN" != stable ]]; then
+            rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          fi
           cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml
           SH
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -137,8 +149,6 @@ jobs:
           python3 scripts/ci_overlap.py finish edgenet || status=1
           if [ "$status" -ne 0 ]; then exit "$status"; fi
           trap - EXIT
-          export RUSTUP_TOOLCHAIN=1.100.1
-          echo "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN" >> "$GITHUB_ENV"
           node compat/apps/payment.mjs
       - name: Verify the pinned fee calculation and saved quotes without live RPC
         run: |
