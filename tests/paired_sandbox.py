@@ -32,6 +32,13 @@ def startup_diagnostic(code, prefix):
             if token in prefix.split(b"\n", 1)[0].lower():
                 label = category
                 break
+        if label == "access":
+            first = prefix.split(b"\n", 1)[0]
+            for token, category in ((b"/source.gz", "archive-access"), (b"/trusted", "bundle-access"),
+                                    (b"/proc/", "proc-access"), (b"/usr/", "system-access")):
+                if token in first:
+                    label = category
+                    break
     elif prefix.startswith(b"Traceback (most recent call last):"):
         label = "python-startup"
     elif prefix.startswith(b"sudo:"):
@@ -86,6 +93,7 @@ def check(binary):
     paired_scan.require(any(name != "lo" for _, name in socket.if_nameindex()))
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
+        paired_scan.require(root.stat().st_mode & 0o777 == 0o700)
         trusted = root / "trusted"
         trusted.mkdir()
         # Match the production bundle, reusing the suite's already built Lean extractor.

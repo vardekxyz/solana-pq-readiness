@@ -149,7 +149,10 @@ def analyze(root, name, pin, binary):
 
 def isolated(name, pin, archive, trusted_dir, *, startup_diagnostic=None):
     # No runner environment, checkout, Git metadata, sockets or network in the parser.
-    args = ["sudo", "-n", "bwrap", "--unshare-all", "--die-with-parent", "--new-session",
+    # Resolve private input paths as their runner owner. Require a user namespace
+    # for the inner 65534 identity, with no privileged or unsandboxed fallback.
+    require(os.getuid() == os.geteuid() != 0)
+    args = ["/usr/bin/bwrap", "--unshare-all", "--unshare-user", "--die-with-parent", "--new-session",
             "--clearenv", "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp",
             "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
             "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",

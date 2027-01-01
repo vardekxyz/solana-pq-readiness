@@ -148,7 +148,15 @@ class Paired(unittest.TestCase):
                 (1, scan.encode(DATA).encode(), "sandbox-process"),
                 (0, scan.encode(DATA).encode(), None)):
             def child(args, *, stdout, stderr, check):
+                self.assertNotIn("sudo", args)
+                self.assertEqual(args[args.index("--fsize=268435456") + 1], "/usr/bin/bwrap")
                 self.assertIn("--unshare-all", args)
+                self.assertIn("--unshare-user", args)
+                for flag in ("--uid", "--gid"):
+                    self.assertEqual(args[args.index(flag) + 1], "65534")
+                self.assertEqual(args[args.index("--cap-drop") + 1], "ALL")
+                self.assertEqual([args[i+2] for i, opt in enumerate(args) if opt == "--ro-bind"],
+                                 ["/usr", "/app", "/snapshot"])
                 self.assertIn("--clearenv", args)
                 self.assertEqual(stderr, scan.subprocess.DEVNULL)
                 stdout.write(payload)
@@ -200,6 +208,9 @@ class Paired(unittest.TestCase):
         for code, prefix, expected in (
                 (1, b"bwrap: Creating new namespace failed", "namespace, one"),
                 (1, b"bwrap: Invalid option", "option, one"),
+                (1, b"bwrap: /tmp/private/trusted: Permission denied", "bundle-access, one"),
+                (1, b"bwrap: /tmp/private/source.gz: Permission denied", "archive-access, one"),
+                (1, b"bwrap: /unknown: Permission denied", "access, one"),
                 (1, b"Traceback (most recent call last):", "python-startup, one"),
                 (127, b"sudo: ", "sudo, not-found"),
                 (124, b"unclassified", "unknown, timeout"),
@@ -219,3 +230,10 @@ class Paired(unittest.TestCase):
             self.assertEqual(caught.exception.args, ("sandbox-process",))
             self.assertEqual(out.getvalue(), "")
             self.assertEqual(err.getvalue(), f"Sandbox startup diagnostic ({expected})\n")
+
+    def test_sandbox_rejects_root_and_changed_identity_before_launch(self):
+        for uid, effective in ((0, 0), (1001, 0), (1001, 1002)):
+            with patch("os.getuid", return_value=uid), patch("os.geteuid", return_value=effective), \
+                    patch.object(scan.subprocess, "run") as launch, self.assertRaises(ValueError):
+                scan.isolated(NAMES[0], SHA, "archive", "trusted")
+            launch.assert_not_called()
