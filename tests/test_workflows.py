@@ -73,7 +73,7 @@ class WorkflowConfigTests(unittest.TestCase):
         for event in ("pull_request", "push"):
             self.assertIn(event, triggers)
             self.assertFalse({"paths", "paths-ignore"}.intersection(triggers[event] or {}))
-        self.assertEqual(set(verify["jobs"]), {"verify", "payment", "site-first", "site-second", "site"})
+        self.assertEqual(set(verify["jobs"]), {"verify", "payment", "site"})
         for name, job in verify["jobs"].items():
             self.assertEqual(job["runs-on"], "ubuntu-24.04", name)
         for path in workflows.glob("*.yml"):
@@ -114,63 +114,44 @@ class WorkflowConfigTests(unittest.TestCase):
     def test_site_setup_failures(self):
         import tempfile
 
-        steps = load_yaml(ROOT / ".github/workflows/verify-scanners.yml")["jobs"]["site-first"]["steps"]
-        setup = next(step["run"] for step in steps if "fixtures_pid=" in step.get("run", ""))
-        commands = (
+        steps = load_yaml(ROOT / ".github/workflows/verify-scanners.yml")["jobs"]["site"]["steps"]
+        setup = steps[-1]["run"]
+        commands = [
+            "corepack enable",
+            "pnpm install --frozen-lockfile --ignore-scripts",
             "npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund",
             "pnpm -s nonce:reader --check",
             "pnpm exec tsc -p scripts/current-edgenet-tsconfig.json",
             "node --test tests/edgenet-lab.test.mjs",
-            "timeout -k 10 300 pnpm exec playwright install --with-deps --only-shell --no-progress chromium",
-            "pnpm build",
-            "python3 scripts/check_public.py --export out",
-            "pnpm exec tsc --noEmit",
-        )
-        # Exercise the actual shell waits without any build, download or browser.
+        ]
         stub = """
         record() {
-          echo "$*" >> "$RUNNER_TEMP/calls"
+          echo "$*" >> calls
           if [[ "$*" == "$FAIL" ]]; then return 42; fi
         }
         """
-        for name in ("npm", "pnpm", "node", "timeout", "python3"):
+        for name in ("corepack", "npm", "pnpm", "node"):
             stub += f'{name}() {{ record {name} "$@"; }}\n'
-        # Playwright imports edgenet-lab.test.mjs before it partitions tests.
-        nonce_compile = "pnpm exec tsc -p scripts/nonce-reader-tsconfig.json"
-        second = (commands[0], nonce_compile, commands[2], *commands[4:7])
-        for shard, active in (("1", commands), ("2", second)):
-            for failure in ("", *active):
-                with self.subTest(shard=shard, failure=failure), tempfile.TemporaryDirectory() as work:
-                    done = subprocess.run(
-                        ["bash", "-ec", stub + setup], cwd=work, timeout=10,
-                        env={"SHARD": shard, "RUNNER_TEMP": work, "FAIL": failure, "PATH": "/usr/bin:/bin"},
-                        capture_output=True, text=True,
-                    )
-                    self.assertEqual(done.returncode, 42 if failure else 0, done.stderr)
-                    if not failure:
-                        calls = (Path(work) / "calls").read_text().splitlines()
-                        self.assertCountEqual(calls, active)
-                        fixtures = active[:4] if shard == "1" else active[:3]
-                        self.assertEqual([cmd for cmd in calls if cmd in fixtures], list(fixtures))
+        for failure in ("", *commands):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as work:
+                done = subprocess.run(
+                    ["bash", "-ec", stub + setup], cwd=work, timeout=10,
+                    env={"FAIL": failure, "PATH": "/usr/bin:/bin"},
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(done.returncode, 42 if failure else 0, done.stderr)
+                calls = (Path(work) / "calls").read_text().splitlines()
+                self.assertEqual(calls, commands[:commands.index(failure)+1] if failure else commands)
 
-    def test_browser_shards_require_exact_coverage(self):
-        import sys
-
-        jobs = load_yaml(ROOT / ".github/workflows/verify-scanners.yml")["jobs"]
-        self.assertEqual(jobs["site-first"]["steps"], jobs["site-second"]["steps"])
-        self.assertEqual([jobs[k]["env"]["SHARD"] for k in ("site-first", "site-second")], ["1", "2"])
-        self.assertEqual(jobs["site"]["needs"], ["site-first", "site-second"])
-        self.assertEqual(jobs["site"]["if"], "always()")
-        gate = jobs["site"]["steps"][0]["run"]
-        a, b = [c * 20 + "-" + c * 20 for c in "ab"]
-        env = dict(FIRST_RESULT="success", SECOND_RESULT="success", EXPECTED=f"{b} {a}", FIRST=a, SECOND=b)
-        for changes in ({}, {"FIRST_RESULT": "failure"}, {"SECOND_RESULT": "cancelled"},
-                        {"FIRST": ""}, {"SECOND": a}, {"EXPECTED": b},
-                        {"FIRST": f"{a} {b}"}, {"SECOND": "invalid"}, {"EXPECTED": ""}):
-            with self.subTest(changes=changes):
-                done = subprocess.run([sys.executable, "-c", gate], env=env | changes,
-                                      capture_output=True, text=True)
-                self.assertEqual(done.returncode == 0, not changes, done.stderr)
+    def test_site_runs_public_fixtures_unconditionally(self):
+        workflow = load_yaml(ROOT / ".github/workflows/verify-scanners.yml")
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        job = workflow["jobs"]["site"]
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("needs", job)
+        for part in (job, job["steps"][-1]):
+            self.assertNotIn("if", part)
+            self.assertNotIn("continue-on-error", part)
 
     def test_dependabot_yml_groups_and_ignores(self):
         doc = load_yaml(DEPENDABOT_PATH)
