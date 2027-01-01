@@ -158,6 +158,9 @@ class Paired(unittest.TestCase):
                 self.assertEqual([args[i+2] for i, opt in enumerate(args) if opt == "--ro-bind"],
                                  ["/usr", "/app", "/snapshot"])
                 self.assertIn("--clearenv", args)
+                self.assertEqual([args[i+1:i+3] for i, opt in enumerate(args) if opt == "--setenv"],
+                                 [["PATH", "/usr/bin:/bin"], ["HOME", "/tmp"],
+                                  ["LEAN_NUM_THREADS", "1"], ["LEAN_STACK_SIZE_KB", "262144"]])
                 self.assertEqual(stderr, scan.subprocess.DEVNULL)
                 stdout.write(payload)
                 return scan.subprocess.CompletedProcess(args, code)

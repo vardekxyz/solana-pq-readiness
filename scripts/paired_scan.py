@@ -154,6 +154,9 @@ def isolated(name, pin, archive, trusted_dir, *, startup_diagnostic=None):
     require(os.getuid() == os.geteuid() != 0)
     args = ["/usr/bin/bwrap", "--unshare-all", "--unshare-user", "--die-with-parent", "--new-session",
             "--clearenv", "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp",
+            # Lean starts main on a separate stack. Bound its stack request
+            # and task pool independently of the runner's CPU count.
+            "--setenv", "LEAN_NUM_THREADS", "1", "--setenv", "LEAN_STACK_SIZE_KB", "262144",
             "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
             "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
             "--dev", "/dev", "--proc", "/proc", "--size", str(1024*MIB), "--tmpfs", "/tmp",

@@ -230,6 +230,7 @@ raise SystemExit(17)
                         "65534 4294967296 1", "65534 private 1", "65534 1\n1", nested + direct,
                         "65534 01 1", "65534 1 1 extra", PermissionError("private")):
             cases.extend([("mapping", invalid, nested, True), ("mapping", nested, invalid, True)])
+        cases.extend((key, direct, direct, True) for key in ("missing-pool", "wrong-pool", "missing-stack", "wrong-stack"))
         for bad, user, group, verified in cases:
             def proc_text(path):
                 if path.name == "status":
@@ -242,9 +243,17 @@ raise SystemExit(17)
             def limits(kind):
                 return ((3 * 1024**3 if kind == probe.resource.RLIMIT_AS else 256 * 1024**2),) * 2
 
-            env = {"HOME": "/tmp", "PATH": "/usr/bin:/bin"}
+            env = {"HOME": "/tmp", "PATH": "/usr/bin:/bin", "LEAN_NUM_THREADS": "1",
+                   "LEAN_STACK_SIZE_KB": "262144"}
             if bad == "environment":
                 env["UNEXPECTED"] = "private"
+            elif bad and "-" in bad:
+                key = "LEAN_NUM_THREADS" if bad.endswith("pool") else "LEAN_STACK_SIZE_KB"
+                if bad.startswith("missing"):
+                    del env[key]
+                else:
+                    env[key] = "0"
+                bad = "environment"
             fs = SimpleNamespace(f_flag=0 if bad == "inputs" else probe.os.ST_RDONLY,
                                  f_blocks=1025 if bad == "scratch" else 1024, f_frsize=1024**2)
             err = io.StringIO()

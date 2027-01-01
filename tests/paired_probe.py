@@ -141,7 +141,9 @@ def isolation(root, uid, gid, net):
 
     def environment():
         allowed = {"PATH": "/usr/bin:/bin", "HOME": "/tmp", "PWD": "/app", "LC_CTYPE": "C.UTF-8"}
-        return {"PATH", "HOME"} <= os.environ.keys() and all(allowed.get(k) == v for k, v in os.environ.items())
+        allowed.update(LEAN_NUM_THREADS="1", LEAN_STACK_SIZE_KB="262144")
+        required = {"PATH", "HOME", "LEAN_NUM_THREADS", "LEAN_STACK_SIZE_KB"}
+        return required <= os.environ.keys() and all(allowed.get(k) == v for k, v in os.environ.items())
 
     def scratch():
         fs = os.statvfs(root)
