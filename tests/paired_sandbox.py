@@ -18,6 +18,53 @@ SOURCE = b"pub fn example() {}\n"
 REQUEST = dict(main="b" * 40, day="2027-01-01", sequence=0, pins=[[NAME, PIN]])
 
 
+# Only generated fixtures reach this classifier. Match independent clues so a
+# generic first line cannot hide a more specific follow-up from Bubblewrap.
+def bubblewrap_detail(prefix):
+    messages = b" ".join(line.lower() for line in prefix[:4096].splitlines()[:4]
+                         if line.startswith(b"bwrap:"))
+
+    def match(groups):
+        return next((label for label, tokens in groups if any(t in messages for t in tokens)), "unknown")
+
+    stage = match((
+        ("arguments", (b"together", b"conflict", b"mutually exclusive", b"cannot combine",
+                       b"may not be used", b"multiple times", b"incompatible", b"requires --")),
+        ("user-map", (b"uid_map", b"gid_map", b"setgroups", b"setuid", b"setgid", b"user id", b"group id")),
+        ("user-namespace", (b"userns", b"user namespace", b"--unshare-user")),
+        ("namespace", (b"unshare", b"clone", b"setns", b"cgroup", b"namespace")),
+        ("network", (b"loopback", b"netlink", b"rtm_", b"network interface")),
+        ("capabilities", (b"capability", b"capabilities", b"capset", b"capget", b"cap-", b"prctl")),
+        ("session", (b"setsid", b"session", b"process group")),
+        ("root", (b"pivot_root", b"pivot root", b"chroot", b"new root", b"make / slave", b"newroot")),
+        ("working-dir", (b"chdir", b"working directory")),
+        ("links", (b"symlink", b"symbolic link", b"readlink")),
+        ("scratch", (b"tmpfs", b"--size", b"/tmpfs", b"temporary directory")),
+        ("filesystem", (b"mkdir", b"creating dir", b"stat ", b"open ", b"resolve", b"realpath", b"filesystem", b"type of source", b"create dir")),
+        ("launch", (b"exec", b"fork", b"spawn")),
+    ))
+    reason = match((
+        ("policy", (b"apparmor", b"not permitted", b"disabled", b"prohibited")),
+        ("unsupported", (b"not supported", b"unsupported", b"not implemented")),
+        ("missing", (b"no such file", b"not found", b"does not exist")),
+        ("invalid", (b"invalid argument", b"invalid value", b"unknown argument")),
+        ("read-only", (b"read-only",)),
+        ("exists", (b"file exists", b"already exists")),
+        ("capacity", (b"no space", b"out of memory", b"cannot allocate", b"resource temporarily unavailable")),
+    ))
+    operand = match((
+        ("user-try", (b"--unshare-user-try",)),
+        ("user", (b"--unshare-user",)),
+        ("all", (b"--unshare-all",)),
+        ("archive", (b"/source.gz", b"/snapshot")),
+        ("bundle", (b"/trusted", b"/app/", b"/app:")),
+        ("proc", (b"/proc/",)),
+        ("dev", (b"/dev/",)),
+        ("system", (b"/usr/", b"/lib64", b"/bin/")),
+    ))
+    return f"bubblewrap/{stage}/{reason}/{operand}"
+
+
 def startup_diagnostic(code, prefix):
     """Report only fixed labels, never tool messages, paths or arbitrary exit data."""
     exit_kind = {1: "one", 124: "timeout", 125: "wrapper", 126: "not-executable",
@@ -32,6 +79,8 @@ def startup_diagnostic(code, prefix):
             if token in prefix.split(b"\n", 1)[0].lower():
                 label = category
                 break
+        if label == "bubblewrap":
+            label = bubblewrap_detail(prefix)
         if label == "access":
             first = prefix.split(b"\n", 1)[0]
             for token, category in ((b"/source.gz", "archive-access"), (b"/trusted", "bundle-access"),

@@ -237,3 +237,27 @@ class Paired(unittest.TestCase):
                     patch.object(scan.subprocess, "run") as launch, self.assertRaises(ValueError):
                 scan.isolated(NAMES[0], SHA, "archive", "trusted")
             launch.assert_not_called()
+
+    def test_synthetic_bubblewrap_detail_has_only_fixed_labels(self):
+        from tests.paired_sandbox import startup_diagnostic
+
+        for message, detail in (
+                (b"--unshare-user and --unshare-user-try cannot be used together",
+                 "arguments/unknown/user-try"),
+                (b"setup failed\nbwrap: Creating user namespace: Operation not permitted",
+                 "user-namespace/policy/unknown"),
+                (b"setgroups: Operation not permitted", "user-map/policy/unknown"),
+                (b"loopback: RTM_NEWADDR: Operation not permitted", "network/policy/unknown"),
+                (b"capset: Invalid argument", "capabilities/invalid/unknown"),
+                (b"pivot_root: No such file", "root/missing/unknown"),
+                (b"symlink /lib64: File exists", "links/exists/system"),
+                (b"chdir /app/private: No such file", "working-dir/missing/bundle"),
+                (b"mkdir /dev/private: Read-only file system", "filesystem/read-only/dev"),
+                (b"tmpfs: No space left", "scratch/capacity/unknown"),
+                (b"fork: Resource temporarily unavailable", "launch/capacity/unknown"),
+                (b"private\n::warning::setgroups\nSOLPQ1 private", "unknown/unknown/unknown"),
+                (b"x" * 4096 + b"\nbwrap: setgroups", "unknown/unknown/unknown")):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                startup_diagnostic(1, b"bwrap: " + message)
+            self.assertEqual(err.getvalue(), f"Sandbox startup diagnostic (bubblewrap/{detail}, one)\n")
