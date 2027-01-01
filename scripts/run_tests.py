@@ -18,6 +18,7 @@ import traceback
 import unittest
 import warnings
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from multiprocessing.connection import wait
 from pathlib import Path
 
@@ -219,8 +220,14 @@ def run_all(args, started):
         from verification.check import prepare_scores_for_fork
         from verification.source import extractor
 
-        extractor()  # build once; forked workers inherit it
-        prepare_scores_for_fork()
+        # These strict builds use distinct temporary directories. Join the worker
+        # before forking so children inherit both results and no active threads.
+        build_start = time.monotonic()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            scores = pool.submit(prepare_scores_for_fork)
+            extractor()
+            scores.result()
+        print(f"Lean test builds finished in {time.monotonic() - build_start:.3f}s", flush=True)
     except Exception:
         traceback.print_exc()
         print("FAILED (the Lean extractor or score module did not build)")

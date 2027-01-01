@@ -25,10 +25,12 @@ jobs:
           persist-credentials: false
       - name: Check tracked publication inputs
         run: python3 scripts/check_public.py
-      - name: Install Elan and the replay libraries
+      - name: Start installing Elan and replay libraries during cache restore
         run: |
+          python3 scripts/ci_overlap.py start packages <<'SH'
           sudo apt-get update -qq
           sudo apt-get install -y elan python3-numpy python3-requests python3-yaml
+          SH
       - name: Read pinned Lean toolchain
         id: lean
         run: |
@@ -38,14 +40,20 @@ jobs:
         with:
           path: ~/.elan
           key: lean-${{ runner.os }}-${{ runner.arch }}-${{ steps.lean.outputs.toolchain }}
-      - name: Replay both indexes with Lean
-        run: python3 verification/check.py
-      - name: Test scanner rules and refresh failures
+      - name: Require installed replay libraries
+        run: python3 scripts/ci_overlap.py finish packages
+      - name: Start scanner tests in the original clean checkout
         run: |
+          git worktree add --detach "$RUNNER_TEMP/research" "$GITHUB_SHA"
+          # Resolve the pinned toolchain once before concurrent use on a cache miss.
+          python3 -c 'import subprocess, verification.check as c; subprocess.run([c.LEAN, "+" + c.TOOLCHAIN, "--version"], check=True)'
+          python3 scripts/ci_overlap.py start scanners <<'SH'
           python3 scripts/run_tests.py
           python3 scripts/resolve_dependencies.py --check
           python3 scripts/validator_deployments.py --check
-
+          SH
+      - name: Replay both indexes with Lean
+        run: python3 verification/check.py
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -53,6 +61,7 @@ jobs:
           cache-dependency-path: replay/laserstream/package-lock.json
       - name: Check research tools and publication inputs without the browser dependencies
         run: |
+          cd "$RUNNER_TEMP/research"
           corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm typecheck
@@ -61,17 +70,23 @@ jobs:
           python3 scripts/web_export.py export "$GITHUB_SHA" "$RUNNER_TEMP/web-v1"
           python3 scripts/web_export.py verify "$GITHUB_SHA" "$RUNNER_TEMP/web-v1"
       - name: Check the locked PQ402 verification receipt
+        working-directory: ${{ runner.temp }}/research
         run: python3 compat/run.py --pq-verify pq402/pq402 --check
       - name: Type-check and test the LaserStream harness
+        working-directory: ${{ runner.temp }}/research
         run: |
           npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
           npm run typecheck --prefix replay/laserstream
           npm test --prefix replay/laserstream
       - name: Compare offline TxV2 estimates with the Python replay model
-        working-directory: replay/laserstream
+        working-directory: ${{ runner.temp }}/research/replay/laserstream
         run: |
           npm run bench:offline -- --rows
           python3 fixtures/crosscheck.py --offline
+
+      - name: Require scanner tests and refresh checks
+        if: ${{ !cancelled() }}
+        run: python3 scripts/ci_overlap.py finish scanners
 
   payment:
     runs-on: ubuntu-24.04
@@ -80,6 +95,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Start clean locked Rust build during Node setup
+        run: |
+          python3 scripts/ci_overlap.py start edgenet <<'SH'
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml
+          SH
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -88,30 +110,25 @@ jobs:
             compat/apps/package-lock.json
             compat/js/package-lock.json
       - name: Reproduce the payment evidence from clean installs
+        env:
+          npm_config_prefer_offline: "true"
         run: |
           set -euo pipefail
           apps_log="$RUNNER_TEMP/compat-apps-install.log"
           js_log="$RUNNER_TEMP/compat-js-install.log"
-          edgenet_log="$RUNNER_TEMP/compat-edgenet-build.log"
           npm ci --ignore-scripts --prefix compat/apps --no-audit --no-fund >"$apps_log" 2>&1 &
           apps_pid=$!
           npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund >"$js_log" 2>&1 &
           js_pid=$!
-          # Only Cargo needs Rust. Install the pinned toolchain while npm installs both readers.
-          (
-            rustup toolchain install 1.100.1 --profile minimal --no-self-update &&
-              RUSTUP_TOOLCHAIN=1.100.1 cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml
-          ) >"$edgenet_log" 2>&1 &
-          edgenet_pid=$!
           cleanup() {
-            kill "$apps_pid" "$js_pid" "$edgenet_pid" 2>/dev/null || true
+            kill "$apps_pid" "$js_pid" 2>/dev/null || true
           }
           trap cleanup EXIT
           status=0
           wait "$apps_pid" || status=1
           wait "$js_pid" || status=1
-          wait "$edgenet_pid" || status=1
-          cat "$apps_log" "$js_log" "$edgenet_log"
+          cat "$apps_log" "$js_log"
+          python3 scripts/ci_overlap.py finish edgenet || status=1
           if [ "$status" -ne 0 ]; then exit "$status"; fi
           trap - EXIT
           export RUSTUP_TOOLCHAIN=1.100.1
@@ -159,6 +176,8 @@ jobs:
           cache: npm
           cache-dependency-path: compat/js/package-lock.json
       - name: Check public browser fixtures
+        env:
+          npm_config_prefer_offline: "true"
         run: |
           set -euo pipefail
           corepack enable
