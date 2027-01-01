@@ -1,4 +1,5 @@
 """One bounded, source-only batch. Only fixed-schema observations may reach stdout."""
+from contextlib import contextmanager
 import datetime as dt
 import hashlib
 import json
@@ -22,6 +23,26 @@ WORKFLOW = ".github/workflows/paired-source.yml"
 ITEMS = {item[1]: item for item in audit.REPOS}
 LIMIT = 16
 MIB = 1024 * 1024
+
+
+# Only these literals may cross the sandbox or appear in failure logs.
+INNER = ("sandbox-check", "scratch", "archive", "pq", "constellation",
+         "pq-extraction", "constellation-extraction", "compact")
+OUTER = ("request", "workspace", "fetch", "sandbox-process", "sandbox-output", "receipt")
+
+
+class StageError(Exception):
+    pass
+
+
+@contextmanager
+def stage(label):
+    try:
+        yield
+    except StageError:
+        raise
+    except Exception:
+        raise StageError(label) from None
 
 
 def require(ok):
@@ -113,13 +134,17 @@ def select(archive, root, name, pin):
 def analyze(root, name, pin, binary):
     meta = dict(full_name=name, html_url="https://github.com/" + name, stars=0,
                 language="", default_branch="", pushed_at="")
-    pq = audit.analyze_checkout(ITEMS[name], root, meta, pin)
-    if name in constellation.SENDERS:
-        require((root / constellation.SENDERS[name]).is_file())
-    con = dict(repo=name, head_sha=pin, **constellation.analyze(root, name, pin))
-    for index, row in zip(KEYS, (pq, con), strict=True):
-        row["source_check"] = verify_sources(binary, root, index, row)
-    return validate([compact("scoreboard", pq), compact("constellation", con)])
+    with stage("pq"):
+        pq = audit.analyze_checkout(ITEMS[name], root, meta, pin)
+    with stage("constellation"):
+        if name in constellation.SENDERS:
+            require((root / constellation.SENDERS[name]).is_file())
+        con = dict(repo=name, head_sha=pin, **constellation.analyze(root, name, pin))
+    for index, row, label in zip(KEYS, (pq, con), ("pq-extraction", "constellation-extraction"), strict=True):
+        with stage(label):
+            row["source_check"] = verify_sources(binary, root, index, row)
+    with stage("compact"):
+        return validate([compact("scoreboard", pq), compact("constellation", con)])
 
 
 def isolated(name, pin, archive, trusted_dir):
@@ -135,21 +160,40 @@ def isolated(name, pin, archive, trusted_dir):
             "import sys; sys.path.insert(0,'/app'); from scripts.paired_scan import parse; parse()",
             name, pin]
     with tempfile.TemporaryFile() as output:
-        subprocess.run(["timeout", "-k", "10", "360", "prlimit", "--fsize=268435456", *args], stdout=output,
-                       stderr=subprocess.DEVNULL, check=True)
-        require(output.tell() <= 12001)
+        proc = subprocess.run(["timeout", "-k", "10", "360", "prlimit", "--fsize=268435456", *args],
+                              stdout=output, stderr=subprocess.DEVNULL, check=False)
         output.seek(0)
-        return validate(json.load(output))
+        if proc.returncode:
+            marker = output.read(64)
+            for label in INNER:
+                if proc.returncode == 1 and marker == f"failed {label}\n".encode():
+                    raise StageError(label)
+            raise StageError("sandbox-process")
+        with stage("sandbox-output"):
+            raw = output.read(12002)
+            require(len(raw) <= 12001)
+            return validate(json.loads(raw))
 
 
 def parse():
     import resource
-    resource.setrlimit(resource.RLIMIT_AS, (3 * 1024*MIB,) * 2)
-    resource.setrlimit(resource.RLIMIT_FSIZE, (256*MIB,) * 2)
-    name, pin = sys.argv[1:]
-    with tempfile.TemporaryDirectory() as tmp:
-        select("/snapshot", Path(tmp), name, pin)
-        print(encode(analyze(Path(tmp), name, pin, "/app/extract")))
+    import socket
+    try:
+        with stage("sandbox-check"):
+            resource.setrlimit(resource.RLIMIT_AS, (3 * 1024*MIB,) * 2)
+            resource.setrlimit(resource.RLIMIT_FSIZE, (256*MIB,) * 2)
+            require(os.getuid() == os.getgid() == 65534)
+            require({name for _, name in socket.if_nameindex()} <= {"lo"})
+            name, pin = sys.argv[1:]
+        with stage("scratch"), tempfile.TemporaryDirectory() as tmp:
+            with stage("archive"):
+                select("/snapshot", Path(tmp), name, pin)
+            result = analyze(Path(tmp), name, pin, "/app/extract")
+        print(encode(result))
+    except StageError as error:
+        if error.args[0] in INNER:
+            print("failed", error.args[0])
+        sys.exit(1)
 
 
 def fetch(name, pin, path):
@@ -174,23 +218,34 @@ def emit(request, scan):
 
 
 def run():
-    request = batch(json.loads(os.environ["BATCH"]))
-    require(request["main"] == os.environ["GITHUB_SHA"])
-    require(digest(request) == os.environ["BATCH_ID"])
-    trusted_dir = Path(os.environ["RUNNER_TEMP"]) / "trusted"
+    with stage("request"):
+        request = batch(json.loads(os.environ["BATCH"]))
+        require(request["main"] == os.environ["GITHUB_SHA"])
+        require(digest(request) == os.environ["BATCH_ID"])
+        trusted_dir = Path(os.environ["RUNNER_TEMP"]) / "trusted"
 
     def scan(name, pin):
-        require(shutil.disk_usage(trusted_dir).free >= 3 * 1024*MIB)
-        with tempfile.TemporaryDirectory() as tmp:
+        with stage("workspace"), tempfile.TemporaryDirectory() as tmp:
+            require(shutil.disk_usage(trusted_dir).free >= 3 * 1024*MIB)
             archive = Path(tmp) / "source.gz"
-            fetch(name, pin, archive)
-            return isolated(name, pin, archive, trusted_dir)
+            with stage("fetch"):
+                fetch(name, pin, archive)
+            with stage("sandbox-process"):
+                return isolated(name, pin, archive, trusted_dir)
 
-    emit(request, scan)
+    with stage("receipt"):
+        emit(request, scan)
+
+
+def main():
+    try:
+        run()
+    except Exception as error:
+        label = "unknown"
+        if isinstance(error, StageError) and error.args and error.args[0] in INNER + OUTER:
+            label = error.args[0]
+        sys.exit(f"Source batch incomplete ({label}). Preserve verified checkpoints only.")
 
 
 if __name__ == "__main__":
-    try:
-        run()
-    except Exception:
-        sys.exit("Source batch incomplete. Preserve verified checkpoints only.")
+    main()

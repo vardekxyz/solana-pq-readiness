@@ -135,3 +135,59 @@ class Paired(unittest.TestCase):
                 control.pending(directory, REQUEST["day"], "0"*64)
             with self.assertRaises(ValueError):
                 control.preflight(SHA, "", "2000-01-01")
+
+    def test_sandbox_diagnostic_channel(self):
+        for code, payload, expected in (
+                (1, b"failed archive\n", "archive"),
+                (1, b"failed archive\nprivate", "sandbox-process"),
+                (124, b"failed archive\n", "sandbox-process"),
+                (1, b"", "sandbox-process"),
+                (1, b"failed SOLPQ1 private\n", "sandbox-process"),
+                (0, b"failed archive\n", "sandbox-output"),
+                (0, b"x" * 12002, "sandbox-output"),
+                (1, scan.encode(DATA).encode(), "sandbox-process"),
+                (0, scan.encode(DATA).encode(), None)):
+            def child(args, *, stdout, stderr, check):
+                self.assertIn("--unshare-all", args)
+                self.assertIn("--clearenv", args)
+                self.assertEqual(stderr, scan.subprocess.DEVNULL)
+                stdout.write(payload)
+                return scan.subprocess.CompletedProcess(args, code)
+
+            with self.subTest(code=code, expected=expected), patch.object(scan.subprocess, "run", child):
+                if expected:
+                    with self.assertRaises(scan.StageError) as caught:
+                        scan.isolated(NAMES[0], SHA, "archive", "trusted")
+                    self.assertEqual(caught.exception.args, (expected,))
+                else:
+                    self.assertEqual(scan.isolated(NAMES[0], SHA, "archive", "trusted"), DATA)
+
+    def test_failure_logs_are_fixed_and_no_receipt(self):
+        for error, label in ((RuntimeError("private"), "unknown"),
+                             (scan.StageError("private"), "unknown"),
+                             (scan.StageError("pq-extraction"), "pq-extraction")):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), patch.object(scan, "run", side_effect=error), \
+                    self.assertRaises(SystemExit) as caught:
+                scan.main()
+            self.assertEqual(buf.getvalue(), "")
+            self.assertEqual(caught.exception.code,
+                             f"Source batch incomplete ({label}). Preserve verified checkpoints only.")
+
+    def test_parser_refuses_wrong_identity_or_network(self):
+        for uid, devices in ((0, [(1, "lo")]), (65534, [(1, "lo"), (2, "eth0")])):
+            buf = io.StringIO()
+            with patch("resource.setrlimit"), patch("os.getuid", return_value=uid), \
+                    patch("os.getgid", return_value=65534), patch("socket.if_nameindex", return_value=devices), \
+                    patch.object(scan, "select") as select, contextlib.redirect_stdout(buf), \
+                    self.assertRaises(SystemExit) as caught:
+                scan.parse()
+            self.assertEqual(caught.exception.code, 1)
+            select.assert_not_called()
+            self.assertEqual(buf.getvalue(), "failed sandbox-check\n")
+
+    def test_inner_failure_survives_outer_stage(self):
+        with self.assertRaises(scan.StageError) as caught:
+            with scan.stage("receipt"), scan.stage("workspace"), scan.stage("fetch"):
+                raise ValueError("private")
+        self.assertEqual(caught.exception.args, ("fetch",))
