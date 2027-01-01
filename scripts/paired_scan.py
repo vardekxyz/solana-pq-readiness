@@ -1,5 +1,5 @@
 """One bounded, source-only batch. Only fixed-schema observations may reach stdout."""
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import datetime as dt
 import hashlib
 import json
@@ -147,7 +147,7 @@ def analyze(root, name, pin, binary):
         return validate([compact("scoreboard", pq), compact("constellation", con)])
 
 
-def isolated(name, pin, archive, trusted_dir):
+def isolated(name, pin, archive, trusted_dir, *, startup_diagnostic=None):
     # No runner environment, checkout, Git metadata, sockets or network in the parser.
     args = ["sudo", "-n", "bwrap", "--unshare-all", "--die-with-parent", "--new-session",
             "--clearenv", "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp",
@@ -159,15 +159,21 @@ def isolated(name, pin, archive, trusted_dir):
             "/usr/bin/python3", "-I", "-B", "-c",
             "import sys; sys.path.insert(0,'/app'); from scripts.paired_scan import parse; parse()",
             name, pin]
-    with tempfile.TemporaryFile() as output:
+    # Production discards stderr. Only the inert integration test classifies a prefix.
+    errors = tempfile.TemporaryFile() if startup_diagnostic else nullcontext(subprocess.DEVNULL)
+    with tempfile.TemporaryFile() as output, errors as diagnostic:
         proc = subprocess.run(["timeout", "-k", "10", "360", "prlimit", "--fsize=268435456", *args],
-                              stdout=output, stderr=subprocess.DEVNULL, check=False)
+                              stdout=output, stderr=diagnostic,
+                              check=False)
         output.seek(0)
         if proc.returncode:
             marker = output.read(64)
             for label in INNER:
                 if proc.returncode == 1 and marker == f"failed {label}\n".encode():
                     raise StageError(label)
+            if startup_diagnostic:
+                diagnostic.seek(0)
+                startup_diagnostic(proc.returncode, diagnostic.read(4096))
             raise StageError("sandbox-process")
         with stage("sandbox-output"):
             raw = output.read(12002)

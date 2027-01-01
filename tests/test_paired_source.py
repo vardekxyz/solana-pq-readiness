@@ -193,3 +193,29 @@ class Paired(unittest.TestCase):
             with scan.stage("receipt"), scan.stage("workspace"), scan.stage("fetch"):
                 raise ValueError("private")
         self.assertEqual(caught.exception.args, ("fetch",))
+
+    def test_synthetic_startup_diagnostics_are_bounded_and_fail_closed(self):
+        from tests.paired_sandbox import startup_diagnostic
+
+        for code, prefix, expected in (
+                (1, b"bwrap: Creating new namespace failed", "namespace, one"),
+                (1, b"bwrap: Invalid option", "option, one"),
+                (1, b"Traceback (most recent call last):", "python-startup, one"),
+                (127, b"sudo: ", "sudo, not-found"),
+                (124, b"unclassified", "unknown, timeout"),
+                (-9, b"unclassified", "unknown, signal")):
+            def child(args, *, stdout, stderr, check):
+                stderr.write(prefix + b"\nprivate SOLPQ1 " + b"x" * 8192)
+                return scan.subprocess.CompletedProcess(args, code)
+
+            def classify(status, data):
+                self.assertEqual(len(data), 4096)
+                startup_diagnostic(status, data)
+
+            out, err = io.StringIO(), io.StringIO()
+            with patch.object(scan.subprocess, "run", child), contextlib.redirect_stdout(out), \
+                    contextlib.redirect_stderr(err), self.assertRaises(scan.StageError) as caught:
+                scan.isolated(NAMES[0], SHA, "archive", "trusted", startup_diagnostic=classify)
+            self.assertEqual(caught.exception.args, ("sandbox-process",))
+            self.assertEqual(out.getvalue(), "")
+            self.assertEqual(err.getvalue(), f"Sandbox startup diagnostic ({expected})\n")

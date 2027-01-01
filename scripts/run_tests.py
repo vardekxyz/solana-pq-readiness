@@ -106,7 +106,7 @@ def work(unit, log, outcome):
     ]
     data = {
         "ran": accounted,
-        "skipped": len(result.skipped),
+        "skipped": [test.id() for test, _ in result.skipped],
         "expected_failures": len(result.expectedFailures),
         "problems": [
             (kind, test.id(), trace)
@@ -165,7 +165,13 @@ def run(units, workers, timeout, folder):
                     if process.exitcode == 0 and outcome.exists():
                         data = pickle.loads(outcome.read_bytes())
                         ran += data["ran"]
-                        skipped += data["skipped"]
+                        skipped += len(data["skipped"])
+                        for test_id in data["skipped"]:
+                            # Only known test labels, never raw skip reasons or tool output.
+                            print("Skipped:", {
+                                "test_packaging.PackagingTests.test_wheel_archive_contains_only_expected_files": "offline wheel",
+                                "test_runtime.ParserScoreTests.test_libraries_probe_distinguishes_read_only_from_cannot_read": "Node library probe",
+                            }.get(test_id, "other"))
                         expected_failures += data["expected_failures"]
                         found = data["problems"]
                     else:

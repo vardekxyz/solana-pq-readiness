@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import socket
 import subprocess
+import sys
 import tarfile
 import tempfile
 
@@ -15,6 +16,31 @@ PIN = "a" * 40
 NAME = "0dotxyz/marginfi-v2"
 SOURCE = b"pub fn example() {}\n"
 REQUEST = dict(main="b" * 40, day="2027-01-01", sequence=0, pins=[[NAME, PIN]])
+
+
+def startup_diagnostic(code, prefix):
+    """Report only fixed labels, never tool messages, paths or arbitrary exit data."""
+    exit_kind = {1: "one", 124: "timeout", 125: "wrapper", 126: "not-executable",
+                 127: "not-found", 137: "killed"}.get(code, "signal" if code < 0 else "other")
+    label = "no-output" if not prefix else "unknown"
+    if prefix.startswith(b"bwrap:"):
+        label = "bubblewrap"
+        for token, category in ((b"option", "option"), (b"namespace", "namespace"),
+                                (b"uid", "uid-map"), (b"gid", "gid-map"),
+                                (b"mount", "mount"), (b"bind", "bind"),
+                                (b"execvp", "exec"), (b"permission denied", "access")):
+            if token in prefix.split(b"\n", 1)[0].lower():
+                label = category
+                break
+    elif prefix.startswith(b"Traceback (most recent call last):"):
+        label = "python-startup"
+    elif prefix.startswith(b"sudo:"):
+        label = "sudo"
+    elif prefix.startswith((b"prlimit:", b"timeout:")):
+        label = "wrapper"
+    elif prefix.startswith((b"/usr/bin/python3:", b"Fatal Python error:")):
+        label = "python-runtime"
+    print(f"Sandbox startup diagnostic ({label}, {exit_kind})", file=sys.stderr)
 
 
 def fixture(path, comment):
@@ -28,7 +54,7 @@ def exercise(root, trusted):
     snapshot = root / "source.gz"
 
     def scan(name, pin):
-        return paired_scan.isolated(name, pin, snapshot, trusted)
+        return paired_scan.isolated(name, pin, snapshot, trusted, startup_diagnostic=startup_diagnostic)
 
     fixture(snapshot, PIN)
     output = io.StringIO()
