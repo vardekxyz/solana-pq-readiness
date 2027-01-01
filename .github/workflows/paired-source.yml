@@ -1,0 +1,68 @@
+name: Paired source observations
+run-name: paired-${{ inputs.batch_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      main:
+        description: Reviewed signed main SHA
+        required: true
+        type: string
+      batch:
+        description: Frozen public repository pins
+        required: true
+        type: string
+      batch_id:
+        description: Coordinator request SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rescan
+  cancel-in-progress: false
+
+jobs:
+  source:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
+      github.repository == 'vardekxyz/solana-pq-readiness' &&
+      github.repository_id == '1520028565' &&
+      github.event.repository.private == false &&
+      github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.sha == inputs.main &&
+      github.actor == '0xNyk' && github.actor_id == '93952610' &&
+      github.triggering_actor == '0xNyk' && github.event.sender.id == 93952610
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Require public signed main and both owner identities
+        env:
+          HOST: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$HOST" = github-hosted
+          api=https://api.github.com/repos/vardekxyz/solana-pq-readiness
+          read_api() { curl -q --fail --silent --max-time 20 --max-filesize 2097152 "$api$1"; }
+          read_api '' | jq -e '.id == 1520028565 and .visibility == "public" and .private == false and .archived == false and .default_branch == "main"' >/dev/null
+          read_api /commits/main | jq -e --arg sha "$GITHUB_SHA" '.sha == $sha and .commit.verification.verified == true and .commit.verification.reason == "valid"' >/dev/null
+          read_api "/actions/runs/$GITHUB_RUN_ID" | jq -e '(.run_attempt == 1) and ([.actor,.triggering_actor] | all(.login == "0xNyk" and .id == 93952610))' >/dev/null
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Build the trusted extractor once
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan bubblewrap
+          mkdir "$RUNNER_TEMP/trusted"
+          git archive HEAD audit.py constellation.py scripts verification compat data | tar -x -C "$RUNNER_TEMP/trusted"
+          python3 -c 'from verification.source import extractor; import shutil,sys; shutil.copy2(extractor(),sys.argv[1])' "$RUNNER_TEMP/trusted/extract"
+      - name: Paired observations
+        env:
+          BATCH: ${{ inputs.batch }}
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: python3 -B -m scripts.paired_scan

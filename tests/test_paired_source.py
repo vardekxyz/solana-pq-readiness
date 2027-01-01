@@ -1,0 +1,137 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import paired_control as control, paired_scan as scan
+from verification.check import FLAGS, COUNTS
+from tests.test_workflows import load_yaml
+
+SHA = "a" * 40
+NAMES = list(scan.ITEMS)[:2]
+REQUEST = dict(main=SHA, sequence=0, day="2027-01-01", pins=[[n, SHA] for n in NAMES])
+ACTOR = {"id": 93952610, "login": "0xNyk"}
+REPO = dict(full_name=scan.REPO, id=1520028565, private=False, visibility="public",
+            default_branch="main", archived=False)
+COMMIT = dict(sha=SHA, commit=dict(verification=dict(verified=True, reason="valid")))
+CHECK = dict(files=1, manifests=0, sha256="0" * 64)
+FACTS = dict.fromkeys(FLAGS, False) | dict.fromkeys(COUNTS, 0)
+DATA = [[CHECK, FACTS, [0] * 5], [CHECK, [], [0] * 5]]
+
+
+class Paired(unittest.TestCase):
+    def test_identity(self):
+        scan.trusted(REPO, COMMIT, [ACTOR, ACTOR], SHA)
+        for override in (dict(private=True), dict(visibility="internal"), dict(id=1503729877),
+                         dict(archived=True), dict(default_branch="other")):
+            with self.assertRaises(ValueError):
+                scan.trusted(REPO | override, COMMIT, [ACTOR, ACTOR], SHA)
+        for position in range(2):
+            for change in (dict(login="other"), dict(id=1)):
+                actors = [ACTOR, ACTOR]
+                actors[position] = ACTOR | change
+                with self.assertRaises(ValueError):
+                    scan.trusted(REPO, COMMIT, actors, SHA)
+        with self.assertRaises(ValueError):
+            scan.trusted(REPO, COMMIT, [ACTOR, ACTOR], "b" * 40)
+        with self.assertRaises(ValueError):
+            scan.trusted(REPO, dict(sha=SHA, commit=dict(verification=dict(verified=False))),
+                         [ACTOR, ACTOR], SHA)
+
+    def test_cost(self):
+        path = Path(scan.WORKFLOW)
+        workflow = path.read_text()
+        control.verify_cost(workflow)
+        doc = load_yaml(path)
+        self.assertEqual(set(doc.get("on") or doc.get(True) or doc["true"]), {"workflow_dispatch"})
+        self.assertEqual(doc["permissions"], {"contents": "read"})
+        self.assertEqual(list(doc["jobs"]), ["source"])
+        for guard in ("github.triggering_actor", "github.actor_id", "github.repository_id",
+                      "github.ref_protected", "github.run_attempt", "github.event.repository.visibility"):
+            self.assertIn(guard, doc["jobs"]["source"]["if"])
+        for change in ("ubuntu-latest", "blacksmith-4vcpu", "self-hosted", "ubuntu-24.04-large"):
+            with self.assertRaises(ValueError):
+                control.verify_cost(workflow.replace("ubuntu-24.04", change))
+        for extra in ("actions/cache", "actions/upload-artifact", "packages: write", "schedule:"):
+            with self.assertRaises(ValueError):
+                control.verify_cost(workflow + extra)
+
+    def test_receipts(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            scan.emit(REQUEST, lambda *_: DATA)
+        lines = buf.getvalue().splitlines()
+        self.assertEqual([x["repo"] for x in control.recover(REQUEST, lines)], NAMES)
+        self.assertEqual(len(control.recover(REQUEST, lines[:1], partial=True)), 1)
+        for bad in ([], lines[:-1], lines[1:], lines[::-1], lines + lines,
+                    [lines[0].replace("00000000", "11111111"), *lines[1:]]):
+            with self.assertRaises(ValueError):
+                control.recover(REQUEST, bad)
+        with self.assertRaises(ValueError):
+            control.recover(REQUEST | {"day": "2027-01-02"}, lines)
+        with self.assertRaises(ValueError):
+            scan.validate([DATA[0], [CHECK, [["foreign"]], [0]*5]])
+        with self.assertRaises(ValueError):
+            scan.batch(REQUEST | {"pins": REQUEST["pins"] * 2})
+
+    def test_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("../escape.rs", "lib.rs"):
+                with tarfile.open(root/"a.gz", "w:gz", pax_headers={"comment": SHA}) as t:
+                    for rel in (name, "README.md", "Cargo.toml"):
+                        item = tarfile.TarInfo("test-" + SHA + "/" + rel)
+                        item.size = 1
+                        t.addfile(item, io.BytesIO(b"x"))
+                    link = tarfile.TarInfo("test-" + SHA + "/link.rs")
+                    link.type = tarfile.SYMTYPE
+                    link.linkname = "/etc/passwd"
+                    t.addfile(link)
+                if name.startswith("."):
+                    with self.assertRaises(ValueError):
+                        scan.select(root/"a.gz", root, "test", SHA)
+                else:
+                    scan.select(root/"a.gz", root, "test", SHA)
+                    self.assertEqual(sorted(p.name for p in root.iterdir()), ["Cargo.toml", "a.gz", "lib.rs"])
+
+    def test_dispatch_stops_before_post(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(control, "remaining", return_value=REQUEST["pins"]), \
+                patch.object(control, "preflight", side_effect=ValueError), patch.object(control, "api") as api:
+            with self.assertRaises(ValueError):
+                control.dispatch(Path(tmp), REQUEST["day"], SHA, "", "", "", 1)
+            api.assert_not_called()
+            self.assertFalse(list(Path(tmp).glob("*.request")))
+
+    def test_resume_and_failed_prefix(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(control, "pending", return_value=[]) as pending:
+            directory = Path(tmp)
+            pending.side_effect = lambda *_: [p[:] for p in REQUEST["pins"]]
+            path = directory / f"paired-{REQUEST['day']}-{scan.digest(REQUEST)}.request"
+            path.write_text(scan.encode(REQUEST))
+            args = (directory, REQUEST["day"], SHA, "")
+            with self.assertRaises(FileNotFoundError):
+                control.remaining(*args)
+            checkpoint = path.with_suffix(".checkpoint")
+            checkpoint.write_text(scan.encode(dict(lines=[], partial=True)))
+            self.assertEqual(control.remaining(*args), REQUEST["pins"])
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                scan.emit(REQUEST, lambda *_: DATA)
+            checkpoint.write_text(scan.encode(dict(lines=log.getvalue().splitlines()[:1], partial=True)))
+            self.assertEqual(control.remaining(*args), REQUEST["pins"][1:])
+            checkpoint.write_text(scan.encode(dict(lines=log.getvalue().splitlines(), partial=False)))
+            self.assertEqual(control.remaining(*args), [])
+            self.assertEqual(control.remaining(*args), [])
+
+    def test_untrusted_manifest_and_expired_cost_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory/"SHA256SUMS").write_text("different")
+            with self.assertRaises(ValueError):
+                control.pending(directory, REQUEST["day"], "0"*64)
+            with self.assertRaises(ValueError):
+                control.preflight(SHA, "", "2000-01-01")

@@ -1,0 +1,196 @@
+"""One bounded, source-only batch. Only fixed-schema observations may reach stdout."""
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+import audit
+import constellation
+from verification.check import KEYS, rules
+from verification.source import verify_sources
+
+REPO = "vardekxyz/solana-pq-readiness"
+OWNER = ("0xNyk", 93952610)
+WORKFLOW = ".github/workflows/paired-source.yml"
+ITEMS = {item[1]: item for item in audit.REPOS}
+LIMIT = 16
+MIB = 1024 * 1024
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("invalid paired scan input or receipt")
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value):
+    return hashlib.sha256(encode(value).encode()).hexdigest()
+
+
+def trusted(repo, commit, actors, sha):
+    require(repo["id"] == 1520028565 and repo["full_name"] == REPO
+            and repo["private"] is False and repo["visibility"] == "public"
+            and repo["default_branch"] == "main" and repo["archived"] is False)
+    require(re.fullmatch("[0-9a-f]{40}", sha) and commit["sha"] == sha
+            and commit["commit"]["verification"]["verified"] is True
+            and commit["commit"]["verification"]["reason"] == "valid")
+    require(len(actors) == 2 and all((a["login"], a["id"]) == OWNER for a in actors))
+
+
+def batch(value):
+    require(set(value) == {"day", "main", "pins", "sequence"} and len(encode(value)) <= 4096)
+    require(dt.date.fromisoformat(value["day"]).isoformat() == value["day"])
+    require(re.fullmatch("[a-f0-9]{40}", value["main"]))
+    require(type(value["sequence"]) is int and 0 <= value["sequence"] < 1000)
+    pins = value["pins"]
+    require(type(pins) is list and 1 <= len(pins) <= LIMIT)
+    for pair in pins:
+        require(type(pair) is list and len(pair) == 2 and pair[0] in ITEMS
+                and re.fullmatch("[a-f0-9]{40}", pair[1]))
+    require(len({p[0] for p in pins}) == len(pins))
+    return value
+
+
+def compact(index, result):
+    keys = KEYS[index].split()
+    require(set(result["checks"]) == set(keys))
+    return [result["source_check"], result["scanner_inputs"],
+            [result["checks"][k]["points"] for k in keys]]
+
+
+def validate(data):
+    require(type(data) is list and len(data) == 2)
+    for index, (check, facts, points) in zip(KEYS, data, strict=True):
+        require(set(check) == {"files", "manifests", "sha256"})
+        require(type(check["files"]) is int and 0 < check["files"] <= 100000)
+        require(type(check["manifests"]) is int and 0 <= check["manifests"] <= 100000)
+        require(index != "constellation" or check["manifests"] == 0)
+        require(re.fullmatch("[a-f0-9]{64}", check["sha256"]))
+        rules(index, facts)
+        require(type(points) is list and len(points) == 5
+                and all(type(p) is int and p in (0, 10, 20) for p in points))
+    require(len(encode(data)) <= 12000)
+    return data
+
+
+def select(archive, root, name, pin):
+    """Materialize regular source and manifests only, never extract archive metadata."""
+    paths = audit.SOLANA_PATHS.get(name, [])
+    total = 0
+    with tarfile.open(archive, "r|gz") as source:
+        require(source.pax_headers.get("comment") == pin)
+        for i, member in enumerate(source):
+            prefix, _, rel = member.name.partition("/")
+            total += member.size
+            require(i < 100000 and prefix.endswith("-" + pin) and total <= 1024 * MIB)
+            if not member.isfile():
+                continue
+            require(rel and not rel.startswith("/") and "\\" not in rel
+                    and ".." not in rel.split("/") and not member.issparse())
+            if paths and not any(rel == p or rel.startswith(p + "/") for p in paths):
+                continue
+            if Path(rel).name in ("Cargo.toml", "package.json"):
+                require(member.size <= 4 * MIB)
+            elif member.size > 512000 or not audit.is_source_file(rel):
+                continue
+            dest = root / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("xb") as output:
+                shutil.copyfileobj(source.extractfile(member), output)
+    require(all((root / p).exists() for p in paths))
+
+
+def analyze(root, name, pin, binary):
+    meta = dict(full_name=name, html_url="https://github.com/" + name, stars=0,
+                language="", default_branch="", pushed_at="")
+    pq = audit.analyze_checkout(ITEMS[name], root, meta, pin)
+    if name in constellation.SENDERS:
+        require((root / constellation.SENDERS[name]).is_file())
+    con = dict(repo=name, head_sha=pin, **constellation.analyze(root, name, pin))
+    for index, row in zip(KEYS, (pq, con), strict=True):
+        row["source_check"] = verify_sources(binary, root, index, row)
+    return validate([compact("scoreboard", pq), compact("constellation", con)])
+
+
+def isolated(name, pin, archive, trusted_dir):
+    # No runner environment, checkout, Git metadata, sockets or network in the parser.
+    args = ["sudo", "-n", "bwrap", "--unshare-all", "--die-with-parent", "--new-session",
+            "--clearenv", "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp",
+            "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
+            "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+            "--dev", "/dev", "--proc", "/proc", "--size", str(1024*MIB), "--tmpfs", "/tmp",
+            "--ro-bind", str(trusted_dir), "/app", "--ro-bind", str(archive), "/snapshot",
+            "--chdir", "/app", "--gid", "65534", "--uid", "65534", "--cap-drop", "ALL",
+            "/usr/bin/python3", "-I", "-B", "-c",
+            "import sys; sys.path.insert(0,'/app'); from scripts.paired_scan import parse; parse()",
+            name, pin]
+    with tempfile.TemporaryFile() as output:
+        subprocess.run(["timeout", "-k", "10", "360", "prlimit", "--fsize=268435456", *args], stdout=output,
+                       stderr=subprocess.DEVNULL, check=True)
+        require(output.tell() <= 12001)
+        output.seek(0)
+        return validate(json.load(output))
+
+
+def parse():
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (3 * 1024*MIB,) * 2)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (256*MIB,) * 2)
+    name, pin = sys.argv[1:]
+    with tempfile.TemporaryDirectory() as tmp:
+        select("/snapshot", Path(tmp), name, pin)
+        print(encode(analyze(Path(tmp), name, pin, "/app/extract")))
+
+
+def fetch(name, pin, path):
+    if name == "solana-foundation/anchor":
+        name = "otter-sec/anchor"
+    url = f"https://codeload.github.com/{name}/tar.gz/{pin}"
+    subprocess.run(["curl", "-q", "--fail", "--silent", "--max-time", "120",
+                    "--max-filesize", str(256*MIB), "-o", str(path), url],
+                   check=True, env={"PATH": "/usr/bin:/bin"}, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL)
+    require(0 < path.stat().st_size <= 256*MIB)
+
+
+def emit(request, scan):
+    chain = digest(request)
+    for i, (name, pin) in enumerate(request["pins"]):
+        result = validate(scan(name, pin))
+        row = [i, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), result]
+        chain = digest([chain, row])
+        print("SOLPQ1 " + encode([chain, row]), flush=True)
+    print("SOLPQ1 " + encode([chain, len(request["pins"])]), flush=True)
+
+
+def run():
+    request = batch(json.loads(os.environ["BATCH"]))
+    require(request["main"] == os.environ["GITHUB_SHA"])
+    require(digest(request) == os.environ["BATCH_ID"])
+    trusted_dir = Path(os.environ["RUNNER_TEMP"]) / "trusted"
+
+    def scan(name, pin):
+        require(shutil.disk_usage(trusted_dir).free >= 3 * 1024*MIB)
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "source.gz"
+            fetch(name, pin, archive)
+            return isolated(name, pin, archive, trusted_dir)
+
+    emit(request, scan)
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except Exception:
+        sys.exit("Source batch incomplete. Preserve verified checkpoints only.")
