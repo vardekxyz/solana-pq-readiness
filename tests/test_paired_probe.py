@@ -89,7 +89,7 @@ class FixtureDiagnostics(unittest.TestCase):
                 return subprocess.CompletedProcess(args, 1)
 
             out = io.StringIO()
-            with tempfile.TemporaryDirectory() as folder, patch.object(fixture.subprocess, "run", run), \
+            with tempfile.TemporaryDirectory() as folder, patch.object(fixture, "synchronized_run", run), \
                     patch.object(fixture.os, "getuid", return_value=1001), \
                     patch.object(fixture.os, "geteuid", return_value=1001), \
                     patch.object(fixture, "host_identity", return_value=(1001, 1001, 100)), \
@@ -134,3 +134,107 @@ class FixtureDiagnostics(unittest.TestCase):
                     probe.isolation(Path("/tmp/fixture"), 1001, 1001, 2 if bad == "network" else 1)
             self.assertEqual(err.getvalue(), "".join(
                 f"INERT {key} {'fail' if key == bad else 'pass'}\n" for key in probe.CHECKS))
+
+    def test_runner_view_requires_live_owner_and_exact_nonroot_maps(self):
+        uid, gid = "65534 1001 1", "65534 1002 1"
+        for name, user, group, locks, dead in (
+                ("exact", uid, gid, [42]*3, False),
+                ("intermediate", "65534 0 1", gid, [42]*3, False),
+                ("wrong-group", uid, uid, [42]*3, False),
+                ("wrong-inner", "65533 1001 1", gid, [42]*3, False),
+                ("multiple", uid, gid + "\n1 1 1", [42]*3, False),
+                ("wide", "65534 1001 2", gid, [42]*3, False),
+                ("empty", "", gid, [42]*3, False),
+                ("denied", uid, PermissionError("private"), [42]*3, False),
+                ("stale", uid, gid, [42]*3, True),
+                ("reused", uid, gid, [42, 43], False),
+                ("released", uid, gid, [42, 42, ValueError("private")], False)):
+            with self.subTest(case=name), contextlib.ExitStack() as stack:
+                for key in ("getuid", "geteuid", "getgid", "getegid"):
+                    stack.enter_context(patch.object(fixture.os, key, return_value=1001 if "uid" in key else 1002))
+                stack.enter_context(patch.object(fixture, "lock_owner", side_effect=locks))
+                stack.enter_context(patch.object(fixture.os, "pidfd_open", create=True, return_value=9))
+                close = stack.enter_context(patch.object(fixture.os, "close"))
+                stack.enter_context(patch.object(Path, "read_text", side_effect=[user, group]))
+                stack.enter_context(patch.object(fixture.select, "select", return_value=([9] if dead else [], [], [])))
+                self.assertEqual(fixture.runner_mapping(5), name == "exact")
+                close.assert_called_once_with(9)
+
+    def test_lock_must_be_exclusive_whole_file_and_process_owned(self):
+        from types import SimpleNamespace
+        layout = fixture.struct.Struct("@hhqqi4x")
+        exclusive = fixture.fcntl.F_WRLCK
+        for kind, length, pid in ((exclusive, 0, 42), (exclusive, 1, 42),
+                                  (fixture.fcntl.F_UNLCK, 0, 42), (exclusive, 0, -1)):
+            with patch.object(fixture.sys, "platform", "linux"), \
+                    patch.object(fixture.os, "uname", return_value=SimpleNamespace(machine="x86_64")), \
+                    patch.object(fixture.fcntl, "fcntl", return_value=layout.pack(kind, 0, 0, length, pid)):
+                if kind == exclusive and not length and pid == 42:
+                    self.assertEqual(fixture.lock_owner(7), 42)
+                else:
+                    with self.assertRaises(ValueError):
+                        fixture.lock_owner(7)
+
+    def test_runner_gate_precedes_selection(self):
+        def parse():
+            scan.select(None, None, None, None)
+
+        for reply in (b"Y", b"N", b"", b"YY", None):
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(patch.object(scan, "parse", parse))
+                select_archive = stack.enter_context(patch.object(scan, "select"))
+                stack.enter_context(patch.object(scan, "verify_sources"))
+                stack.enter_context(patch.object(probe, "isolation"))
+                lock = stack.enter_context(patch.object(probe.fcntl, "lockf"))
+                stack.enter_context(patch.object(probe.sys, "stdout"))
+                ready = stack.enter_context(patch.object(probe.os, "write"))
+                stack.enter_context(patch.object(probe.select, "select", return_value=([0] if reply else [], [], [])))
+                stack.enter_context(patch.object(probe.os, "read", return_value=reply))
+                with contextlib.nullcontext() if reply == b"Y" else self.assertRaises(ValueError):
+                    probe.start(1001, 1002, 1)
+                self.assertEqual(select_archive.call_count, int(reply == b"Y"))
+                ready.assert_called_once_with(2, b"READY\n")
+                self.assertEqual(lock.call_args.args[1], probe.fcntl.LOCK_UN)
+
+    def test_synchronized_run_is_bounded_and_redacted(self):
+        from unittest.mock import MagicMock
+        ready = b"READY\n"
+        for prefix, proof, data, expected in (
+                (ready, True, b"INERT identity pass\n", True),
+                (ready, False, b"private", False),
+                (ready, True, b"x"*4097, False),
+                (ready*2, True, b"", False),
+                (b"private", True, b"", False),
+                (None, True, b"", False)):
+            child = MagicMock()
+            child.stderr.read.side_effect = [prefix, data, b""]
+            child.wait.return_value = 0
+            child.poll.return_value = 0  # Exited leader with a descendant holding stderr.
+            log = io.StringIO()
+            with patch.object(fixture.subprocess, "Popen") as popen, \
+                    patch.object(fixture.os, "killpg") as kill, \
+                    patch.object(fixture.select, "select", return_value=([1] if prefix else [], [], [])), \
+                    patch.object(fixture, "runner_mapping", return_value=proof) as mapping, \
+                    contextlib.redirect_stderr(log), tempfile.TemporaryFile() as output:
+                popen.return_value = child
+                error = ValueError
+                if prefix is None:
+                    child.wait.side_effect = subprocess.TimeoutExpired("private", 10)
+                    error = subprocess.TimeoutExpired
+                with contextlib.nullcontext() if expected else self.assertRaises(error):
+                    fixture.synchronized_run(["fixture"], stdout=output, stderr=io.BytesIO(), check=False)
+                self.assertEqual(mapping.call_count, int(prefix == ready))
+                if prefix == ready:
+                    child.stdin.write.assert_called_once_with(b"Y" if proof else b"N")
+                else:
+                    child.stdin.write.assert_not_called()
+                child.poll.assert_not_called()
+                child.__exit__.assert_not_called()
+                child.stderr.close.assert_called_once()
+                child.stdin.close.assert_called()
+                self.assertEqual(kill.call_count, int(prefix is None or len(data) > 4096 or prefix == ready*2))
+                if kill.called:
+                    kill.assert_called_once_with(child.pid, fixture.signal.SIGKILL)
+                    child.wait.assert_called_once_with(timeout=10)
+                self.assertEqual(output.tell(), 0)
+                self.assertNotIn("private", log.getvalue())

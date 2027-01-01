@@ -1,8 +1,10 @@
 """Fixed diagnostics for the inert fixture only. Never imported by production."""
+import fcntl
 import json
 import os
 from pathlib import Path
 import resource
+import select
 import socket
 import subprocess
 import sys
@@ -114,12 +116,27 @@ def verify(binary, root, index, row):
     return result
 
 
+def runner_verified():
+    # The runner can see the lock owner's PID in its own namespace. Keep
+    # the private output locked until it has checked both maps and replied.
+    fd = sys.stdout.fileno()
+    fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try:
+        os.write(2, b"READY\n")
+        return bool(select.select([0], [], [], 15)[0]) and os.read(0, 2) == b"Y"
+    finally:
+        fcntl.lockf(fd, fcntl.LOCK_UN)
+
+
 def start(uid, gid, net):
     from scripts import paired_scan
     select = paired_scan.select
 
     def checked(archive, root, name, pin):
+        verified = runner_verified()
         isolation(root, uid, gid, net)
+        if not verified:
+            raise ValueError("runner mapping unverified")
         select(archive, root, name, pin)
 
     paired_scan.select = checked

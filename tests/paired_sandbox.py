@@ -1,15 +1,20 @@
 """Offline integration for the disposable Ubuntu verify job. Never fetch a repository."""
 import contextlib
+import fcntl
 import hashlib
 import io
 import os
 from pathlib import Path
+import select
 import shutil
+import signal
 import socket
+import struct
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -120,6 +125,85 @@ def host_identity():
     return os.getuid(), os.getgid(), os.stat("/proc/self/ns/net").st_ino
 
 
+def lock_owner(fd):
+    # Linux x86-64 struct flock. Only this fixture inherits the fresh,
+    # anonymous stdout file. POSIX process locks do not transfer on fork.
+    if sys.platform != "linux" or os.uname().machine != "x86_64":
+        raise ValueError("unsupported observer")
+    layout = struct.Struct("@hhqqi4x")
+    query = layout.pack(fcntl.F_WRLCK, os.SEEK_SET, 0, 0, 0)
+    kind, origin, start, length, pid = layout.unpack(fcntl.fcntl(fd, fcntl.F_GETLK, query))
+    if (kind, origin, start, length) != (fcntl.F_WRLCK, os.SEEK_SET, 0, 0) or pid <= 1:
+        raise ValueError("missing fixture lock")
+    return pid
+
+
+def runner_mapping(fd):
+    try:
+        uid, gid = os.getuid(), os.getgid()
+        if not (uid == os.geteuid() > 0 and gid == os.getegid() > 0):
+            return False
+        pid = lock_owner(fd)
+        handle = os.pidfd_open(pid)
+        try:
+            proc = Path("/proc") / str(pid)
+            # Unlike the child's self maps, these are runner-relative.
+            return (lock_owner(fd) == pid
+                    and (proc / "uid_map").read_text().split() == ["65534", str(uid), "1"]
+                    and (proc / "gid_map").read_text().split() == ["65534", str(gid), "1"]
+                    and lock_owner(fd) == pid and not select.select([handle], [], [], 0)[0])
+        finally:
+            os.close(handle)
+    except (OSError, ValueError, AttributeError, struct.error):
+        return False
+
+
+def synchronized_run(args, *, stdout, stderr, check):
+    paired_scan.require(not check)
+    # Retain timeout/prlimit, stdout file limits and the original sandbox.
+    # Only the trusted fixture speaks this one-shot protocol before selection.
+    # Popen.__exit__ would wait indefinitely if the bounded cleanup timed out.
+    child = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=stdout, stderr=subprocess.PIPE,
+                             bufsize=0, start_new_session=True)
+    with contextlib.closing(child.stdin), contextlib.closing(child.stderr):
+        reaped = False
+        try:
+            if not select.select([child.stderr], [], [], 15)[0]:
+                raise ValueError("fixture handshake timeout")
+            prefix = child.stderr.read(4097)
+            verified = prefix == b"READY\n" and runner_mapping(stdout.fileno())
+            print("Inert runner-mapping", "pass" if verified else "fail", flush=True, file=sys.stderr)
+            if prefix == b"READY\n":
+                child.stdin.write(b"Y" if verified else b"N")
+                prefix = b""
+            child.stdin.close()
+            # At most the fixed diagnostic prefix. Fail closed on excess.
+            deadline = time.monotonic() + 375
+            raw = prefix
+            while len(raw) <= 4096:
+                if not select.select([child.stderr], [], [], max(0, deadline - time.monotonic()))[0]:
+                    raise ValueError("fixture diagnostic timeout")
+                block = child.stderr.read(4097 - len(raw))
+                if not block:
+                    break
+                raw += block
+            stderr.write(raw[:4096])
+            paired_scan.require(len(raw) <= 4096 and b"READY\n" not in raw)
+            code = child.wait(timeout=max(0, deadline - time.monotonic()))
+            reaped = True
+            if prefix and code:
+                startup_diagnostic(code, raw)
+            paired_scan.require(verified)
+            return subprocess.CompletedProcess(args, code)
+        finally:
+            if not reaped:
+                # Do not poll/reap an exited leader before cleanup. A descendant
+                # may still hold the pipe and the unreaped PID pins the group ID.
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(child.pid, signal.SIGKILL)
+                child.wait(timeout=10)
+
+
 def exercise(root, trusted):
     snapshot = root / "source.gz"
     shutil.copyfile(Path(paired_probe.__file__), trusted / "paired_probe.py")
@@ -132,11 +216,12 @@ def exercise(root, trusted):
         i = args.index("-c") + 1
         paired_scan.require(args[i].endswith("from scripts.paired_scan import parse; parse()"))
         args[i] = f"import sys; sys.path.insert(0,'/app'); import paired_probe; paired_probe.start{identity}"
-        result = subprocess.run(args, **kwargs)
-        stream = kwargs["stderr"]
-        stream.seek(0)
-        observed.extend(labels(stream.read(4096)))
-        return result
+        try:
+            return synchronized_run(args, **kwargs)
+        finally:
+            stream = kwargs["stderr"]
+            stream.seek(0)
+            observed.extend(labels(stream.read(4096)))
 
     def scan(name, pin):
         with patch.object(paired_scan, "subprocess", SimpleNamespace(run=launch)):
