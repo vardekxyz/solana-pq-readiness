@@ -11,6 +11,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 
 from verification import source
 
@@ -56,18 +57,41 @@ ABORT_CLUES = (
     ("runtime", (b"lean runtime",)),
     ("panic", (b"panic",)),
 )
+LABELS.add("scoreboard traversal capture-inconclusive")
 LABELS.update("scoreboard traversal signal-abrt-" + key for key in
-              ("silent", "other", "unavailable", *(key for key, _ in ABORT_CLUES)))
+              ("silent", "other", "inconclusive", *(key for key, _ in ABORT_CLUES)))
 
 
-def abort_clue(fd):
+def drain(reader, stop, result):
+    prefix = bytearray()
+    truncated = False
     try:
-        prefix = os.read(fd, 4096).lower()
-    except OSError:
-        return "unavailable"
-    if not prefix:
-        return "silent"
-    return next((key for key, tokens in ABORT_CLUES if all(t in prefix for t in tokens)), "other")
+        while not stop.is_set():
+            if not select.select([reader], [], [], 0.1)[0]:
+                continue
+            block = os.read(reader.fileno(), 4096)
+            if not block:
+                if truncated:
+                    result.append("inconclusive")
+                elif not prefix:
+                    result.append("silent")
+                else:
+                    text = prefix.lower()
+                    result.append(next((key for key, tokens in ABORT_CLUES
+                                        if all(t in text for t in tokens)), "other"))
+                return
+            room = 4096 - len(prefix)
+            truncated |= len(block) > room
+            prefix.extend(block[:room])
+    except Exception:
+        # No diagnostic exception or raw payload may reach the fixture log.
+        return
+    finally:
+        prefix.clear()
+
+
+class CaptureIncomplete(ValueError):
+    """The reader did not confirm both EOF and termination."""
 
 
 @contextlib.contextmanager
@@ -75,16 +99,23 @@ def diagnostic_pipe(enabled):
     if not enabled:
         yield None, subprocess.DEVNULL
         return
-    # Neither a verbose child nor an inherited writer can block the test.
-    # No disk file, raw log, or subprocess exception payload.
+    # Keep the writer blocking. The existing extractor deadline bounds the
+    # call. After exit, wait briefly for EOF even if a descendant holds a copy.
     reader, writer = os.pipe()
-    try:
-        with os.fdopen(writer, "wb", buffering=0) as stream:
-            os.set_blocking(reader, False)
-            os.set_blocking(writer, False)
-            yield reader, stream
-    finally:
-        os.close(reader)
+    stop, result = threading.Event(), []
+    with os.fdopen(reader, "rb", buffering=0) as source_pipe, os.fdopen(writer, "wb", buffering=0) as stream:
+        os.set_blocking(reader, False)
+        worker = threading.Thread(target=drain, args=(source_pipe, stop, result), daemon=True)
+        worker.start()
+        try:
+            yield result, stream
+        finally:
+            stream.close()
+            worker.join(1)
+            stop.set()
+            worker.join(0.5)
+            if worker.is_alive() or not result:
+                raise CaptureIncomplete("inconclusive capture")
 
 
 def report(label):
@@ -185,17 +216,20 @@ def verify(binary, root, index, row):
         nonlocal stage, launching, failure
         stage = "traversal" if len(args) == 3 else ("pq" if index == "scoreboard" else "scopes")
         launching = True
-        with diagnostic_pipe(index == "scoreboard" and stage == "traversal") as (reader, writer):
-            try:
+        capture = index == "scoreboard" and stage == "traversal"
+        result = None
+        try:
+            with diagnostic_pipe(capture) as (result, writer):
                 run(args, stderr=writer, **kwargs)
-            except Exception as error:
-                category = reason(error, launching)
-                if category.startswith("signal-"):
-                    signal_context(kwargs["stdout"], root)
-                if reader is not None and category == "signal-abrt":
-                    writer.close()
-                    failure = category + "-" + abort_clue(reader)
-                raise
+        except Exception as error:
+            category = reason(error, launching)
+            if capture and (isinstance(error, CaptureIncomplete) or not result):
+                failure = "capture-inconclusive"
+            elif category.startswith("signal-"):
+                signal_context(kwargs["stdout"], root)
+                if capture and category == "signal-abrt":
+                    failure = category + "-" + result[0]
+            raise
         launching = False
         if not os.fstat(kwargs["stdout"].fileno()).st_size:
             failure = "empty"

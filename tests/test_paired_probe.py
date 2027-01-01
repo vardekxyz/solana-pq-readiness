@@ -25,7 +25,7 @@ class FixtureDiagnostics(unittest.TestCase):
                         (b"", "empty"), (b"private", "malformed"), (b"[]", "comparison")):
                     def invoke(args, **kwargs):
                         if index == "scoreboard" and len(args) == 3:
-                            self.assertFalse(probe.os.get_blocking(kwargs["stderr"].fileno()))
+                            self.assertTrue(probe.os.get_blocking(kwargs["stderr"].fileno()))
                         else:
                             self.assertIs(kwargs["stderr"], subprocess.DEVNULL)
                         if (len(args) == 3) != (phase == "traversal"):
@@ -95,7 +95,7 @@ class FixtureDiagnostics(unittest.TestCase):
                 (b"double free", "allocator"), (b"std::bad_alloc", "allocation"),
                 (b"std::system_error: Resource temporarily unavailable", "resource"),
                 (b"std::runtime_error", "runtime"), (b"PANIC", "panic"),
-                (b"x"*4096 + b"pthread_create", "other"), (b"\xff", "other")):
+                (b"x"*4096 + b"pthread_create", "inconclusive"), (b"\xff", "other")):
             def invoke(binary, root, index, row):
                 with tempfile.TemporaryFile() as output:
                     probe.source._run_extractor([binary, index, root], stdout=output)
@@ -114,8 +114,45 @@ class FixtureDiagnostics(unittest.TestCase):
             self.assertEqual(len(labels), 4)
             self.assertEqual(labels[-1], "scoreboard traversal signal-abrt-" + expected)
             self.assertEqual(err.getvalue(), "".join("INERT " + item + "\n" for item in labels))
-        with patch.object(probe.os, "read", side_effect=OSError("private")):
-            self.assertEqual(probe.abort_clue(0), "unavailable")
+
+    def test_verbose_blocking_child_matches_discard(self):
+        # Four MiB exceeds a normal runner pipe. No network or external inputs.
+        code = """import os
+assert os.get_blocking(2)
+for _ in range(1024):
+    assert os.write(2, b'x' * 4096) == 4096
+raise SystemExit(17)
+"""
+        def run(stderr):
+            return subprocess.run([sys.executable, "-I", "-B", "-S", "-c", code],
+                                  stderr=stderr, timeout=10).returncode
+
+        baseline = run(subprocess.DEVNULL)
+        self.assertEqual(baseline, 17)
+        with probe.diagnostic_pipe(True) as (result, writer):
+            self.assertEqual(run(writer), baseline)
+        self.assertEqual(result, ["inconclusive"])
+        self.assertTrue(writer.closed)
+
+    def test_incomplete_capture_blocks_even_if_extractor_returns(self):
+        def invoke(binary, root, index, row):
+            with tempfile.TemporaryFile() as output:
+                probe.source._run_extractor([binary, index, root], stdout=output)
+
+        for lingering in (True, False):
+            def drain(reader, stop, result):
+                if lingering:
+                    result.append("silent")
+
+            err, out = io.StringIO(), io.StringIO()
+            with patch.object(probe.source, "verify_sources", invoke), \
+                    patch.object(probe.source, "_run_extractor", return_value=None), \
+                    patch.object(probe, "drain", side_effect=drain), \
+                    patch.object(probe.threading.Thread, "is_alive", return_value=lingering), \
+                    contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), self.assertRaises(ValueError):
+                scan.emit(fixture.REQUEST, lambda *_: probe.verify(sys.executable, Path("."), "scoreboard", {}))
+            self.assertEqual(out.getvalue(), "")
+            self.assertEqual(err.getvalue(), "INERT scoreboard traversal capture-inconclusive\n")
 
     def test_signal_resource_buckets(self):
         for size, free, rss, expected in (
