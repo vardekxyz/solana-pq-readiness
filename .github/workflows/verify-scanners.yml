@@ -31,6 +31,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y elan python3-numpy python3-requests python3-yaml
           SH
+      - name: Run independent scanner fixtures during dependency setup
+        run: |
+          python3 scripts/ci_overlap.py start fixtures <<'SH'
+          python3 scripts/run_tests.py --scanner-fixtures --workers 2
+          SH
       - name: Read pinned Lean toolchain
         id: lean
         run: |
@@ -48,7 +53,8 @@ jobs:
           # Resolve the pinned toolchain once before concurrent use on a cache miss.
           python3 -c 'import subprocess, verification.check as c; subprocess.run([c.LEAN, "+" + c.TOOLCHAIN, "--version"], check=True)'
           python3 scripts/ci_overlap.py start scanners <<'SH'
-          python3 scripts/run_tests.py
+          python3 scripts/ci_overlap.py finish fixtures
+          python3 scripts/run_tests.py --after-scanner-fixtures
           python3 scripts/resolve_dependencies.py --check
           python3 scripts/validator_deployments.py --check
           SH

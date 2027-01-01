@@ -7,6 +7,7 @@ The Lean extractor and score module are built once, before forking. Needs a syst
 """
 
 import argparse
+import json
 import multiprocessing
 import os
 import pickle
@@ -89,6 +90,14 @@ def fixture_skipped(test, skipped_holders):
     )
 
 
+def skip_reason(reason):
+    if reason in ("uv is not installed", "needs node", "needs numpy and requests"):
+        return reason
+    if reason.startswith("Offline wheel build unavailable:"):
+        return "Offline wheel build unavailable"
+    return "other"
+
+
 def work(unit, log, outcome):
     """Run one unit in a forked child and save what happened."""
     os.setpgid(0, 0)  # so that a timeout also stops any program the test started
@@ -107,7 +116,10 @@ def work(unit, log, outcome):
     ]
     data = {
         "ran": accounted,
-        "skipped": len(result.skipped),
+        # Only report known categories. Build diagnostics can include local paths.
+        "skipped": [
+            (test.id(), skip_reason(reason)) for test, reason in result.skipped
+        ],
         "expected_failures": len(result.expectedFailures),
         "problems": [
             (kind, test.id(), trace)
@@ -166,7 +178,9 @@ def run(units, workers, timeout, folder):
                     if process.exitcode == 0 and outcome.exists():
                         data = pickle.loads(outcome.read_bytes())
                         ran += data["ran"]
-                        skipped += data["skipped"]
+                        for test_id, reason in data["skipped"]:
+                            print(f"Skipped {test_id}: {reason}")
+                        skipped += len(data["skipped"])
                         expected_failures += data["expected_failures"]
                         found = data["problems"]
                     else:
@@ -191,6 +205,9 @@ def main():
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--timeout", type=float, default=300, help="seconds allowed for one unit")
     parser.add_argument("-v", "--verbose", action="store_true", help="list the id of every test that ran")
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--scanner-fixtures", action="store_true", help="run pure scanner fixtures during CI setup")
+    phase.add_argument("--after-scanner-fixtures", action="store_true", help="require the same job's fixture results")
     args = parser.parse_args()
     if args.workers < 1 or args.timeout <= 0:
         parser.error("--workers and --timeout must be positive")
@@ -211,30 +228,55 @@ def run_all(args, started):
         sys.path.insert(0, root)
     if not sys.warnoptions:
         warnings.simplefilter("default")
-    tests = list(flatten(unittest.defaultTestLoader.discover("tests")))
+    pattern = "test_audit.py" if args.scanner_fixtures else "test*.py"
+    tests = list(flatten(unittest.defaultTestLoader.discover("tests", pattern=pattern)))
     if not tests:
         print("No tests found.")
         return 1
 
-    try:
-        from verification.check import prepare_scores_for_fork
-        from verification.source import extractor
+    units = make_units(tests)
+    earlier = []
+    prior_skips = prior_expected = 0
+    if args.scanner_fixtures or args.after_scanner_fixtures:
+        # Keep class and module fixtures intact. Refuse to split a shared unit.
+        fixtures, rest = [], []
+        for unit in units:
+            selected = {test.id().startswith("test_audit.ScannerRegressionTest.") for test in unit}
+            if len(selected) != 1:
+                raise RuntimeError("Scanner tests share setup with the remaining suite")
+            (fixtures if True in selected else rest).append(unit)
+        expected_ids = sorted(test.id() for unit in fixtures for test in unit)
+        if not expected_ids:
+            raise RuntimeError("No scanner fixtures discovered")
+        # A fresh directory is created exclusively by ci_overlap for this job.
+        inventory = Path(os.environ["RUNNER_TEMP"]) / "ci-fixtures" / "results.json"
+        if args.scanner_fixtures:
+            units = fixtures
+            tests = [test for unit in fixtures for test in unit]
+        else:
+            if (inventory.parent / "status").read_text() != "0":
+                raise RuntimeError("Scanner fixture phase did not succeed")
+            receipt = json.loads(inventory.read_text())
+            earlier = receipt["ids"]
+            prior_skips = receipt["skipped"]
+            prior_expected = receipt["expected_failures"]
+            if (
+                any(type(n) is not int or n < 0 for n in (prior_skips, prior_expected))
+                or prior_skips + prior_expected > len(expected_ids)
+            ):
+                raise RuntimeError("Invalid scanner outcome counts")
+            if earlier != expected_ids:
+                raise RuntimeError("Scanner results disagree with full discovery")
+            units = rest
 
-        # These strict builds use distinct temporary directories. Join the worker
-        # before forking so children inherit both results and no active threads.
-        build_start = time.monotonic()
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            scores = pool.submit(prepare_scores_for_fork)
-            extractor()
-            scores.result()
-        print(f"Lean test builds finished in {time.monotonic() - build_start:.3f}s", flush=True)
-    except Exception:
-        traceback.print_exc()
-        print("FAILED (the Lean extractor or score module did not build)")
+    if not args.scanner_fixtures and not prepare_lean():
         return 1
 
     with tempfile.TemporaryDirectory(prefix="run-tests-") as folder:
-        ran, skipped, expected_failures, problems = run(make_units(tests), args.workers, args.timeout, Path(folder))
+        ran, skipped, expected_failures, problems = run(units, args.workers, args.timeout, Path(folder))
+    ran.extend(earlier)
+    skipped += prior_skips
+    expected_failures += prior_expected
 
     if args.verbose:
         print("\n".join(sorted(ran)))
@@ -252,7 +294,33 @@ def run_all(args, started):
     detail = ", ".join(f"{kind.lower()}={count}" for kind, count in counts.items())
     failed = bool(problems) or expected != actual
     print(("FAILED" if failed else "OK") + (f" ({detail})" if detail else ""))
+    if args.scanner_fixtures and not failed:
+        with inventory.open("x") as output:
+            json.dump({
+                "ids": sorted(ran), "skipped": skipped, "expected_failures": expected_failures,
+            }, output)
     return int(failed)
+
+
+def prepare_lean():
+    try:
+        from verification.check import prepare_scores_for_fork
+        from verification.source import extractor
+
+        # These strict builds use distinct temporary directories. Join the worker
+        # before forking so children inherit both results and no active threads.
+        build_start = time.monotonic()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            scores = pool.submit(prepare_scores_for_fork)
+            extractor()
+            scores.result()
+        print(f"Lean test builds finished in {time.monotonic() - build_start:.3f}s", flush=True)
+    except Exception:
+        traceback.print_exc()
+        print("FAILED (the Lean extractor or score module did not build)")
+        return False
+
+    return True
 
 
 if __name__ == "__main__":
