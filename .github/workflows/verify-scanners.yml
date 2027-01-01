@@ -16,9 +16,11 @@ concurrency:
 
 # Use standard public-repository VMs until included Blacksmith capacity is verified.
 jobs:
-  verify:
+  scanner:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    outputs:
+      plan: ${{ steps.inventory.outputs.plan }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,17 +51,43 @@ jobs:
         run: python3 scripts/ci_overlap.py finish packages
       - name: Start scanner tests in the original clean checkout
         run: |
-          git worktree add --detach "$RUNNER_TEMP/research" "$GITHUB_SHA"
           # Resolve the pinned toolchain once before concurrent use on a cache miss.
           python3 -c 'import subprocess, verification.check as c; subprocess.run([c.LEAN, "+" + c.TOOLCHAIN, "--version"], check=True)'
           python3 scripts/ci_overlap.py start scanners <<'SH'
           python3 scripts/ci_overlap.py finish fixtures
-          python3 scripts/run_tests.py --after-scanner-fixtures
+          python3 scripts/run_tests.py --after-scanner-fixtures --ci-shard scanner
           python3 scripts/resolve_dependencies.py --check
           python3 scripts/validator_deployments.py --check
           SH
       - name: Replay both indexes with Lean
         run: python3 verification/check.py
+      - name: Require scanner tests and refresh checks
+        if: ${{ !cancelled() }}
+        run: python3 scripts/ci_overlap.py finish scanners
+      - name: Record the full test plan
+        id: inventory
+        run: |
+          plan=$(cat "$RUNNER_TEMP/scanner-plan.sha256")
+          [[ "$plan" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          echo "plan=$plan" >> "$GITHUB_OUTPUT"
+
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      plan: ${{ steps.inventory.outputs.plan }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start remaining Python tests in the original clean checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/research" "$GITHUB_SHA"
+          python3 scripts/ci_overlap.py start tests <<'SH'
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-requests python3-yaml
+          python3 scripts/run_tests.py --ci-shard research
+          SH
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -84,15 +112,40 @@ jobs:
           npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
           npm run typecheck --prefix replay/laserstream
           npm test --prefix replay/laserstream
-      - name: Compare offline TxV2 estimates with the Python replay model
+      - name: Generate the offline TxV2 estimates
         working-directory: ${{ runner.temp }}/research/replay/laserstream
         run: |
           npm run bench:offline -- --rows
-          python3 fixtures/crosscheck.py --offline
 
-      - name: Require scanner tests and refresh checks
+      - name: Require research tests and replay libraries
         if: ${{ !cancelled() }}
-        run: python3 scripts/ci_overlap.py finish scanners
+        run: python3 scripts/ci_overlap.py finish tests
+      - name: Check offline rows against the Python model
+        working-directory: ${{ runner.temp }}/research/replay/laserstream
+        run: python3 fixtures/crosscheck.py --offline
+      - name: Record the full test plan
+        id: inventory
+        run: |
+          plan=$(cat "$RUNNER_TEMP/research-plan.sha256")
+          [[ "$plan" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          echo "plan=$plan" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: [scanner, research]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require both partitions of the same test inventory
+        env:
+          SCANNER: ${{ needs.scanner.result }}
+          RESEARCH: ${{ needs.research.result }}
+          SCANNER_PLAN: ${{ needs.scanner.outputs.plan }}
+          RESEARCH_PLAN: ${{ needs.research.outputs.plan }}
+        run: |
+          set -euo pipefail
+          [[ "$SCANNER" == success && "$RESEARCH" == success ]] || exit 1
+          [[ "$SCANNER_PLAN" =~ ^[0-9a-f]{64}$ && "$SCANNER_PLAN" == "$RESEARCH_PLAN" ]] || exit 1
 
   payment:
     runs-on: ubuntu-24.04

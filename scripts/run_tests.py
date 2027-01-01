@@ -7,6 +7,7 @@ The Lean extractor and score module are built once, before forking. Needs a syst
 """
 
 import argparse
+import hashlib
 import json
 import multiprocessing
 import os
@@ -200,6 +201,34 @@ def run(units, workers, timeout, folder):
     return ran, skipped, expected_failures, problems
 
 
+# These modules invoke Lean directly or through scanner and publication helpers.
+# All other modules run in the research checkout, with the same discovery inputs.
+LEAN_MODULES = {
+    "test_audit", "test_cli", "test_constellation", "test_lean_proofs",
+    "test_refresh_prs", "test_rescan", "test_rescore", "test_runtime",
+    "test_scan_coverage", "test_source", "test_verification",
+}
+
+
+def partition(units, shard):
+    groups = {"scanner": [], "research": []}
+    plan = []
+    for unit in units:
+        names = sorted(test.id() for test in unit)
+        modules = {type(test).__module__ for test in unit}
+        if len(modules) != 1:
+            raise RuntimeError("Cannot partition a shared fixture across modules")
+        owner = "scanner" if modules.pop() in LEAN_MODULES else "research"
+        groups[owner].append(unit)
+        plan.append((owner, names))
+    if not all(groups.values()):
+        raise RuntimeError("Empty CI partition")
+    # Each VM independently discovers every ID and its fixture grouping. Only
+    # exchange a digest. The required job also checks both process outcomes.
+    digest = hashlib.sha256(json.dumps(sorted(plan)).encode()).hexdigest()
+    return groups[shard], digest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
@@ -208,7 +237,10 @@ def main():
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--scanner-fixtures", action="store_true", help="run pure scanner fixtures during CI setup")
     phase.add_argument("--after-scanner-fixtures", action="store_true", help="require the same job's fixture results")
+    parser.add_argument("--ci-shard", choices=("scanner", "research"))
     args = parser.parse_args()
+    if args.ci_shard and (args.scanner_fixtures or (args.ci_shard == "research" and args.after_scanner_fixtures)):
+        parser.error("Only the scanner shard can consume earlier scanner fixtures")
     if args.workers < 1 or args.timeout <= 0:
         parser.error("--workers and --timeout must be positive")
     started = time.monotonic()
@@ -235,6 +267,9 @@ def run_all(args, started):
         return 1
 
     units = make_units(tests)
+    if args.ci_shard:
+        units, digest = partition(units, args.ci_shard)
+        tests = [test for unit in units for test in unit]
     earlier = []
     prior_skips = prior_expected = 0
     if args.scanner_fixtures or args.after_scanner_fixtures:
@@ -269,7 +304,7 @@ def run_all(args, started):
                 raise RuntimeError("Scanner results disagree with full discovery")
             units = rest
 
-    if not args.scanner_fixtures and not prepare_lean():
+    if not args.scanner_fixtures and args.ci_shard != "research" and not prepare_lean():
         return 1
 
     with tempfile.TemporaryDirectory(prefix="run-tests-") as folder:
@@ -299,6 +334,10 @@ def run_all(args, started):
             json.dump({
                 "ids": sorted(ran), "skipped": skipped, "expected_failures": expected_failures,
             }, output)
+    if args.ci_shard and not failed:
+        path = Path(os.environ["RUNNER_TEMP"]) / f"{args.ci_shard}-plan.sha256"
+        with path.open("x") as output:
+            print(digest, file=output)
     return int(failed)
 
 

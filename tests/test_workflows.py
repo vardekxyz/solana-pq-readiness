@@ -73,7 +73,28 @@ class WorkflowConfigTests(unittest.TestCase):
         for event in ("pull_request", "push"):
             self.assertIn(event, triggers)
             self.assertFalse({"paths", "paths-ignore"}.intersection(triggers[event] or {}))
-        self.assertEqual(set(verify["jobs"]), {"verify", "payment", "site"})
+        self.assertEqual(set(verify["jobs"]), {"verify", "payment", "site", "scanner", "research"})
+        gate = verify["jobs"]["verify"]
+        self.assertEqual(set(gate["needs"]), {"scanner", "research"})
+        self.assertEqual(gate["if"], "${{ always() }}")
+        step, = gate["steps"]
+        self.assertNotIn("if", step)
+        self.assertNotIn("continue-on-error", step)
+        good = {"SCANNER": "success", "RESEARCH": "success", "SCANNER_PLAN": "a" * 64, "RESEARCH_PLAN": "a" * 64}
+        for shard in ("scanner", "research"):
+            job = verify["jobs"][shard]
+            self.assertNotIn("if", job)
+            self.assertNotIn("continue-on-error", job)
+            self.assertEqual(step["env"][shard.upper()], "${{ needs." + shard + ".result }}")
+            self.assertEqual(step["env"][shard.upper() + "_PLAN"], "${{ needs." + shard + ".outputs.plan }}")
+            commands = "\n".join(s.get("run", "") for s in job["steps"])
+            self.assertIn("--ci-shard " + shard, commands)
+            self.assertIn(shard + "-plan.sha256", commands)
+        for key, value in [("", ""), ("SCANNER", "failure"), ("RESEARCH", "skipped"),
+                           ("SCANNER", "cancelled"), ("RESEARCH_PLAN", "b" * 64), ("SCANNER_PLAN", "")]:
+            env = good if not key else {**good, key: value}
+            done = subprocess.run(["bash", "-ec", step["run"]], env=env, timeout=5)
+            self.assertEqual(done.returncode == 0, not key, (key, value))
         for name, job in verify["jobs"].items():
             self.assertEqual(job["runs-on"], "ubuntu-24.04", name)
         for path in workflows.glob("*.yml"):
