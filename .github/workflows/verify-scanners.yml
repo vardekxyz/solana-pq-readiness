@@ -28,7 +28,7 @@ jobs:
       - name: Install Elan and the replay libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y elan python3-numpy python3-requests python3-yaml
+          sudo apt-get install -y elan bubblewrap python3-numpy python3-requests python3-yaml
       - name: Read pinned Lean toolchain
         id: lean
         run: |
@@ -42,7 +42,7 @@ jobs:
         run: python3 verification/check.py
       - name: Test scanner rules and refresh failures
         run: |
-          python3 scripts/run_tests.py
+          python3 scripts/run_tests.py --paired-sandbox
           python3 scripts/resolve_dependencies.py --check
           python3 scripts/validator_deployments.py --check
 

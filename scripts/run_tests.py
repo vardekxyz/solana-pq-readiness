@@ -190,6 +190,8 @@ def main():
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--timeout", type=float, default=300, help="seconds allowed for one unit")
     parser.add_argument("-v", "--verbose", action="store_true", help="list the id of every test that ran")
+    parser.add_argument("--paired-sandbox", action="store_true",
+                        help="also exercise the production sandbox on a disposable Ubuntu runner")
     args = parser.parse_args()
     if args.workers < 1 or args.timeout <= 0:
         parser.error("--workers and --timeout must be positive")
@@ -243,6 +245,11 @@ def run_all(args, started):
     detail = ", ".join(f"{kind.lower()}={count}" for kind, count in counts.items())
     failed = bool(problems) or expected != actual
     print(("FAILED" if failed else "OK") + (f" ({detail})" if detail else ""))
+    if args.paired_sandbox:
+        from tests.paired_sandbox import check
+
+        check(extractor())
+        print("Offline paired sandbox integration passed")
     return int(failed)
 
 

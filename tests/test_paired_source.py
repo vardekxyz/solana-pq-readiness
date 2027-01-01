@@ -175,10 +175,12 @@ class Paired(unittest.TestCase):
                              f"Source batch incomplete ({label}). Preserve verified checkpoints only.")
 
     def test_parser_refuses_wrong_identity_or_network(self):
-        for uid, devices in ((0, [(1, "lo")]), (65534, [(1, "lo"), (2, "eth0")])):
+        for uid, euid, devices in ((0, 65534, [(1, "lo")]), (65534, 0, [(1, "lo")]),
+                                   (65534, 65534, [(1, "lo"), (2, "eth0")])):
             buf = io.StringIO()
             with patch("resource.setrlimit"), patch("os.getuid", return_value=uid), \
-                    patch("os.getgid", return_value=65534), patch("socket.if_nameindex", return_value=devices), \
+                    patch("os.getgid", return_value=65534), patch("os.geteuid", return_value=euid), \
+                    patch("os.getegid", return_value=65534), patch("socket.if_nameindex", return_value=devices), \
                     patch.object(scan, "select") as select, contextlib.redirect_stdout(buf), \
                     self.assertRaises(SystemExit) as caught:
                 scan.parse()

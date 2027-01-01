@@ -182,10 +182,14 @@ def parse():
         with stage("sandbox-check"):
             resource.setrlimit(resource.RLIMIT_AS, (3 * 1024*MIB,) * 2)
             resource.setrlimit(resource.RLIMIT_FSIZE, (256*MIB,) * 2)
-            require(os.getuid() == os.getgid() == 65534)
+            require(os.getuid() == os.getgid() == os.geteuid() == os.getegid() == 65534)
             require({name for _, name in socket.if_nameindex()} <= {"lo"})
+            for mount in ("/app", "/snapshot"):
+                require(os.statvfs(mount).f_flag & os.ST_RDONLY)
             name, pin = sys.argv[1:]
-        with stage("scratch"), tempfile.TemporaryDirectory() as tmp:
+        with stage("scratch"), tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+            fs = os.statvfs(tmp)
+            require(0 < fs.f_blocks * fs.f_frsize <= 1024 * MIB)
             with stage("archive"):
                 select("/snapshot", Path(tmp), name, pin)
             result = analyze(Path(tmp), name, pin, "/app/extract")
