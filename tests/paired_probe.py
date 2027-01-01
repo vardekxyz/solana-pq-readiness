@@ -1,0 +1,127 @@
+"""Fixed diagnostics for the inert fixture only. Never imported by production."""
+import json
+import os
+from pathlib import Path
+import resource
+import socket
+import subprocess
+import sys
+
+from verification import source
+
+CHECKS = ("identity", "mapping", "capabilities", "environment", "network", "inputs", "scratch")
+STAGES = ("preflight", "traversal", "pq", "scopes")
+REASONS = ("missing", "access", "launch", "timeout", "exit", "signal", "empty",
+           "malformed", "comparison", "io", "unexpected")
+PASSED = tuple(f"{key} pass" for key in CHECKS)
+SUCCESS = ("scoreboard pass", "constellation pass")
+LABELS = set(PASSED + SUCCESS) | {f"{key} fail" for key in CHECKS} | {
+    f"{index} {stage} {reason}" for index in ("scoreboard", "constellation")
+    for stage in STAGES for reason in REASONS
+}
+
+
+def report(label):
+    if label not in LABELS:
+        raise ValueError("invalid fixture label")
+    print("INERT " + label, file=sys.stderr, flush=True)
+
+
+def isolation(root, uid, gid, net):
+    proc = Path("/proc/self")
+
+    def mapping(kind, owner):
+        return owner > 0 and (proc / kind).read_text().split() == ["65534", str(owner), "1"]
+
+    def capabilities():
+        fields = dict(line.split(":", 1) for line in (proc / "status").read_text().splitlines() if ":" in line)
+        return all(int(fields[k], 16) == 0 for k in ("CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"))
+
+    def environment():
+        allowed = {"PATH": "/usr/bin:/bin", "HOME": "/tmp", "PWD": "/app", "LC_CTYPE": "C.UTF-8"}
+        return {"PATH", "HOME"} <= os.environ.keys() and all(allowed.get(k) == v for k, v in os.environ.items())
+
+    def scratch():
+        fs = os.statvfs(root)
+        return (root.parent == Path("/tmp") and 0 < fs.f_blocks * fs.f_frsize <= 1024**3
+                and resource.getrlimit(resource.RLIMIT_AS) == (3 * 1024**3,) * 2
+                and resource.getrlimit(resource.RLIMIT_FSIZE) == (256 * 1024**2,) * 2)
+
+    checks = (
+        lambda: os.getuid() == os.geteuid() == os.getgid() == os.getegid() == 65534,
+        lambda: mapping("uid_map", uid) and mapping("gid_map", gid),
+        capabilities, environment,
+        lambda: (proc / "ns/net").stat().st_ino != net and {n for _, n in socket.if_nameindex()} == {"lo"},
+        lambda: all(os.statvfs(p).f_flag & os.ST_RDONLY for p in ("/app", "/snapshot")),
+        scratch,
+    )
+    passed = True
+    for name, check in zip(CHECKS, checks, strict=True):
+        try:
+            ok = bool(check())
+        except Exception:
+            ok = False
+        report(name + (" pass" if ok else " fail"))
+        passed &= ok
+    if not passed:
+        raise ValueError("fixture isolation failed")
+
+
+def reason(error, launching):
+    if isinstance(error, RuntimeError) and error.__cause__ is not None:
+        error = error.__cause__
+    if isinstance(error, subprocess.TimeoutExpired):
+        return "timeout"
+    if isinstance(error, subprocess.CalledProcessError):
+        return "signal" if error.returncode < 0 else "exit"
+    if isinstance(error, OSError):
+        return "launch" if launching else "io"
+    if isinstance(error, (json.JSONDecodeError, UnicodeError, IndexError, TypeError, KeyError)):
+        return "malformed"
+    return "comparison" if isinstance(error, ValueError) else "unexpected"
+
+
+def verify(binary, root, index, row):
+    run = source._run_extractor
+    stage, launching, failure = "preflight", False, None
+
+    def observe(args, **kwargs):
+        nonlocal stage, launching, failure
+        stage = "traversal" if len(args) == 3 else ("pq" if index == "scoreboard" else "scopes")
+        launching = True
+        run(args, stderr=subprocess.DEVNULL, **kwargs)
+        launching = False
+        if not os.fstat(kwargs["stdout"].fileno()).st_size:
+            failure = "empty"
+            raise ValueError("empty fixture output")
+
+    try:
+        # Keep the missing-binary control on the original verifier's launch path.
+        missing = not Path(binary).exists()
+        if not missing and (not Path(binary).is_file() or not os.access(binary, os.X_OK)):
+            failure = "access"
+            raise ValueError("inaccessible fixture binary")
+        source._run_extractor = observe
+        result = source.verify_sources(binary, root, index, row)
+    except Exception as error:
+        if launching and missing and isinstance(error, FileNotFoundError):
+            failure = "missing"
+        report(f"{index} {stage} {failure or reason(error, launching)}")
+        raise
+    finally:
+        source._run_extractor = run
+    report(f"{index} pass")
+    return result
+
+
+def start(uid, gid, net):
+    from scripts import paired_scan
+    select = paired_scan.select
+
+    def checked(archive, root, name, pin):
+        isolation(root, uid, gid, net)
+        select(archive, root, name, pin)
+
+    paired_scan.select = checked
+    paired_scan.verify_sources = verify
+    paired_scan.parse()

@@ -2,6 +2,7 @@
 import contextlib
 import hashlib
 import io
+import os
 from pathlib import Path
 import shutil
 import socket
@@ -9,6 +10,10 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from tests import paired_probe
 
 from scripts import paired_control, paired_scan
 
@@ -106,35 +111,67 @@ def fixture(path, comment):
         archive.addfile(source, io.BytesIO(SOURCE))
 
 
+def labels(raw):
+    allowed = {b"INERT " + item.encode(): item for item in paired_probe.LABELS}
+    return tuple(allowed[line] for line in raw[:4096].splitlines()[:12] if line in allowed)
+
+
+def host_identity():
+    return os.getuid(), os.getgid(), os.stat("/proc/self/ns/net").st_ino
+
+
 def exercise(root, trusted):
     snapshot = root / "source.gz"
+    shutil.copyfile(Path(paired_probe.__file__), trusted / "paired_probe.py")
+    identity = host_identity()
+    observed = []
+
+    def launch(args, **kwargs):
+        # Replace only the Python entry point inside the actual production sandbox.
+        args = list(args)
+        i = args.index("-c") + 1
+        paired_scan.require(args[i].endswith("from scripts.paired_scan import parse; parse()"))
+        args[i] = f"import sys; sys.path.insert(0,'/app'); import paired_probe; paired_probe.start{identity}"
+        result = subprocess.run(args, **kwargs)
+        stream = kwargs["stderr"]
+        stream.seek(0)
+        observed.extend(labels(stream.read(4096)))
+        return result
 
     def scan(name, pin):
-        return paired_scan.isolated(name, pin, snapshot, trusted, startup_diagnostic=startup_diagnostic)
+        with patch.object(paired_scan, "subprocess", SimpleNamespace(run=launch)):
+            return paired_scan.isolated(name, pin, snapshot, trusted, startup_diagnostic=startup_diagnostic)
 
-    fixture(snapshot, PIN)
-    output = io.StringIO()
-    with contextlib.redirect_stdout(output):
-        paired_scan.emit(REQUEST, scan)
-    row, = paired_control.recover(REQUEST, output.getvalue().splitlines())
-    digest = paired_scan.digest({"src/lib.rs": hashlib.sha256(SOURCE).hexdigest()})
-    for (check, _, points), expected in zip(row["source"], ([20, 20, 10, 20, 20], [0] * 5), strict=True):
-        paired_scan.require(check == dict(files=1, manifests=0, sha256=digest))
-        paired_scan.require(points == expected)
-
-    # Exercise failures on both sides of archive selection in the disposable bundle.
-    for comment, label in (("c" * 40, "archive"), (PIN, "pq-extraction")):
-        if label == "pq-extraction":
-            (trusted / "extract").unlink()
-        fixture(snapshot, comment)
+    failed = False
+    for case, expected, suffix in (
+            ("valid", None, paired_probe.SUCCESS),
+            ("wrong-pin", "archive", ()),
+            ("missing-binary", "pq-extraction", ("scoreboard traversal missing",))):
+        observed.clear()
         output = io.StringIO()
+        ok = False
         try:
+            if case == "missing-binary":
+                (trusted / "extract").unlink()
+            fixture(snapshot, "c" * 40 if case == "wrong-pin" else PIN)
             with contextlib.redirect_stdout(output):
                 paired_scan.emit(REQUEST, scan)
+            paired_scan.require(expected is None)
+            row, = paired_control.recover(REQUEST, output.getvalue().splitlines())
+            digest = paired_scan.digest({"src/lib.rs": hashlib.sha256(SOURCE).hexdigest()})
+            for (check, _, points), scores in zip(row["source"], ([20, 20, 10, 20, 20], [0] * 5), strict=True):
+                paired_scan.require(check == dict(files=1, manifests=0, sha256=digest))
+                paired_scan.require(points == scores)
+            ok = True
         except paired_scan.StageError as error:
-            paired_scan.require(error.args == (label,) and not output.getvalue())
-        else:
-            raise AssertionError("sandbox accepted an invalid fixture")
+            ok = expected is not None and error.args == (expected,) and not output.getvalue()
+        except Exception:
+            ok = False
+        ok = ok and tuple(observed) == paired_probe.PASSED + suffix
+        print("Inert", case, "pass" if ok else "fail", *observed, flush=True)
+        failed |= not ok
+    if failed:
+        raise AssertionError("offline sandbox verification failed")
 
 
 def check(binary):
