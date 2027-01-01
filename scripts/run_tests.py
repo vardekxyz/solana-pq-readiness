@@ -3,7 +3,7 @@
 
 This finds the same tests as `python3 -m unittest discover -s tests`. Each unit of work runs in
 its own forked process: a whole class if it or its module has shared setup, otherwise one test.
-The Lean extractor is built once, before forking. Needs a system with fork (Linux or macOS).
+The Lean extractor and score module are built once, before forking. Needs a system with fork (Linux or macOS).
 """
 
 import argparse
@@ -216,12 +216,14 @@ def run_all(args, started):
         return 1
 
     try:
+        from verification.check import prepare_scores_for_fork
         from verification.source import extractor
 
         extractor()  # build once; forked workers inherit it
+        prepare_scores_for_fork()
     except Exception:
         traceback.print_exc()
-        print("FAILED (the Lean extractor did not build)")
+        print("FAILED (the Lean extractor or score module did not build)")
         return 1
 
     with tempfile.TemporaryDirectory(prefix="run-tests-") as folder:

@@ -1,6 +1,8 @@
 """Replay scanner decisions and check scores before publishing a snapshot."""
 
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -286,6 +288,33 @@ def propositions(index, row):
     return "example : " + " ∧ ".join(claims) + " := by decide"
 
 
+# Only the forked test runner primes this. Keep immutable bytes in memory, never
+# a shared writable search path or a module from a previous run.
+_compiled_scores = None
+
+
+def prepare_scores_for_fork():
+    global _compiled_scores
+    _compiled_scores = None
+    text = Path(__file__).with_name("Scores.lean").read_text()
+    # Imports lose file-local context. Recheck both indexes against the inline
+    # verifier before extending this optimization to another source or compiler.
+    if (
+        TOOLCHAIN != "leanprover/lean4:v4.36.0"
+        or hashlib.sha256(text.encode()).hexdigest()
+        != "8b211526d1eae2249c45eb599ec1fb0e182c4e4c99b58a37de1b7df8f3ebff30"
+    ):
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder / "Scores.lean").write_text(text)
+        subprocess.run(
+            [LEAN, "+" + TOOLCHAIN, "-DwarningAsError=true", "-o", "Scores.olean", "Scores.lean"],
+            cwd=folder, check=True, timeout=180,
+        )
+        _compiled_scores = (text, LEAN, TOOLCHAIN, (folder / "Scores.olean").read_bytes())
+
+
 def verify_snapshot(index, data):
     rows = data["repos"]
     if (
@@ -294,7 +323,14 @@ def verify_snapshot(index, data):
         or len({r["repo"].lower() for r in rows}) != len(rows)
     ):
         raise ValueError(f"Missing or duplicate rows in {index}")
-    source = Path(__file__).with_name("Scores.lean").read_text().splitlines()
+    text = Path(__file__).with_name("Scores.lean").read_text()
+    compiled = _compiled_scores
+    if compiled is not None and compiled[:3] == (text, LEAN, TOOLCHAIN):
+        # Imports do not inherit file-local options or open declarations.
+        source = ["import Scores", "set_option autoImplicit false", "open Signal"]
+    else:
+        compiled = None
+        source = text.splitlines()
     locations = {}
     for row in rows:
         locations[len(source) + 1] = row["repo"]
@@ -337,9 +373,14 @@ def verify_snapshot(index, data):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "Snapshot.lean"
         path.write_text("\n".join(source) + "\n")
+        env = None
+        if compiled is not None:
+            (path.parent / "Scores.olean").write_bytes(compiled[3])
+            env = dict(os.environ, LEAN_PATH=tmp)
         try:
             result = subprocess.run(
                 [LEAN, "+" + TOOLCHAIN, "-DwarningAsError=true", str(path)],
+                env=env,
                 capture_output=True,
                 text=True,
                 timeout=180,
