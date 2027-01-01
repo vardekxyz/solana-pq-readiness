@@ -76,7 +76,8 @@ class WorkflowConfigTests(unittest.TestCase):
         self.assertEqual(set(verify["jobs"]), {"verify", "payment", "site"})
         for name, job in verify["jobs"].items():
             self.assertEqual(job["runs-on"], "ubuntu-26.04" if name == "verify" else "ubuntu-24.04", name)
-        self.assertEqual(load_yaml(workflows / "paired-source.yml")["jobs"]["source"]["runs-on"], "ubuntu-24.04")
+        self.assertEqual(load_yaml(workflows / "paired-source.yml")["jobs"]["source"]["runs-on"],
+                         verify["jobs"]["verify"]["runs-on"])
         self.assertTrue(any("python3 scripts/run_tests.py --paired-sandbox" in step.get("run", "").splitlines()
                             for step in verify["jobs"]["verify"]["steps"]))
         for path in workflows.glob("*.yml"):

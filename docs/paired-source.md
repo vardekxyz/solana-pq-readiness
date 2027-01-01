@@ -2,6 +2,14 @@
 
 Orca at 09:00 Europe/Berlin is the only timer. One coordinator owns one persistent directory per Berlin date. Never dispatch from the web UI, rerun a job, run the legacy rescan in parallel or fall back to a second local scan. A missing directory, an unknown dispatch outcome or a changed main requires reconciliation first.
 
+## Runner and timer handoff
+
+The dispatch-only workflow uses standard GitHub-hosted x64 `ubuntu-26.04`, matching the inert verification job. The sandbox sets `LEAN_NUM_THREADS=1` and `LEAN_STACK_SIZE_KB=262144` (256 MiB requested stack). The task pool setting does not cap total process threads. Existing sandbox ceilings still apply. The reviewed workflow SHA-256 is `68b9c2eafd3357cb72da20a8e11e0fff8729b66bd37293c571d98c1dd0e2289c`. The controller requires both its built-in pin and an independently supplied digest.
+
+Keep dispatch held until the signed merged main passes checks. Before a separately approved size-one pilot, reconcile any outstanding request against its original main and run. The January 1 failed attempt (53116177400) belongs to the old main. Preserve its request and evidence. A missing checkpoint or changed main blocks automatic reuse. Require reviewed ledger reconciliation before continuing.
+
+After a successful pilot and separate approval, update only the existing 09:00 Europe/Berlin Orca task to invoke the reviewed paired controller from the verified signed main with that SHA and workflow digest. Retain the date-specific manifest, ledger and fresh cost review. Resume the remaining pins only. Do not add a timer or invoke the legacy scan.
+
 ## Before admission
 
 * Review the exact merged tree and independently record the full signed main SHA and SHA-256 of `.github/workflows/paired-source.yml`. Use a clean checkout at that SHA. Confirm that the public standard runner is [free](https://docs.github.com/en/billing/concepts/product-billing/github-actions), no larger runner or auxiliary paid integration can trigger, and no caching, uploads or package storage are enabled. Stop if uncertain. Record this review and supply its Berlin date as FREE_ON. Never automate this assertion or rely on quota. Check PR workflows separately before opening a PR.

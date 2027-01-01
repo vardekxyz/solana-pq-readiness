@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from scripts.paired_scan import (ITEMS, LIMIT, REPO, WORKFLOW, batch, digest, encode,
                                  require, trusted, validate)
 
+WORKFLOW_SHA256 = "68b9c2eafd3357cb72da20a8e11e0fff8729b66bd37293c571d98c1dd0e2289c"
 API = "repos/" + REPO
 FLOW = API + "/actions/workflows/" + Path(WORKFLOW).name
 
@@ -28,7 +29,7 @@ def api(endpoint, payload=None):
 
 def verify_cost(workflow):
     # The reviewed blob is additionally pinned by the operator at dispatch.
-    require(re.findall(r"(?m)^\s*runs-on: (.+)$", workflow) == ["ubuntu-24.04"])
+    require(re.findall(r"(?m)^\s*runs-on: (.+)$", workflow) == ["ubuntu-26.04"])
     require(re.findall(r"(?m)^\s*- uses: (\S+)", workflow) ==
             ["actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"])
     require(not re.search(r"cache|artifact|packages:|self-hosted|blacksmith|schedule:", workflow, re.I))
@@ -41,7 +42,7 @@ def preflight(sha, workflow_digest, free_on):
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     require(head == sha and not subprocess.check_output(["git", "status", "--porcelain"]))
     source = Path(WORKFLOW).read_bytes()
-    require(hashlib.sha256(source).hexdigest() == workflow_digest)
+    require(hashlib.sha256(source).hexdigest() == workflow_digest == WORKFLOW_SHA256)
     verify_cost(source.decode())
     actor = api("user")
     # Attempt one is mandatory. A rerun could have a different triggering user.

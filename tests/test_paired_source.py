@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -46,6 +47,7 @@ class Paired(unittest.TestCase):
         path = Path(scan.WORKFLOW)
         workflow = path.read_text()
         control.verify_cost(workflow)
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), control.WORKFLOW_SHA256)
         doc = load_yaml(path)
         self.assertEqual(set(doc.get("on") or doc.get(True) or doc["true"]), {"workflow_dispatch"})
         self.assertEqual(doc["permissions"], {"contents": "read"})
@@ -53,12 +55,25 @@ class Paired(unittest.TestCase):
         for guard in ("github.triggering_actor", "github.actor_id", "github.repository_id",
                       "github.ref_protected", "github.run_attempt", "github.event.repository.visibility"):
             self.assertIn(guard, doc["jobs"]["source"]["if"])
-        for change in ("ubuntu-latest", "blacksmith-4vcpu", "self-hosted", "ubuntu-24.04-large"):
+        for change in ("ubuntu-24.04", "ubuntu-latest", "blacksmith-4vcpu", "self-hosted",
+                       "ubuntu-26.04-large", "ubuntu-26.04-arm", "ubuntu-26.04\n    runs-on: paid"):
             with self.assertRaises(ValueError):
-                control.verify_cost(workflow.replace("ubuntu-24.04", change))
+                control.verify_cost(workflow.replace("ubuntu-26.04", change))
         for extra in ("actions/cache", "actions/upload-artifact", "packages: write", "schedule:"):
             with self.assertRaises(ValueError):
                 control.verify_cost(workflow + extra)
+
+    def test_admission_requires_both_workflow_pins_before_network(self):
+        day = control.dt.datetime.now(control.ZoneInfo("Europe/Berlin")).date().isoformat()
+        source = Path(scan.WORKFLOW).read_bytes()
+        drift = source + b"# unreviewed\n"
+        with patch.object(control.subprocess, "check_output", side_effect=[SHA, b""] * 3), \
+                patch.object(control, "api") as api:
+            for blob, supplied in ((source, "0"*64), (drift, control.WORKFLOW_SHA256),
+                                   (drift, hashlib.sha256(drift).hexdigest())):
+                with patch.object(Path, "read_bytes", return_value=blob), self.assertRaises(ValueError):
+                    control.preflight(SHA, supplied, day)
+            api.assert_not_called()
 
     def test_receipts(self):
         buf = io.StringIO()
