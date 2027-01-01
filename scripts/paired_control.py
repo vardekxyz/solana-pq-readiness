@@ -14,6 +14,10 @@ from scripts.paired_scan import (ITEMS, LIMIT, REPO, WORKFLOW, batch, digest, en
                                  require, trusted, validate)
 
 WORKFLOW_SHA256 = "68b9c2eafd3357cb72da20a8e11e0fff8729b66bd37293c571d98c1dd0e2289c"
+JAN1_MANIFEST = "80a67c4fe7ac28e7cd5aa51b6d5a877c268ff7a9d419920cf6855ee6500b164b"
+EMPTY_REQUEST = "4e11686a0935e3f022f5983db36ee9d1f80a2f8fdccc84bb1076899736a4eb9f"
+EMPTY_RUN = 53116177400
+QUALIFIED_MAIN = "8005e79f7bbb908c49348cc27dd9d30d37e285de"
 API = "repos/" + REPO
 FLOW = API + "/actions/workflows/" + Path(WORKFLOW).name
 
@@ -66,7 +70,7 @@ def pending(directory, day, manifest_digest):
     require({p.relative_to(directory).as_posix() for p in (directory / "rows").glob("*.json")}
             == {name for name in hashes if name.startswith("rows/")})
     if day == "2027-01-01":
-        require(manifest_digest == "80a67c4fe7ac28e7cd5aa51b6d5a877c268ff7a9d419920cf6855ee6500b164b")
+        require(manifest_digest == JAN1_MANIFEST)
         subprocess.run(["git", "diff", "--quiet", "2c3d22cb0a8b0f02c2130f49e126adc78021cece",
                         "HEAD", "--", "audit.py", "constellation.py", "verification", "compat", "data"], check=True)
     revisions = (directory / "revisions.json").read_bytes()
@@ -155,13 +159,35 @@ def projection(row):
 def remaining(directory, day, sha, manifest_digest, recovered=None):
     todo = pending(directory, day, manifest_digest)
     seen = set()
-    for path in sorted(directory.glob(f"paired-{day}-*.request")):
-        req = batch(json.loads(path.read_bytes()))
-        require(req["main"] == sha and req["day"] == day and path.stem.endswith(digest(req)))
+    runs = set()
+    paths = sorted(directory.glob(f"paired-{day}-*.request"))
+    historical = directory / f"paired-{day}-{EMPTY_REQUEST}.request"
+    if manifest_digest == JAN1_MANIFEST:
+        # The only reviewed rollover. Do not allow a fresh ledger to reset
+        # sequence zero. Dispatch still verifies the exact signed public head.
+        require(day == "2027-01-01" and historical in paths)
+        require(re.fullmatch("[0-9a-f]{40}", sha))
+        subprocess.run(["git", "merge-base", "--is-ancestor", QUALIFIED_MAIN, sha], check=True)
+        require(set(directory.glob(f"paired-{day}-*.checkpoint")) ==
+                {path.with_suffix(".checkpoint") for path in paths})
+    for path in paths:
+        raw = path.read_bytes()
+        req = batch(json.loads(raw))
+        require(req["day"] == day and path.name == f"paired-{day}-{digest(req)}.request")
         require(req["sequence"] not in seen)
         seen.add(req["sequence"])
         # An unanswered dispatch is a stop, never an invitation to dispatch again.
-        result = json.loads(path.with_suffix(".checkpoint").read_bytes())
+        checkpoint = path.with_suffix(".checkpoint").read_bytes()
+        result = json.loads(checkpoint)
+        if manifest_digest == JAN1_MANIFEST:
+            run = result["run"]
+            require(type(run) is int and run > 0 and run not in runs)
+            runs.add(run)
+        if path == historical:
+            require(manifest_digest == JAN1_MANIFEST and raw == encode(req).encode())
+            require(checkpoint == encode(dict(run=EMPTY_RUN, partial=True, lines=[])).encode())
+        else:
+            require(req["main"] == sha and result.get("run") != EMPTY_RUN)
         require(type(result["partial"]) is bool)
         rows = recover(req, result["lines"], result["partial"])
         for row in rows:

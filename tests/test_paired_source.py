@@ -142,6 +142,58 @@ class Paired(unittest.TestCase):
             self.assertEqual(control.remaining(*args), [])
             self.assertEqual(control.remaining(*args), [])
 
+    def test_only_reconciled_empty_run_crosses_main(self):
+        old = dict(day="2027-01-01", main="e8ff38ea0cd46bc7bb03a8697199179959c28e6b", sequence=0,
+                   pins=[["0dotxyz/marginfi-v2", "a0b0805315605651c8480d43442f68a1e56f20dd"]])
+        self.assertEqual(scan.digest(old), control.EMPTY_REQUEST)
+        checkpoint = dict(run=53116177400, lines=[], partial=True)
+        self.assertEqual(scan.digest(checkpoint), "a3c38a8a97f1e083238e46703398a8e49d466b40098d3b683df8f71ce8ed6293")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(control, "pending", side_effect=lambda *_: old["pins"][:]), \
+                patch.object(control.subprocess, "run") as ancestry:
+            directory = Path(tmp)
+            args = (directory, old["day"], SHA, control.JAN1_MANIFEST)
+
+            def add(req, result):
+                path = directory / f"paired-{old['day']}-{scan.digest(req)}.request"
+                path.write_text(scan.encode(req))
+                if result is not None:
+                    path.with_suffix(".checkpoint").write_text(scan.encode(result))
+                return path
+
+            with self.assertRaises(ValueError):
+                control.remaining(*args)
+            path = add(old, None)
+            with self.assertRaises(ValueError):
+                control.remaining(*args)
+            for change in (dict(partial=False), dict(run=1), dict(lines=["unknown"]),
+                           dict(lines=["SOLPQ1 invalid"]), dict(partial=1), dict(status="pending")):
+                add(old, checkpoint | change)
+                with self.assertRaises(ValueError):
+                    control.remaining(*args)
+            add(old, checkpoint)
+            self.assertEqual(control.remaining(*args), old["pins"])
+            ancestry.assert_called_with(["git", "merge-base", "--is-ancestor", control.QUALIFIED_MAIN, SHA], check=True)
+            ancestry.side_effect = control.subprocess.CalledProcessError(1, "git")
+            with self.assertRaises(control.subprocess.CalledProcessError):
+                control.remaining(*args)
+            ancestry.side_effect = None
+            path.write_text(scan.encode(old) + " ")
+            with self.assertRaises(ValueError):
+                control.remaining(*args)
+            add(old, checkpoint)
+            current = old | dict(main=SHA, sequence=1)
+            for req, run in ((current, 53116177400), (old | dict(sequence=1), 2), (current | dict(sequence=0), 2)):
+                other = add(req, checkpoint | dict(run=run))
+                with self.assertRaises(ValueError):
+                    control.remaining(*args)
+                other.unlink()
+                other.with_suffix(".checkpoint").unlink()
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                scan.emit(current, lambda *_: DATA)
+            add(current, dict(run=2, partial=False, lines=log.getvalue().splitlines()))
+            self.assertEqual(control.remaining(*args), [])
+
     def test_untrusted_manifest_and_expired_cost_review(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
