@@ -105,7 +105,7 @@ def rules(index, facts):
     return "constellationRules [" + ", ".join(scopes) + "]"
 
 
-def propositions(index, row):
+def _row_claims(index, row):
     con = index == "constellation"
     # Averages and public counts exclude rows by marker presence, even for False.
     if "no_client" in row and (not con or row["no_client"] is not True):
@@ -285,7 +285,28 @@ def propositions(index, row):
             ]
         )
     claims.append(f"grade {str(con).lower()} {'false' if con else no_reader} {score} = .{row['grade'].lower()}")
-    return "example : " + " ∧ ".join(claims) + " := by decide"
+    return claims
+
+
+def propositions(index, row):
+    return "example : " + " ∧ ".join(_row_claims(index, row)) + " := by decide"
+
+
+def _snapshot_proofs(index, rows):
+    # All claims are closed expressions in the same Lean context. A conjunction
+    # holds exactly when each term holds. Validate every row before sharing any
+    # byte-identical proof, and retain every affected repository for diagnostics.
+    proofs = {}
+    for row in rows:
+        try:
+            if len(rows) == 1:
+                proofs[propositions(index, row)] = [row["repo"]]
+            else:
+                for claim in _row_claims(index, row):
+                    proofs.setdefault(f"example : {claim} := by decide", []).append(row["repo"])
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"{row['repo']}: {error}") from error
+    return proofs
 
 
 # Only the forked test runner primes this. Keep immutable bytes in memory, never
@@ -331,13 +352,9 @@ def verify_snapshot(index, data):
     else:
         compiled = None
         source = text.splitlines()
-    locations = {}
-    for row in rows:
-        locations[len(source) + 1] = row["repo"]
-        try:
-            source.append(propositions(index, row))
-        except (ValueError, KeyError, TypeError) as error:
-            raise ValueError(f"{row['repo']}: {error}") from error
+    proofs = _snapshot_proofs(index, rows)
+    locations = dict(enumerate(proofs.values(), start=len(source) + 1))
+    source.extend(proofs)
     if data["avg_score"] != average(rows):
         raise ValueError(f"Wrong average in {index}")
     if "star_weighted_avg_score" in data and data["star_weighted_avg_score"] != star_weighted_average(rows):
@@ -391,11 +408,12 @@ def verify_snapshot(index, data):
             ) from error
         if result.returncode:
             log = result.stdout + result.stderr
-            failed = [
-                locations[int(n)]
+            affected = {
+                repo
                 for n in re.findall(r"Snapshot\.lean:(\d+):", log)
-                if int(n) in locations
-            ]
+                for repo in locations.get(int(n), ())
+            }
+            failed = [row["repo"] for row in rows if row["repo"] in affected]
             raise RuntimeError(
                 f"Lean rejected {index} {', '.join(failed)}\n{log[:1200]}"
             )

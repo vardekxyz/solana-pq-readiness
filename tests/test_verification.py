@@ -124,6 +124,16 @@ const tx = new TransactionMessage().setTransactionMessageFeePayerSigner(owner);
         with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
             verifier.verify_snapshot("scoreboard", snapshot)
 
+        # A shared false claim must still identify both repositories. Even
+        # identical propositions require independent per-row receipt validation.
+        other = {**row, "repo": "example/other"}
+        snapshot.update(repos=[row, other], total_repos=2)
+        with self.assertRaisesRegex(RuntimeError, "Lean rejected scoreboard example/scoreboard, example/other"):
+            verifier.verify_snapshot("scoreboard", snapshot)
+        del other["source_check"]
+        with self.assertRaisesRegex(ValueError, "example/other: Missing source check"):
+            verifier.verify_snapshot("scoreboard", snapshot)
+
     def test_rejects_false_constellation_pass_across_scopes(self):
         row = self._constellation_row(
             {
