@@ -183,6 +183,7 @@ class Paired(unittest.TestCase):
             with contextlib.ExitStack() as stack:
                 mock = stack.enter_context
                 mock(patch.object(control, "pending", side_effect=lambda *_: pins[:]))
+                mock(patch.object(control, "DEFER_MAIN", SHA))
                 mock(patch.object(control, "JAN1_HISTORY", scan.digest(history)))
                 mock(patch.object(control, "PLUGIN_REQUEST", scan.digest(req)))
                 mock(patch.object(control, "PLUGIN_CHECKPOINT", scan.digest(result)))
@@ -256,6 +257,104 @@ class Paired(unittest.TestCase):
                     control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 8)
                 self.assertEqual(preflight.call_count, 14)
                 self.assertEqual(api.call_count, 42)
+
+                # Only a controller-only successor can use the sealed, exhausted history.
+                successor = "b" * 40
+                claim = directory / "shared-claim"
+                mock(patch.object(control, "RETRY_CLAIM", claim))
+                retry_args = (directory, old["day"], successor, control.JAN1_MANIFEST)
+                records = []
+                sealed = []
+                for item in directory.glob("*.request"):
+                    request = json.loads(item.read_bytes())
+                    receipt = json.loads(item.with_suffix(".checkpoint").read_bytes())
+                    sealed.append((request["sequence"], scan.digest(request), scan.digest(receipt)))
+                    records.append(dict(id=receipt["run"], status="completed", run_attempt=1,
+                                        display_title="paired-" + scan.digest(request)))
+                mock(patch.object(control, "SEALED_HISTORY", scan.digest(sorted(sealed))))
+                mock(patch.object(control, "FINAL_CHECKPOINT", max(sealed)[2]))
+                git.side_effect = lambda cmd, **kw: (
+                    changes if cmd[1] == "diff" else SHA if cmd[-1] == successor + "^1" else control.JAN1_MAIN)
+                preflight.return_value = 476519700
+                api.reset_mock()
+                listing = dict(total_count=27, workflow_runs=records)
+                api.return_value = listing
+
+                def send(size=1, enabled=True):
+                    control.dispatch(*retry_args, control.WORKFLOW_SHA256, old["day"], size, retry_plugin=enabled)
+
+                for size, enabled in ((1, False), (2, True)):
+                    with self.assertRaises(ValueError):
+                        send(size, enabled)
+                for key in ("SEALED_HISTORY", "FINAL_CHECKPOINT"):
+                    with patch.object(control, key, "0" * 64), self.assertRaises(ValueError):
+                        send()
+                api.assert_not_called()
+                with patch.object(control, "api", return_value=listing | dict(total_count=28)), self.assertRaises(ValueError):
+                    send()
+                retry = old | dict(main=successor, sequence=27, pins=[control.PLUGIN])
+                saved = directory / f"paired-{old['day']}-{scan.digest(retry)}.request"
+                cp = saved.with_suffix(".checkpoint")
+
+                def lost_response(url, payload=None):
+                    if payload is None:
+                        return listing
+                    self.assertEqual(json.loads(payload["inputs"]["batch"]), retry)
+                    raise TimeoutError
+
+                api.side_effect = lost_response
+                with self.assertRaises(TimeoutError):
+                    send()
+                self.assertEqual(saved.read_text(), scan.encode(retry))
+                with self.assertRaises(ValueError):
+                    send()
+                self.assertEqual(api.call_count, 3)
+                self.assertEqual(claim.read_text(), scan.digest(retry))
+                # Simulate another ledger copy with no retry and a stale run list.
+                saved.unlink()
+                with self.assertRaises(FileExistsError):
+                    send()
+                self.assertFalse(saved.exists())
+                saved.write_text(scan.encode(retry))
+                self.assertEqual(api.call_count, 5)
+                with patch.object(scan.dt, "datetime", wraps=scan.dt.datetime) as clock:
+                    clock.now.return_value = clock.fromisoformat("2027-01-01T14:00:00+00:00")
+                    complete = success(retry, 27)
+                for change in (dict(partial=True), dict(lines=[]), dict(lines=complete["lines"][:1]),
+                               dict(run=1), dict(lines=complete["lines"] * 2)):
+                    cp.write_text(scan.encode(complete | change))
+                    with self.assertRaises(ValueError):
+                        send()
+                cp.unlink()
+                run = dict(id=27, status="completed", conclusion="success", run_attempt=1,
+                           actor=ACTOR, triggering_actor=ACTOR, head_branch="main", head_sha=successor,
+                           display_title="paired-" + scan.digest(retry), workflow_id=476519700,
+                           path=scan.WORKFLOW, event="workflow_dispatch",
+                           run_started_at="2027-01-01T13:59:00Z", updated_at="2027-01-01T14:01:00Z")
+                responses = {
+                    control.FLOW + "/runs?per_page=100": dict(total_count=28, workflow_runs=records + [run]),
+                    control.API + "/actions/runs/27": run,
+                    control.API: REPO,
+                    control.API + "/commits/" + successor: COMMIT | dict(sha=successor),
+                }
+                check_git = git.side_effect
+                git.side_effect = lambda cmd, **kw: ("\n".join(complete["lines"]) if cmd[0] == "gh"
+                                                     else check_git(cmd, **kw))
+                with patch.object(control, "api", side_effect=responses.__getitem__):
+                    for change in (dict(conclusion="failure"), dict(run_attempt=2), dict(workflow_id=99)):
+                        with patch.dict(run, change), self.assertRaises(ValueError):
+                            control.collect(saved, 27)
+                        self.assertFalse(cp.exists())
+                    with patch.dict(run, conclusion="failure"), self.assertRaises(ValueError):
+                        send()
+                    control.collect(saved, 27)
+                    with self.assertRaises(ValueError):
+                        control.collect(saved, 27)
+                self.assertEqual(json.loads(cp.read_bytes()), complete)
+                self.assertEqual(control.remaining(*retry_args), [])
+                with self.assertRaises(ValueError):
+                    send()
+                self.assertEqual(api.call_count, 5)
 
     def test_untrusted_manifest_and_expired_cost_review(self):
         with tempfile.TemporaryDirectory() as tmp:
