@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import resource
 import select
+import signal
 import socket
 import subprocess
 import sys
@@ -14,7 +15,9 @@ from verification import source
 
 CHECKS = ("identity", "mapping", "capabilities", "environment", "network", "inputs", "scratch")
 STAGES = ("preflight", "traversal", "pq", "scopes")
-REASONS = ("missing", "access", "launch", "timeout", "exit", "signal", "empty",
+SIGNALS = {getattr(signal, "SIG" + name): "signal-" + name.lower()
+           for name in ("ABRT", "BUS", "FPE", "ILL", "KILL", "SEGV", "SYS", "TERM", "TRAP", "XCPU", "XFSZ")}
+REASONS = ("missing", "access", "launch", "timeout", "exit", "signal-other", *SIGNALS.values(), "empty",
            "malformed", "comparison", "io", "unexpected")
 PASSED = tuple(f"{key} pass" for key in CHECKS)
 SUCCESS = ("scoreboard pass", "constellation pass")
@@ -22,6 +25,11 @@ LABELS = set(PASSED + SUCCESS) | {f"{key} fail" for key in CHECKS} | {
     f"{index} {stage} {reason}" for index in ("scoreboard", "constellation")
     for stage in STAGES for reason in REASONS
 }
+
+
+LABELS.update(("output empty", "output partial", "output limit", "output unknown",
+               "scratch-space available", "scratch-space exhausted", "scratch-space unknown",
+               "children-rss below-2g", "children-rss at-least-2g", "children-rss unknown"))
 
 
 def report(label):
@@ -81,12 +89,37 @@ def reason(error, launching):
     if isinstance(error, subprocess.TimeoutExpired):
         return "timeout"
     if isinstance(error, subprocess.CalledProcessError):
-        return "signal" if error.returncode < 0 else "exit"
+        return SIGNALS.get(-error.returncode, "signal-other") if error.returncode < 0 else "exit"
     if isinstance(error, OSError):
         return "launch" if launching else "io"
     if isinstance(error, (json.JSONDecodeError, UnicodeError, IndexError, TypeError, KeyError)):
         return "malformed"
     return "comparison" if isinstance(error, ValueError) else "unexpected"
+
+
+def signal_context(output, root):
+    # Post-exit observations only. Linux reports the largest reaped child RSS
+    # in KiB, not virtual address consumption or the cause of termination.
+    try:
+        size = os.fstat(output.fileno()).st_size
+        state = "limit" if size >= 256 * 1024**2 else ("partial" if size else "empty")
+    except Exception:
+        state = "unknown"
+    report("output " + state)
+    try:
+        fs = os.statvfs(root)
+        state = "available" if fs.f_bavail and fs.f_favail else "exhausted"
+    except Exception:
+        state = "unknown"
+    report("scratch-space " + state)
+    try:
+        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        state = "unknown"
+        if sys.platform == "linux" and rss > 0:
+            state = "below-2g" if rss < 2 * 1024**2 else "at-least-2g"
+    except Exception:
+        state = "unknown"
+    report("children-rss " + state)
 
 
 def verify(binary, root, index, row):
@@ -97,7 +130,12 @@ def verify(binary, root, index, row):
         nonlocal stage, launching, failure
         stage = "traversal" if len(args) == 3 else ("pq" if index == "scoreboard" else "scopes")
         launching = True
-        run(args, stderr=subprocess.DEVNULL, **kwargs)
+        try:
+            run(args, stderr=subprocess.DEVNULL, **kwargs)
+        except Exception as error:
+            if reason(error, launching).startswith("signal-"):
+                signal_context(kwargs["stdout"], root)
+            raise
         launching = False
         if not os.fstat(kwargs["stdout"].fileno()).st_size:
             failure = "empty"

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -19,7 +20,7 @@ class FixtureDiagnostics(unittest.TestCase):
                 for outcome, expected in (
                         (FileNotFoundError("private"), "launch"),
                         (subprocess.CalledProcessError(127, "private"), "exit"),
-                        (subprocess.CalledProcessError(-9, "private"), "signal"),
+                        (subprocess.CalledProcessError(-9, "private"), "signal-kill"),
                         (subprocess.TimeoutExpired("private", 1), "timeout"),
                         (b"", "empty"), (b"private", "malformed"), (b"[]", "comparison")):
                     def invoke(args, **kwargs):
@@ -49,7 +50,50 @@ class FixtureDiagnostics(unittest.TestCase):
                             patch.object(probe.source, "verify_sources", verify), \
                             contextlib.redirect_stderr(err), self.assertRaises(Exception):
                         probe.verify(sys.executable, Path("."), index, {})
-                    self.assertEqual(err.getvalue(), f"INERT {index} {phase} {expected}\n")
+                    lines = err.getvalue().splitlines()
+                    self.assertEqual(lines[-1], f"INERT {index} {phase} {expected}")
+                    self.assertEqual(len(lines), 4 if expected == "signal-kill" else 1)
+                    self.assertNotIn("private", err.getvalue())
+
+    def test_wrapped_signal_context_and_receipt_rejection(self):
+        for number, category in ((probe.signal.SIGABRT, "abrt"), (probe.signal.SIGXFSZ, "xfsz"),
+                                 (probe.signal.SIGSEGV, "segv"), (999, "other")):
+            def invoke(binary, root, index, row):
+                with tempfile.TemporaryFile() as output:
+                    probe.source._run_extractor([binary, index, root], stdout=output)
+
+            def scan_one(*args):
+                probe.verify(sys.executable, Path("."), "scoreboard", {})
+
+            err, out = io.StringIO(), io.StringIO()
+            failure = subprocess.CalledProcessError(-number, "private", stderr=b"private")
+            with patch.object(probe.source, "verify_sources", invoke), \
+                    patch.object(subprocess, "run", side_effect=failure) as run, \
+                    patch.object(probe.os, "statvfs", side_effect=OSError("private")), \
+                    patch.object(probe.resource, "getrusage", side_effect=OSError("private")), \
+                    contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), self.assertRaises(RuntimeError):
+                scan.emit(fixture.REQUEST, scan_one)
+            self.assertEqual(out.getvalue(), "")
+            self.assertEqual(run.call_count, 1)
+            self.assertIs(run.call_args.kwargs["stderr"], subprocess.DEVNULL)
+            expected = ("output empty", "scratch-space unknown", "children-rss unknown",
+                        "scoreboard traversal signal-" + category)
+            self.assertEqual(err.getvalue(), "".join("INERT " + item + "\n" for item in expected))
+            prefix = "".join("INERT " + item + "\n" for item in probe.PASSED + ("scoreboard pass",))
+            self.assertEqual(fixture.labels((prefix + err.getvalue()).encode())[-4:], expected)
+
+    def test_signal_resource_buckets(self):
+        for size, free, rss, expected in (
+                (1, 1, 1, ("output partial", "scratch-space available", "children-rss below-2g")),
+                (256*1024**2, 0, 2*1024**2, ("output limit", "scratch-space exhausted", "children-rss at-least-2g"))):
+            err = io.StringIO()
+            with patch.object(sys, "platform", "linux"), \
+                    patch.object(probe.os, "fstat", return_value=SimpleNamespace(st_size=size)), \
+                    patch.object(probe.os, "statvfs", return_value=SimpleNamespace(f_bavail=free, f_favail=1)), \
+                    patch.object(probe.resource, "getrusage", return_value=SimpleNamespace(ru_maxrss=rss)), \
+                    contextlib.redirect_stderr(err):
+                probe.signal_context(SimpleNamespace(fileno=lambda: 1), Path("."))
+            self.assertEqual(fixture.labels(err.getvalue().encode()), expected)
 
     def test_redaction_and_preflight(self):
         raw = b"private\nINERT identity pass\nINERT mapping pass private\nSOLPQ1 private\n"
@@ -103,7 +147,6 @@ class FixtureDiagnostics(unittest.TestCase):
             self.assertNotIn("private", out.getvalue())
 
     def test_isolation_reports_only_boolean_labels(self):
-        from types import SimpleNamespace
         from unittest.mock import patch
         caps = ("CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb")
         direct = "65534 1001 1"
@@ -189,7 +232,6 @@ class FixtureDiagnostics(unittest.TestCase):
                 close.assert_called_once_with(9)
 
     def test_lock_must_be_exclusive_whole_file_and_process_owned(self):
-        from types import SimpleNamespace
         layout = fixture.struct.Struct("@hhqqi4x")
         exclusive = fixture.fcntl.F_WRLCK
         for kind, length, pid in ((exclusive, 0, 42), (exclusive, 1, 42),
