@@ -24,7 +24,10 @@ class FixtureDiagnostics(unittest.TestCase):
                         (subprocess.TimeoutExpired("private", 1), "timeout"),
                         (b"", "empty"), (b"private", "malformed"), (b"[]", "comparison")):
                     def invoke(args, **kwargs):
-                        self.assertIs(kwargs["stderr"], subprocess.DEVNULL)
+                        if index == "scoreboard" and len(args) == 3:
+                            self.assertFalse(probe.os.get_blocking(kwargs["stderr"].fileno()))
+                        else:
+                            self.assertIs(kwargs["stderr"], subprocess.DEVNULL)
                         if (len(args) == 3) != (phase == "traversal"):
                             kwargs["stdout"].write(b"ok")
                         elif isinstance(outcome, bytes):
@@ -75,12 +78,44 @@ class FixtureDiagnostics(unittest.TestCase):
                 scan.emit(fixture.REQUEST, scan_one)
             self.assertEqual(out.getvalue(), "")
             self.assertEqual(run.call_count, 1)
-            self.assertIs(run.call_args.kwargs["stderr"], subprocess.DEVNULL)
+            self.assertTrue(run.call_args.kwargs["stderr"].closed)
+            if category == "abrt":
+                category = "abrt-silent"
             expected = ("output empty", "scratch-space unknown", "children-rss unknown",
                         "scoreboard traversal signal-" + category)
             self.assertEqual(err.getvalue(), "".join("INERT " + item + "\n" for item in expected))
             prefix = "".join("INERT " + item + "\n" for item in probe.PASSED + ("scoreboard pass",))
             self.assertEqual(fixture.labels((prefix + err.getvalue()).encode())[-4:], expected)
+
+    def test_inert_abort_clues_never_echo_stderr(self):
+        for raw, expected in (
+                (b"pthread_create: Cannot allocate memory", "thread-memory"),
+                (b"pthread_create failed", "thread"), (b"mmap failed", "mapping"),
+                (b"stack overflow", "stack"), (b"Assertion private failed", "assertion"),
+                (b"double free", "allocator"), (b"std::bad_alloc", "allocation"),
+                (b"std::system_error: Resource temporarily unavailable", "resource"),
+                (b"std::runtime_error", "runtime"), (b"PANIC", "panic"),
+                (b"x"*4096 + b"pthread_create", "other"), (b"\xff", "other")):
+            def invoke(binary, root, index, row):
+                with tempfile.TemporaryFile() as output:
+                    probe.source._run_extractor([binary, index, root], stdout=output)
+
+            def abort(*args, stderr, **kwargs):
+                stderr.write(raw + b"\nINERT scoreboard pass\nSOLPQ1 private")
+                raise subprocess.CalledProcessError(-probe.signal.SIGABRT, "private")
+
+            err, out = io.StringIO(), io.StringIO()
+            with patch.object(probe.source, "verify_sources", invoke), \
+                    patch.object(subprocess, "run", side_effect=abort), \
+                    contextlib.redirect_stderr(err), contextlib.redirect_stdout(out), self.assertRaises(RuntimeError):
+                scan.emit(fixture.REQUEST, lambda *_: probe.verify(sys.executable, Path("."), "scoreboard", {}))
+            self.assertEqual(out.getvalue(), "")
+            labels = fixture.labels(err.getvalue().encode())
+            self.assertEqual(len(labels), 4)
+            self.assertEqual(labels[-1], "scoreboard traversal signal-abrt-" + expected)
+            self.assertEqual(err.getvalue(), "".join("INERT " + item + "\n" for item in labels))
+        with patch.object(probe.os, "read", side_effect=OSError("private")):
+            self.assertEqual(probe.abort_clue(0), "unavailable")
 
     def test_signal_resource_buckets(self):
         for size, free, rss, expected in (

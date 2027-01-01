@@ -1,4 +1,5 @@
 """Fixed diagnostics for the inert fixture only. Never imported by production."""
+import contextlib
 import fcntl
 import json
 import os
@@ -30,6 +31,60 @@ LABELS = set(PASSED + SUCCESS) | {f"{key} fail" for key in CHECKS} | {
 LABELS.update(("output empty", "output partial", "output limit", "output unknown",
                "scratch-space available", "scratch-space exhausted", "scratch-space unknown",
                "children-rss below-2g", "children-rss at-least-2g", "children-rss unknown"))
+
+
+# Only the first trusted, inert traversal. These describe stderr clues,
+# never a diagnosis inferred from the signal or resident memory alone.
+ABORT_CLUES = (
+    ("thread-memory", (b"pthread_create", b"cannot allocate memory")),
+    ("thread", (b"pthread_create",)),
+    ("thread", (b"failed to create thread",)),
+    ("thread", (b"thread constructor failed",)),
+    ("mapping", (b"mmap",)),
+    ("mapping", (b"failed to reserve",)),
+    ("mapping", (b"address space",)),
+    ("stack", (b"stack overflow",)),
+    ("assertion", (b"assertion", b"failed")),
+    ("assertion", (b"assertion violation",)),
+    ("allocator", (b"double free",)),
+    ("allocator", (b"corrupted size",)),
+    ("allocation", (b"bad_alloc",)),
+    ("allocation", (b"out of memory",)),
+    ("allocation", (b"cannot allocate memory",)),
+    ("resource", (b"resource temporarily unavailable",)),
+    ("runtime", (b"std::",)),
+    ("runtime", (b"lean runtime",)),
+    ("panic", (b"panic",)),
+)
+LABELS.update("scoreboard traversal signal-abrt-" + key for key in
+              ("silent", "other", "unavailable", *(key for key, _ in ABORT_CLUES)))
+
+
+def abort_clue(fd):
+    try:
+        prefix = os.read(fd, 4096).lower()
+    except OSError:
+        return "unavailable"
+    if not prefix:
+        return "silent"
+    return next((key for key, tokens in ABORT_CLUES if all(t in prefix for t in tokens)), "other")
+
+
+@contextlib.contextmanager
+def diagnostic_pipe(enabled):
+    if not enabled:
+        yield None, subprocess.DEVNULL
+        return
+    # Neither a verbose child nor an inherited writer can block the test.
+    # No disk file, raw log, or subprocess exception payload.
+    reader, writer = os.pipe()
+    try:
+        with os.fdopen(writer, "wb", buffering=0) as stream:
+            os.set_blocking(reader, False)
+            os.set_blocking(writer, False)
+            yield reader, stream
+    finally:
+        os.close(reader)
 
 
 def report(label):
@@ -130,12 +185,17 @@ def verify(binary, root, index, row):
         nonlocal stage, launching, failure
         stage = "traversal" if len(args) == 3 else ("pq" if index == "scoreboard" else "scopes")
         launching = True
-        try:
-            run(args, stderr=subprocess.DEVNULL, **kwargs)
-        except Exception as error:
-            if reason(error, launching).startswith("signal-"):
-                signal_context(kwargs["stdout"], root)
-            raise
+        with diagnostic_pipe(index == "scoreboard" and stage == "traversal") as (reader, writer):
+            try:
+                run(args, stderr=writer, **kwargs)
+            except Exception as error:
+                category = reason(error, launching)
+                if category.startswith("signal-"):
+                    signal_context(kwargs["stdout"], root)
+                if reader is not None and category == "signal-abrt":
+                    writer.close()
+                    failure = category + "-" + abort_clue(reader)
+                raise
         launching = False
         if not os.fstat(kwargs["stdout"].fileno()).st_size:
             failure = "empty"
