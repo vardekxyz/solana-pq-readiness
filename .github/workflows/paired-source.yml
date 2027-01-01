@@ -35,7 +35,7 @@ jobs:
       github.sha == inputs.main &&
       github.actor == '0xNyk' && github.actor_id == '93952610' &&
       github.triggering_actor == '0xNyk' && github.event.sender.id == 93952610
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:
       - name: Require public signed main and both owner identities

@@ -106,7 +106,7 @@ def work(unit, log, outcome):
     ]
     data = {
         "ran": accounted,
-        "skipped": len(result.skipped),
+        "skipped": [test.id() for test, _ in result.skipped],
         "expected_failures": len(result.expectedFailures),
         "problems": [
             (kind, test.id(), trace)
@@ -165,7 +165,13 @@ def run(units, workers, timeout, folder):
                     if process.exitcode == 0 and outcome.exists():
                         data = pickle.loads(outcome.read_bytes())
                         ran += data["ran"]
-                        skipped += data["skipped"]
+                        skipped += len(data["skipped"])
+                        for test_id in data["skipped"]:
+                            # Only known test labels, never raw skip reasons or tool output.
+                            print("Skipped:", {
+                                "test_packaging.PackagingTests.test_wheel_archive_contains_only_expected_files": "offline wheel",
+                                "test_runtime.ParserScoreTests.test_libraries_probe_distinguishes_read_only_from_cannot_read": "Node library probe",
+                            }.get(test_id, "other"))
                         expected_failures += data["expected_failures"]
                         found = data["problems"]
                     else:
@@ -190,6 +196,8 @@ def main():
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--timeout", type=float, default=300, help="seconds allowed for one unit")
     parser.add_argument("-v", "--verbose", action="store_true", help="list the id of every test that ran")
+    parser.add_argument("--paired-sandbox", action="store_true",
+                        help="also exercise the production sandbox on a disposable Ubuntu runner")
     args = parser.parse_args()
     if args.workers < 1 or args.timeout <= 0:
         parser.error("--workers and --timeout must be positive")
@@ -243,6 +251,11 @@ def run_all(args, started):
     detail = ", ".join(f"{kind.lower()}={count}" for kind, count in counts.items())
     failed = bool(problems) or expected != actual
     print(("FAILED" if failed else "OK") + (f" ({detail})" if detail else ""))
+    if args.paired_sandbox:
+        from tests.paired_sandbox import check
+
+        check(extractor())
+        print("Offline paired sandbox integration passed")
     return int(failed)
 
 
