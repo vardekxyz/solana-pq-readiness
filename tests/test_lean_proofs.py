@@ -618,7 +618,9 @@ def _run_planted_batch(name, text, commands, has_private, indexed_cases):
         path = Path(tmp) / f"Batch_{name}.lean"
         path.write_text("".join(parts))
         result = subprocess.run(
-            [*_lean_command(), "--json", "-DwarningAsError=false", str(path)],
+            # A single mutation can break several examples. Lean's default error limit
+            # truncates later cases and forces the entire batch to run again.
+            [*_lean_command(), "--json", "-DmaxErrors=10000", "-DwarningAsError=false", str(path)],
             env=modules.env,
             capture_output=True,
             text=True,

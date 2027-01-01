@@ -87,10 +87,6 @@ jobs:
           cache-dependency-path: |
             compat/apps/package-lock.json
             compat/js/package-lock.json
-      - name: Select Rust for locked Agave dependencies
-        run: |
-          rustup toolchain install 1.100.1 --profile minimal --no-self-update
-          echo "RUSTUP_TOOLCHAIN=1.100.1" >> "$GITHUB_ENV"
       - name: Reproduce the payment evidence from clean installs
         run: |
           set -euo pipefail
@@ -101,7 +97,11 @@ jobs:
           apps_pid=$!
           npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund >"$js_log" 2>&1 &
           js_pid=$!
-          cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml >"$edgenet_log" 2>&1 &
+          # Only Cargo needs Rust. Install the pinned toolchain while npm installs both readers.
+          (
+            rustup toolchain install 1.100.1 --profile minimal --no-self-update &&
+              RUSTUP_TOOLCHAIN=1.100.1 cargo build --quiet --locked --manifest-path compat/edgenet/Cargo.toml
+          ) >"$edgenet_log" 2>&1 &
           edgenet_pid=$!
           cleanup() {
             kill "$apps_pid" "$js_pid" "$edgenet_pid" 2>/dev/null || true
@@ -114,6 +114,8 @@ jobs:
           cat "$apps_log" "$js_log" "$edgenet_log"
           if [ "$status" -ne 0 ]; then exit "$status"; fi
           trap - EXIT
+          export RUSTUP_TOOLCHAIN=1.100.1
+          echo "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN" >> "$GITHUB_ENV"
           node compat/apps/payment.mjs
       - name: Verify the pinned fee calculation and saved quotes without live RPC
         run: |
@@ -154,7 +156,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: compat/js/package-lock.json
       - name: Check public browser fixtures
         run: |
           set -euo pipefail
