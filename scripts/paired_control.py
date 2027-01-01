@@ -18,6 +18,11 @@ JAN1_MANIFEST = "80a67c4fe7ac28e7cd5aa51b6d5a877c268ff7a9d419920cf6855ee6500b164
 EMPTY_REQUEST = "4e11686a0935e3f022f5983db36ee9d1f80a2f8fdccc84bb1076899736a4eb9f"
 EMPTY_RUN = 53116177400
 QUALIFIED_MAIN = "8005e79f7bbb908c49348cc27dd9d30d37e285de"
+JAN1_MAIN = "b542cf4f29716ffdb4e830f52ba62fb00991e13d"
+JAN1_HISTORY = "77ee4a70f67ab986a1b41fe53ccb14fcc3a6f8d669328d95821fb5adfbc0e609"
+PLUGIN = ["jup-ag/plugin", "fa6f76813817f031af61c60319f43695a9d7abcc"]
+PLUGIN_REQUEST = "2a45175c1afe192c6c6f6c7b96de5db28226b8131b340ac99b813f4a7f628d93"
+PLUGIN_CHECKPOINT = "146c332a2c91a8b41aaaf9f7998738b9cb1f78f3956a4b803114e6b37ce806a5"
 API = "repos/" + REPO
 FLOW = API + "/actions/workflows/" + Path(WORKFLOW).name
 
@@ -156,6 +161,16 @@ def projection(row):
     return result
 
 
+def verify_transition(sha, history):
+    # Bind every byte of sequences 0..12, including the attempt-one checkpoint
+    # authenticated by collect. Permit only the direct controller-only successor.
+    require(digest(history) == JAN1_HISTORY)
+    require(subprocess.check_output(["git", "rev-parse", sha + "^1"], text=True).strip() == JAN1_MAIN)
+    changed = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-only", JAN1_MAIN, sha], text=True)
+    require(set(changed.splitlines()) == {"scripts/paired_control.py", "tests/test_paired_source.py"})
+
+
 def remaining(directory, day, sha, manifest_digest, recovered=None):
     todo = pending(directory, day, manifest_digest)
     seen = set()
@@ -170,9 +185,13 @@ def remaining(directory, day, sha, manifest_digest, recovered=None):
         subprocess.run(["git", "merge-base", "--is-ancestor", QUALIFIED_MAIN, sha], check=True)
         require(set(directory.glob(f"paired-{day}-*.checkpoint")) ==
                 {path.with_suffix(".checkpoint") for path in paths})
+    history = []
+    entries = []
     for path in paths:
         raw = path.read_bytes()
         req = batch(json.loads(raw))
+        entries.append((req["sequence"], path, raw, req))
+    for sequence, path, raw, req in sorted(entries):
         require(req["day"] == day and path.name == f"paired-{day}-{digest(req)}.request")
         require(req["sequence"] not in seen)
         seen.add(req["sequence"])
@@ -183,9 +202,20 @@ def remaining(directory, day, sha, manifest_digest, recovered=None):
             run = result["run"]
             require(type(run) is int and run > 0 and run not in runs)
             runs.add(run)
+            require(raw == encode(req).encode() and checkpoint == encode(result).encode())
+            if sequence <= 12:
+                history.append((sequence, digest(req), digest(result)))
+            else:
+                require(todo[:1] == [PLUGIN] and req["pins"] == todo[1:1 + len(req["pins"])])
         if path == historical:
             require(manifest_digest == JAN1_MANIFEST and raw == encode(req).encode())
             require(checkpoint == encode(dict(run=EMPTY_RUN, partial=True, lines=[])).encode())
+        elif manifest_digest == JAN1_MANIFEST and sequence <= 12:
+            require(req["main"] == JAN1_MAIN and run != EMPTY_RUN)
+            if sequence == 12:
+                require(digest(req) == PLUGIN_REQUEST and digest(result) == PLUGIN_CHECKPOINT
+                        and run == 53135179645 and result["partial"] is True
+                        and len(result["lines"]) == 7 and req["pins"][7:] == [PLUGIN])
         else:
             require(req["main"] == sha and result.get("run") != EMPTY_RUN)
         require(type(result["partial"]) is bool)
@@ -195,6 +225,9 @@ def remaining(directory, day, sha, manifest_digest, recovered=None):
             if recovered is not None:
                 recovered.append(projection(row))
     require(seen == set(range(len(seen))))
+    if manifest_digest == JAN1_MANIFEST:
+        verify_transition(sha, history)
+        require(len(history) == 13 and todo[:1] == [PLUGIN])
     return todo
 
 
@@ -229,6 +262,10 @@ def dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, siz
 def _dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size):
     require(1 <= size <= LIMIT)
     todo = remaining(directory, day, sha, manifest_digest)
+    if manifest_digest == JAN1_MANIFEST:
+        # Keep the unresolved pin in plan and reconcile, even at exhaustion.
+        require(todo[:1] == [PLUGIN] and len(todo) > 1)
+        todo = todo[1:]
     sequence = len(list(directory.glob(f"paired-{day}-*.request")))
     req = batch(dict(day=day, main=sha, sequence=sequence, pins=todo[:size]))
     key = digest(req)
