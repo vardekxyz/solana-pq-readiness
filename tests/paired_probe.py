@@ -3,6 +3,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import resource
 import select
 import socket
@@ -33,7 +34,12 @@ def isolation(root, uid, gid, net):
     proc = Path("/proc/self")
 
     def mapping(kind, owner):
-        return owner > 0 and (proc / kind).read_text().split() == ["65534", str(owner), "1"]
+        # A self map names the immediate parent, which may itself be
+        # namespaced. Only the bound runner can check the outer endpoint.
+        # Require one complete extent and exclude the reserved (uid_t)-1.
+        row = re.fullmatch(r"[ \t]*65534[ \t]+(0|[1-9][0-9]{0,9})[ \t]+1[ \t]*\n?",
+                           (proc / kind).read_text())
+        return owner > 0 and row is not None and int(row[1]) < 2**32 - 1
 
     def capabilities():
         fields = dict(line.split(":", 1) for line in (proc / "status").read_text().splitlines() if ":" in line)

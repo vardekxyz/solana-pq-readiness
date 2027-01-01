@@ -106,11 +106,23 @@ class FixtureDiagnostics(unittest.TestCase):
         from types import SimpleNamespace
         from unittest.mock import patch
         caps = ("CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb")
-        for bad in (None, *probe.CHECKS):
+        direct = "65534 1001 1"
+        nested = "     65534          0          1\n"
+        cases = [(bad, direct, direct, True) for bad in (None, *probe.CHECKS) if bad != "mapping"]
+        cases.extend([(None, nested, nested, True), (None, nested, nested, False),
+                      (None, "65534 123 1", "65534 456 1", True)])
+        for invalid in ("", "65534 0 2", "0 0 1", "65534 -1 1", "65534 4294967295 1",
+                        "65534 4294967296 1", "65534 private 1", "65534 1\n1", nested + direct,
+                        "65534 01 1", "65534 1 1 extra", PermissionError("private")):
+            cases.extend([("mapping", invalid, nested, True), ("mapping", nested, invalid, True)])
+        for bad, user, group, verified in cases:
             def proc_text(path):
                 if path.name == "status":
                     return "\n".join(f"{key}: {int(bad == 'capabilities')}" for key in caps)
-                return "65534 1001 1" if bad != "mapping" else "0 0 65536"
+                row = {"uid_map": user, "gid_map": group}[path.name]
+                if isinstance(row, Exception):
+                    raise row
+                return row
 
             def limits(kind):
                 return ((3 * 1024**3 if kind == probe.resource.RLIMIT_AS else 256 * 1024**2),) * 2
@@ -130,8 +142,24 @@ class FixtureDiagnostics(unittest.TestCase):
                 stack.enter_context(patch.object(probe.resource, "getrlimit", limits))
                 stack.enter_context(patch.object(Path, "read_text", proc_text))
                 stack.enter_context(patch.object(Path, "stat", return_value=SimpleNamespace(st_ino=2)))
-                with contextlib.redirect_stderr(err), self.assertRaises(ValueError) if bad else contextlib.nullcontext():
-                    probe.isolation(Path("/tmp/fixture"), 1001, 1001, 2 if bad == "network" else 1)
+                selected = stack.enter_context(patch.object(scan, "select"))
+                stack.enter_context(patch.object(scan, "verify_sources"))
+                stack.enter_context(patch.object(probe, "runner_verified", return_value=verified))
+
+                def parse():
+                    scan.select(None, Path("/tmp/fixture"), None, None)
+
+                stack.enter_context(patch.object(scan, "parse", parse))
+                out = io.StringIO()
+                with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+                    if bad or not verified:
+                        with self.assertRaises(ValueError):
+                            scan.emit(fixture.REQUEST, lambda *_: probe.start(1001, 1001, 2 if bad == "network" else 1))
+                        selected.assert_not_called()
+                        self.assertEqual(out.getvalue(), "")
+                    else:
+                        probe.start(1001, 1001, 1)
+                        selected.assert_called_once()
             self.assertEqual(err.getvalue(), "".join(
                 f"INERT {key} {'fail' if key == bad else 'pass'}\n" for key in probe.CHECKS))
 
