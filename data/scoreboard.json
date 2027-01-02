@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T22:56:09Z",
-  "audit_date": "Dec 31, 2026",
+  "generated_at": "2027-01-02T08:50:11Z",
+  "audit_date": "Jan 2, 2027",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 267,
   "avg_score": 28.8,
@@ -19081,7 +19081,8 @@
         "files": 81,
         "manifests": 1,
         "sha256": "ae19f46f20a7a7467055a35cac84a1ffcd17f73c660141ac690f705868def741"
-      }
+      },
+      "source_note": "GitHub returned 404 during this scan. This result uses the last verified commit, 0ecfe21e."
     },
     {
       "name": "Nozomi SDK",
@@ -33365,6 +33366,586 @@
       "source_only": true
     }
   ],
+  "scan_coverage": {
+    "heads_checked_at": "2027-01-02T08:06:37Z",
+    "indexed": 267,
+    "scanned": 262,
+    "current": 187,
+    "fresh_scores_matching": 222,
+    "fresh_scores_unpublished": 40,
+    "unavailable": [
+      {
+        "repo": "BackdoorKing/vernam",
+        "recorded_sha": "0ecfe21e340c81259503c25edb7948659fcf8331"
+      },
+      {
+        "repo": "MeteoraAg/damm-v2",
+        "recorded_sha": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce"
+      },
+      {
+        "repo": "MeteoraAg/dynamic-bonding-curve",
+        "recorded_sha": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127"
+      },
+      {
+        "repo": "MeteoraAg/dynamic-fee-sharing",
+        "recorded_sha": "94880e2f2c70f8bb5d74202453254deb30a027a0"
+      },
+      {
+        "repo": "switchboard-xyz/solana-sdk",
+        "recorded_sha": "2121341f9b4ac6afb2be9132a1db7a04d440fa22"
+      }
+    ],
+    "retained": [
+      {
+        "repo": "allbridge-io/allbridge-core-js-sdk",
+        "recorded_sha": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+        "observed_sha": "8421f77ea17d50a86a1e32538f99961027318ff0",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anagrambuild/swig-wallet",
+        "recorded_sha": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+        "observed_sha": "0844503f0ac20de3658892898dc44c6f2c58309b",
+        "held": [
+          "crypto_assumptions: PARTIAL to PASS"
+        ],
+        "score_difference": "checks and notes"
+      },
+      {
+        "repo": "anza-xyz/agave",
+        "recorded_sha": "3e2d2a39374b71f33cffdc3f4217edda50b5e43a",
+        "observed_sha": "0f568ef64a58948f12aef49fb41aef7c06ed3747",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anza-xyz/kit-plugins",
+        "recorded_sha": "2a165a9a043b27c9cc3c9b72676332959c9f1d91",
+        "observed_sha": "3c02145bc780dd83828aba78541a5d3c5ebb37ae",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anza-xyz/solana-sdk",
+        "recorded_sha": "938fca9e49cd56f0ae3db2344f6d6ec2cf180953",
+        "observed_sha": "e45c2415bc15076e2db390e0aedf7c5bc764b3a7",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "BitGo/BitGoJS",
+        "recorded_sha": "8068cd48a1755adb663e0455a494ddde4db90e6f",
+        "observed_sha": "c128fb749d33e37a37ec3b213f4d8c68ac6a4611",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "blueshift-gg/vector",
+        "recorded_sha": "07d7ca379268e9fad099725ae10c0f5ec957e1af",
+        "observed_sha": "cff2dafd3b62e667faf0a6778f31b81dee22d11d",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "bmresearch/Solnet",
+        "recorded_sha": "545c32b4169cc24226dd87157db887cf9e2a6e05",
+        "observed_sha": "58f1d36bf827c4015a0b7d8cbff27083f277765c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Bonasa-Tech/manifest",
+        "recorded_sha": "34913b80ff62efd944a94400d6a72797f9f78490",
+        "observed_sha": "04f51b493f6e631654dcbabc1c6542057d0bf511",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "codama-idl/codama",
+        "recorded_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+        "observed_sha": "2a0112f290404edc9474528bf2463a37e8719c54",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "Crossmint/crossmint-sdk",
+        "recorded_sha": "849a215ab0f50ab4d59d35eba9c4e91a67046212",
+        "observed_sha": "096bcfbf916db770b395af15ec75bf7aa3505fed",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "firedancer-io/firedancer",
+        "recorded_sha": "8b3a8384f375291d96c1fa622a8937c53529615f",
+        "observed_sha": "05fd458f4a2e008ea0db68ee166873300191f150",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "gemwalletcom/wallet",
+        "recorded_sha": "fab7f3f8083c037683be8a1cdb0ea3c381ec05c2",
+        "observed_sha": "df341dca752d95326caf3919d9172d3253e0634b",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "gmsol-labs/gmx-solana",
+        "recorded_sha": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4",
+        "observed_sha": "7745fb430cfbd73551f1b0eea804fc4716496a00",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "helius-labs/helius-rust-sdk",
+        "recorded_sha": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+        "observed_sha": "f42944736c2e58089c4df5a26939124cbd085882",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "helius-labs/helius-sdk",
+        "recorded_sha": "4163583530e913ed39f9063823bf50978cce12a2",
+        "observed_sha": "8c38c0db1a2731f4be820a29a7ab6d536673cfc3",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "jito-foundation/firebam",
+        "recorded_sha": "feb3952428db2e2580bccf269ccf2c79612e0000",
+        "observed_sha": "a4920982c340dcdbab6c4787ce4941f5d6963e23",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "jito-foundation/jito-solana",
+        "recorded_sha": "6dae515f3fac2479ed4c222936c4099ef33c11a6",
+        "observed_sha": "9ff407805f6a1e123404796fceaf02b2b3b1fb96",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "jito-foundation/jito-tip-router",
+        "recorded_sha": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1",
+        "observed_sha": "d1180173539e343f14f1730095f3f4fd14659bc8",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "jito-foundation/stakenet",
+        "recorded_sha": "cad5228658cd5530a6039c5b3534175613ecb7a8",
+        "observed_sha": "b583c749f047f88bfcca99df1d9fce3706888f39",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "Kamino-Finance/klend",
+        "recorded_sha": "412225a7feb01dde9eca7bb282279b21228ae595",
+        "observed_sha": "40b3f6e9b8903b3a400fcf7ee076365950dc052d",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "Kamino-Finance/kvault",
+        "recorded_sha": "59d29856a6e0182a116f1733518ce9f47e84b787",
+        "observed_sha": "5a2da412b1d79bf2e6171cdcbe657966699cc6b2",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "Kamino-Finance/scope",
+        "recorded_sha": "eff5d61b35f21246c02c263087c57f80238f52e7",
+        "observed_sha": "2f7426148c8ba8c439a3e4d14be9924bc91291fb",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "lamports-dev/richat",
+        "recorded_sha": "45e8df4c674d14c7e81c17a30740e31271ee31a7",
+        "observed_sha": "9c1f144c4aa83e1dd07d4fecbb7910f24b55027c",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "lifinance/sdk",
+        "recorded_sha": "5c3823be2ad349f27dc52d501e05dab63f835a2f",
+        "observed_sha": "5535e9576da3a1ae2748a3b3ee83b73a459df3b6",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "magicblock-labs/magicblock-validator",
+        "recorded_sha": "cde1a80e99d300dd06f869332312f35864ecd5bb",
+        "observed_sha": "a6644464deb77edc7fbef9263ef5703e59823566",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "metaplex-foundation/cli",
+        "recorded_sha": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
+        "observed_sha": "e2b48d064346411474ade6b8f6e7f9fe7297a22c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/damm-v1-sdk",
+        "recorded_sha": "5386170f55d32deed0b4a128a36fd6a34d339610",
+        "observed_sha": "c4ec8ff5f122dc21d66a91800fd71bf40c8a62d5",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/damm-v2-sdk",
+        "recorded_sha": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+        "observed_sha": "b539df6240f857d9bbbdc52e6126bb9d8ac2b20c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dlmm-pro-sdk",
+        "recorded_sha": "75625229d07d54552370a7786cf7faa8cf794ae0",
+        "observed_sha": "4b8a8afc9431cba461ca136c059590e7774cd999",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dlmm-sdk",
+        "recorded_sha": "60a7606d20dce8235679512a974482cef71836df",
+        "observed_sha": "2f7ccf3c7f59cccfabd78600d2a195002199ade2",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dynamic-bonding-curve-sdk",
+        "recorded_sha": "3d6bdafa6a943058987dc2a218010cc4a45eb764",
+        "observed_sha": "b232f03aaa28f3bc2f14ca7e6ced288d7b78083c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/meteora-invent",
+        "recorded_sha": "bdc994c3f9e91253a419fd27e6d9f95d77aaba7c",
+        "observed_sha": "27efa1d6b3a55b372dbbfccd9dd401ee116e4ae4",
+        "held": [
+          "off_curve: PARTIAL to PASS",
+          "wire_limit: FAIL to PASS",
+          "txv2_config: FAIL to PASS",
+          "sdk_readiness: FAIL to PASS"
+        ],
+        "score_difference": "checks and notes"
+      },
+      {
+        "repo": "MeteoraAg/zap-sdk",
+        "recorded_sha": "6aca10bd114d58b60c786f0573d448a7520870be",
+        "observed_sha": "18e55851f0b1f5537279ba25d181f7f3e41c7df0",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Nagesy7/qubitstead-policy-vault",
+        "recorded_sha": "6f167bb24d66f65194bad33eedbf121325286318",
+        "observed_sha": "9e3ba85f66bb4c8b48ac75dd9bd694e574ca403e",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "okx/js-wallet-sdk",
+        "recorded_sha": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+        "observed_sha": "f2a71c606a2fda34b5e37b3ef96b0082cb90e6f7",
+        "held": [
+          "wire_limit: PASS to FAIL"
+        ],
+        "score_difference": "checks"
+      },
+      {
+        "repo": "OneKeyHQ/app-monorepo",
+        "recorded_sha": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+        "observed_sha": "51c79d408f02e27b30de558d424b4725a352166f",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "OneKeyHQ/hardware-js-sdk",
+        "recorded_sha": "00259aa6d4048950f08afb82deccdeb5d97a2ce4",
+        "observed_sha": "f4cc3bc990ba1b97d783a570f6e41c61b8291991",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "OpenZeppelin/openzeppelin-relayer",
+        "recorded_sha": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227",
+        "observed_sha": "44e2cb883af4f9f5b41d3693099960b64a86cc07",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "Overclock-Validator/mithril",
+        "recorded_sha": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
+        "observed_sha": "9f8ab3629146d1a77b89ac10fcf5f1e03eb7b187",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "pq402/pq402",
+        "recorded_sha": "cd29f2a48d3e2b154649ae6165d8ea50ab8b80d8",
+        "observed_sha": "2f0eca3694715d1aff5a17c4daedb4bd7bbf7306",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "pyth-network/pyth-crosschain",
+        "recorded_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+        "observed_sha": "22d153271b63d1fd78a5d25ed8f29487ec7bc62b",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "qavvi/qavvi-agent-kit",
+        "recorded_sha": "aefca47ae8fa62b3e8ceb31ad187508f118036a2",
+        "observed_sha": "f130ac8432a7520a4eae91bc36b8996121132fbd",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "raydium-io/raydium-clmm",
+        "recorded_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+        "observed_sha": "7eb1844e23285189be168f7735ef558fba802c36",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "raydium-io/raydium-cp-swap",
+        "recorded_sha": "3d69122790e97cd6aff24e8ba95940793773f58c",
+        "observed_sha": "4de13496fb3d80a69265cc9765f497f13a877908",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "regolith-labs/ore",
+        "recorded_sha": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+        "observed_sha": "bb6cad010572a99b411322a43b2a75c614d2339a",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "rpcpool/yellowstone-fumarole",
+        "recorded_sha": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+        "observed_sha": "32922b6399b23622c11a35beffd78e5ec1e6c8ff",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "rpcpool/yellowstone-grpc",
+        "recorded_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+        "observed_sha": "0f02e7f4209697180a9d8715d44033a419a56777",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "smartcontractkit/chainlink-ccip",
+        "recorded_sha": "5b75fb3f62887408ce1be3be35e2b6592e526405",
+        "observed_sha": "6a57984c7c7cac7bf60613074f9b0d245e1ebb1f",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "smartcontractkit/chainlink-solana",
+        "recorded_sha": "2b8b24ffb4a3fce4f890a8280558368283e30d23",
+        "observed_sha": "8030b77754740b37153edfe3553db5105bb6ce39",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-foundation/explorer",
+        "recorded_sha": "0d432e58de5577db553bf7ca2d4eb4dc53797abf",
+        "observed_sha": "71a512765f2c38bcfa2a780f9693ad7f99aa253d",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-foundation/solana-attestation-service",
+        "recorded_sha": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489",
+        "observed_sha": "8b900148b5ddf53ae197e6373648b28304b2c6fd",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-foundation/solana-developer-platform",
+        "recorded_sha": "74c89163b702f8fb5b39dada40713a7c04d9ed23",
+        "observed_sha": "e171dfef7aa47f9058f41c0843e08425abc5f6b9",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-foundation/solana-go",
+        "recorded_sha": "a289c7b6c6ab0c9a88a9dc521f620b9af4f1d3f4",
+        "observed_sha": "90ddfeda1c5f2d8cc188f43e47aa984646e04963",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-playground/solana-playground",
+        "recorded_sha": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+        "observed_sha": "f0ce372784f2dd98c1a425ed549bee73c0f8578a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/address-lookup-table",
+        "recorded_sha": "5ce921dc33031948b8faa6df19440c9022e8b662",
+        "observed_sha": "766face00c95afc60059dd45586be7df6fcec65e",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/memo",
+        "recorded_sha": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2",
+        "observed_sha": "dfc43635b54b1ef3fc498032615e6f7859d7c38b",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/program-metadata",
+        "recorded_sha": "e08d477014f897e3a3cbdabfb01ea26e86260262",
+        "observed_sha": "5f31bef4c38db64ddeef820544ea872b570e6599",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/record",
+        "recorded_sha": "c1b4c3f64a71f06cf718695649ff8de671d0fa72",
+        "observed_sha": "5d39c83ae0dbe94382340114a338560fe52f37cf",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/single-pool",
+        "recorded_sha": "39576cdc008f9f24216b306447a3c954a18c6ef8",
+        "observed_sha": "f2f03f8bb672099d647756d314f2fc72c2dd7b03",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/stake",
+        "recorded_sha": "7e6eeb5645a104a6dcb87aded81851d1c983297c",
+        "observed_sha": "c8b877801c25c252082318f73ebc946f2beabe2a",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/stake-pool",
+        "recorded_sha": "98889d02bcc3c59e5184fe6ec2586261f6ac109a",
+        "observed_sha": "0a4f8348f3864cf49247371c64eb6c68daba4ed4",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/token-group",
+        "recorded_sha": "389c0dcf44a5b0720788eb29d07fc73092726c3c",
+        "observed_sha": "b529dcf6065c7a875d93e84813ca8f086b935d70",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/token-metadata",
+        "recorded_sha": "a8f510a4bdf2936da89fe561730466c7302b6af9",
+        "observed_sha": "51c92f83a2dc811feaddf30b8629c1d21b24c953",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/token-wrap",
+        "recorded_sha": "6f5da9e873664ff76cc158a9f65f1cd1d13404cd",
+        "observed_sha": "732b5c404b24ad35ec3204bda221d7a7e9b0b873",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/transfer-hook",
+        "recorded_sha": "31aedef13c78aa4343de8aeea15e76f2e9783943",
+        "observed_sha": "4100239ddbb3b78218a26128af17935281341787",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-program/zk-elgamal-proof",
+        "recorded_sha": "eac70cf565329e608b3d4b94458417434c0bfef7",
+        "observed_sha": "e4167c3e5c35d35f1f6c5094c6a1af8fbb5fc4d9",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "solana-rpc/shipstern",
+        "recorded_sha": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+        "observed_sha": "6822ba74a92ef3f841359d1d2caaa7362f2f0293",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-rpc/superbank",
+        "recorded_sha": "a7bfbdde98a1a16103b6586986fb2ce389d40981",
+        "observed_sha": "0a74e7d55c24798f21e661bbf1b43643098845c0",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "streamflow-finance/js-sdk",
+        "recorded_sha": "8295ae33629248d650805f695f4b4d068af4feed",
+        "observed_sha": "1e0f02808308c16d98b55970d74aa9899d98cfcb",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "subsquid/squid-sdk",
+        "recorded_sha": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf",
+        "observed_sha": "3dafc6c550098b167f8c31f6dbfb14132f653d13",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "tkhq/sdk",
+        "recorded_sha": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+        "observed_sha": "043abc72b74e0f1175d135706b698d82b70f124a",
+        "held": [],
+        "score_difference": "notes"
+      },
+      {
+        "repo": "trezor/trezor-suite",
+        "recorded_sha": "ab41249d57bb5ea2e9e70bfc6f722278301dd1c7",
+        "observed_sha": "71006d308699180d31bf77831027299eadd5d515",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "wormhole-foundation/wormhole-sdk-ts",
+        "recorded_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+        "observed_sha": "e0b58162f2181e854a92d67d471ae4adb3cc6374",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "x402-foundation/x402",
+        "recorded_sha": "b8fa6bdbdc8ccca63cad0d6c33305551dce9cbae",
+        "observed_sha": "3b0b1d77a092403b706d46a2aa960f2012f3ca1e",
+        "held": [],
+        "score_difference": null
+      }
+    ],
+    "runtime": {
+      "tests_rerun": 0,
+      "earliest_tested_at": "2026-12-29T22:19+00:00",
+      "latest_tested_at": "2026-12-30T21:05+00:00",
+      "retest_due": [
+        "helius-labs/helius-sdk",
+        "jito-foundation/firebam",
+        "okx/js-wallet-sdk",
+        "pq402/pq402",
+        "smartcontractkit/chainlink-solana",
+        "solana-foundation/solana-go",
+        "streamflow-finance/js-sdk"
+      ]
+    }
+  },
   "open_prs": [
     {
       "repo": "firedancer-io/firedancer",

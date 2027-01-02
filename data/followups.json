@@ -1,5 +1,13 @@
 [
   {
+    "repo": "anagrambuild/swig-wallet",
+    "reason": "A check changed: crypto_assumptions: PARTIAL to PASS. Read the new code and update compat."
+  },
+  {
+    "repo": "BackdoorKing/vernam",
+    "reason": "GitHub no longer serves branch main."
+  },
+  {
     "repo": "helius-labs/helius-sdk",
     "reason": "helius-sdk 5.0.1 is out. We tested 5.0.0."
   },

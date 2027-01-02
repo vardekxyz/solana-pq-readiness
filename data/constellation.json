@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T22:56:09Z",
-  "audit_date": "Dec 31, 2026",
+  "generated_at": "2027-01-02T08:50:11Z",
+  "audit_date": "Jan 2, 2027",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
@@ -3886,7 +3886,8 @@
         "files": 81,
         "manifests": 0,
         "sha256": "436c3350b4d2eb8373cce7c7c0871b35ce0c22393f11246f1a2fe4176dbf73b5"
-      }
+      },
+      "source_note": "GitHub returned 404 during this scan. This result uses the last verified commit, 0ecfe21e."
     },
     {
       "name": "Phoenix Rise SDK",
@@ -20261,5 +20262,450 @@
       }
     }
   ],
-  "open_prs_updated_at": "Dec 29, 2026"
+  "open_prs_updated_at": "Dec 29, 2026",
+  "scan_coverage": {
+    "heads_checked_at": "2027-01-02T08:06:37Z",
+    "indexed": 267,
+    "scanned": 262,
+    "current": 203,
+    "fresh_scores_matching": 262,
+    "fresh_scores_unpublished": 0,
+    "unavailable": [
+      {
+        "repo": "BackdoorKing/vernam",
+        "recorded_sha": "0ecfe21e340c81259503c25edb7948659fcf8331"
+      },
+      {
+        "repo": "MeteoraAg/damm-v2",
+        "recorded_sha": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce"
+      },
+      {
+        "repo": "MeteoraAg/dynamic-bonding-curve",
+        "recorded_sha": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127"
+      },
+      {
+        "repo": "MeteoraAg/dynamic-fee-sharing",
+        "recorded_sha": "94880e2f2c70f8bb5d74202453254deb30a027a0"
+      },
+      {
+        "repo": "switchboard-xyz/solana-sdk",
+        "recorded_sha": "2121341f9b4ac6afb2be9132a1db7a04d440fa22"
+      }
+    ],
+    "retained": [
+      {
+        "repo": "allbridge-io/allbridge-core-js-sdk",
+        "recorded_sha": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+        "observed_sha": "8421f77ea17d50a86a1e32538f99961027318ff0",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anagrambuild/swig-wallet",
+        "recorded_sha": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+        "observed_sha": "0844503f0ac20de3658892898dc44c6f2c58309b",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anza-xyz/agave",
+        "recorded_sha": "3e2d2a39374b71f33cffdc3f4217edda50b5e43a",
+        "observed_sha": "0f568ef64a58948f12aef49fb41aef7c06ed3747",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anza-xyz/kit-plugins",
+        "recorded_sha": "8381f413d3727a47eff7a774952d4b8c9dc9469e",
+        "observed_sha": "3c02145bc780dd83828aba78541a5d3c5ebb37ae",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "anza-xyz/solana-sdk",
+        "recorded_sha": "938fca9e49cd56f0ae3db2344f6d6ec2cf180953",
+        "observed_sha": "e45c2415bc15076e2db390e0aedf7c5bc764b3a7",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "BitGo/BitGoJS",
+        "recorded_sha": "8068cd48a1755adb663e0455a494ddde4db90e6f",
+        "observed_sha": "c128fb749d33e37a37ec3b213f4d8c68ac6a4611",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "bmresearch/Solnet",
+        "recorded_sha": "13c4487264f2616b489ee9d500b916354c772ac3",
+        "observed_sha": "58f1d36bf827c4015a0b7d8cbff27083f277765c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Bonasa-Tech/manifest",
+        "recorded_sha": "725400ca93f0dc4b608b8498fd6e2a6421a82adb",
+        "observed_sha": "04f51b493f6e631654dcbabc1c6542057d0bf511",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "codama-idl/codama",
+        "recorded_sha": "65286a565b0bceba62425587ed6ee4c9541c37e5",
+        "observed_sha": "2a0112f290404edc9474528bf2463a37e8719c54",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "firedancer-io/firedancer",
+        "recorded_sha": "2182226e77d93be91140172b9a8b0da84fcbfb27",
+        "observed_sha": "05fd458f4a2e008ea0db68ee166873300191f150",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "gemwalletcom/wallet",
+        "recorded_sha": "fab7f3f8083c037683be8a1cdb0ea3c381ec05c2",
+        "observed_sha": "df341dca752d95326caf3919d9172d3253e0634b",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "helius-labs/helius-rust-sdk",
+        "recorded_sha": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+        "observed_sha": "f42944736c2e58089c4df5a26939124cbd085882",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "helius-labs/helius-sdk",
+        "recorded_sha": "9895478222b216ad12c9f0d8d75a0c4aa19d0cc6",
+        "observed_sha": "8c38c0db1a2731f4be820a29a7ab6d536673cfc3",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "jito-foundation/firebam",
+        "recorded_sha": "feb3952428db2e2580bccf269ccf2c79612e0000",
+        "observed_sha": "a4920982c340dcdbab6c4787ce4941f5d6963e23",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "jito-foundation/jito-solana",
+        "recorded_sha": "6dae515f3fac2479ed4c222936c4099ef33c11a6",
+        "observed_sha": "9ff407805f6a1e123404796fceaf02b2b3b1fb96",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Kamino-Finance/klend",
+        "recorded_sha": "412225a7feb01dde9eca7bb282279b21228ae595",
+        "observed_sha": "40b3f6e9b8903b3a400fcf7ee076365950dc052d",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Kamino-Finance/kvault",
+        "recorded_sha": "59d29856a6e0182a116f1733518ce9f47e84b787",
+        "observed_sha": "5a2da412b1d79bf2e6171cdcbe657966699cc6b2",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Kamino-Finance/scope",
+        "recorded_sha": "eff5d61b35f21246c02c263087c57f80238f52e7",
+        "observed_sha": "2f7426148c8ba8c439a3e4d14be9924bc91291fb",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "lifinance/sdk",
+        "recorded_sha": "6c7e372abb091992cc2dae5b0e84ff8c689312fc",
+        "observed_sha": "5535e9576da3a1ae2748a3b3ee83b73a459df3b6",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "LiteSVM/litesvm",
+        "recorded_sha": "0e1d068f631a3db7a6eef7745b926d6e9f921ea1",
+        "observed_sha": "d50aa5895dd1daa5f4b935221cf8b6c381f3ba2a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "magicblock-labs/magicblock-validator",
+        "recorded_sha": "71429484a6fe953862686522e44f6ab3de79ad13",
+        "observed_sha": "a6644464deb77edc7fbef9263ef5703e59823566",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "metaplex-foundation/cli",
+        "recorded_sha": "21695df326bfde9ce9fbba007579e4dd8368a946",
+        "observed_sha": "e2b48d064346411474ade6b8f6e7f9fe7297a22c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/damm-v2-sdk",
+        "recorded_sha": "38d953af7d6dc2fbb119073cee8ce3a195a6a493",
+        "observed_sha": "b539df6240f857d9bbbdc52e6126bb9d8ac2b20c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dlmm-pro-sdk",
+        "recorded_sha": "ce0caf1402b38c68abf6821cf50d4b1960e35d7a",
+        "observed_sha": "4b8a8afc9431cba461ca136c059590e7774cd999",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dlmm-sdk",
+        "recorded_sha": "da1ce975d018240c77516cfd4a3f050a94a8c20a",
+        "observed_sha": "2f7ccf3c7f59cccfabd78600d2a195002199ade2",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/dynamic-bonding-curve-sdk",
+        "recorded_sha": "ac72f07d3244afac23dda6927dfe0ac2d8f9377f",
+        "observed_sha": "b232f03aaa28f3bc2f14ca7e6ced288d7b78083c",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/met-lock-sdk",
+        "recorded_sha": "fb0d6336d0a4d036ed5c4f7cd0135f3273a6341e",
+        "observed_sha": "ccee3b4b812b06462cb0c528dba81dff3b2160ac",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/meteora-invent",
+        "recorded_sha": "bdc994c3f9e91253a419fd27e6d9f95d77aaba7c",
+        "observed_sha": "27efa1d6b3a55b372dbbfccd9dd401ee116e4ae4",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "MeteoraAg/zap-sdk",
+        "recorded_sha": "a44ba111b5acc583671dd82eb941d2c1e46cd73b",
+        "observed_sha": "18e55851f0b1f5537279ba25d181f7f3e41c7df0",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "Nagesy7/qubitstead-policy-vault",
+        "recorded_sha": "7bf60cb83244f8a24f6d1a5a421adf5c651938ca",
+        "observed_sha": "9e3ba85f66bb4c8b48ac75dd9bd694e574ca403e",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "okx/js-wallet-sdk",
+        "recorded_sha": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+        "observed_sha": "f2a71c606a2fda34b5e37b3ef96b0082cb90e6f7",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "OneKeyHQ/app-monorepo",
+        "recorded_sha": "b3706ef56f622e5e7584fa551f8c75c348939295",
+        "observed_sha": "51c79d408f02e27b30de558d424b4725a352166f",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "OpenZeppelin/openzeppelin-relayer",
+        "recorded_sha": "3c5e86c7ff2e85c8ddab79636663e8426a190487",
+        "observed_sha": "44e2cb883af4f9f5b41d3693099960b64a86cc07",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "pq402/pq402",
+        "recorded_sha": "9a262de2b2f4f5c53151980ba57e3f135ee392c0",
+        "observed_sha": "2f0eca3694715d1aff5a17c4daedb4bd7bbf7306",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "qavvi/qavvi-agent-kit",
+        "recorded_sha": "aefca47ae8fa62b3e8ceb31ad187508f118036a2",
+        "observed_sha": "f130ac8432a7520a4eae91bc36b8996121132fbd",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "regolith-labs/ore",
+        "recorded_sha": "f6e655ffb26f4f6fdd8de1160ee37343039b3c95",
+        "observed_sha": "bb6cad010572a99b411322a43b2a75c614d2339a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "rpcpool/yellowstone-fumarole",
+        "recorded_sha": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+        "observed_sha": "32922b6399b23622c11a35beffd78e5ec1e6c8ff",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "rpcpool/yellowstone-grpc",
+        "recorded_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+        "observed_sha": "0f02e7f4209697180a9d8715d44033a419a56777",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "smartcontractkit/chainlink-solana",
+        "recorded_sha": "2b8b24ffb4a3fce4f890a8280558368283e30d23",
+        "observed_sha": "8030b77754740b37153edfe3553db5105bb6ce39",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-foundation/explorer",
+        "recorded_sha": "0d432e58de5577db553bf7ca2d4eb4dc53797abf",
+        "observed_sha": "71a512765f2c38bcfa2a780f9693ad7f99aa253d",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-foundation/solana-developer-platform",
+        "recorded_sha": "6f6af49f19e0aa3d7c7a6c45b29c19c855030954",
+        "observed_sha": "e171dfef7aa47f9058f41c0843e08425abc5f6b9",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-foundation/solana-go",
+        "recorded_sha": "a289c7b6c6ab0c9a88a9dc521f620b9af4f1d3f4",
+        "observed_sha": "90ddfeda1c5f2d8cc188f43e47aa984646e04963",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-playground/solana-playground",
+        "recorded_sha": "ce72a90022b1d9008cc3b3c4a60b4fd8f560751d",
+        "observed_sha": "f0ce372784f2dd98c1a425ed549bee73c0f8578a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/address-lookup-table",
+        "recorded_sha": "b68a5ebc7597d6417a492417bd98365033979643",
+        "observed_sha": "766face00c95afc60059dd45586be7df6fcec65e",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/memo",
+        "recorded_sha": "7a35c8f2a93a174ae54d4792ee0d26e86462d798",
+        "observed_sha": "dfc43635b54b1ef3fc498032615e6f7859d7c38b",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/record",
+        "recorded_sha": "9e1df8ac4a79506255ef572680c58193a499b87a",
+        "observed_sha": "5d39c83ae0dbe94382340114a338560fe52f37cf",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/single-pool",
+        "recorded_sha": "f10faa083ac837104fc3142340b1b3198a98c380",
+        "observed_sha": "f2f03f8bb672099d647756d314f2fc72c2dd7b03",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/stake",
+        "recorded_sha": "f79e01f72e3d53d735734fd6bd85abf0dc05f4c3",
+        "observed_sha": "c8b877801c25c252082318f73ebc946f2beabe2a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/stake-pool",
+        "recorded_sha": "a52631d57aa81e4aa7e511b5af79e21faea04e34",
+        "observed_sha": "0a4f8348f3864cf49247371c64eb6c68daba4ed4",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/token-group",
+        "recorded_sha": "d24d60ec1bdc46c3dc108e2a88d33d205aaff410",
+        "observed_sha": "b529dcf6065c7a875d93e84813ca8f086b935d70",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/token-metadata",
+        "recorded_sha": "02cd873d16a1c3215ed9ceec5874db7198b54b6b",
+        "observed_sha": "51c92f83a2dc811feaddf30b8629c1d21b24c953",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/token-wrap",
+        "recorded_sha": "7ccbb2c22da763bca01f87f0444e233cddef28f9",
+        "observed_sha": "732b5c404b24ad35ec3204bda221d7a7e9b0b873",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/transfer-hook",
+        "recorded_sha": "eb3b0a5c14ae1a02dcb2e2c9ef26210e355267a6",
+        "observed_sha": "4100239ddbb3b78218a26128af17935281341787",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-program/zk-elgamal-proof",
+        "recorded_sha": "6366a8acbe66f5263c41edc81c7eb43b17649e26",
+        "observed_sha": "e4167c3e5c35d35f1f6c5094c6a1af8fbb5fc4d9",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "solana-rpc/shipstern",
+        "recorded_sha": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+        "observed_sha": "6822ba74a92ef3f841359d1d2caaa7362f2f0293",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "streamflow-finance/js-sdk",
+        "recorded_sha": "8295ae33629248d650805f695f4b4d068af4feed",
+        "observed_sha": "1e0f02808308c16d98b55970d74aa9899d98cfcb",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "tkhq/sdk",
+        "recorded_sha": "03cec29f6af24d17c51dfd11098fb0af1c2cb996",
+        "observed_sha": "043abc72b74e0f1175d135706b698d82b70f124a",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "trezor/trezor-suite",
+        "recorded_sha": "ab41249d57bb5ea2e9e70bfc6f722278301dd1c7",
+        "observed_sha": "71006d308699180d31bf77831027299eadd5d515",
+        "held": [],
+        "score_difference": null
+      },
+      {
+        "repo": "x402-foundation/x402",
+        "recorded_sha": "b8fa6bdbdc8ccca63cad0d6c33305551dce9cbae",
+        "observed_sha": "3b0b1d77a092403b706d46a2aa960f2012f3ca1e",
+        "held": [],
+        "score_difference": null
+      }
+    ]
+  }
 }

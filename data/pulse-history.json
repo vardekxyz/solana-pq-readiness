@@ -3566,6 +3566,98 @@
       "evidenceFile": "afterglow-milestones",
       "stamp": "Deployed",
       "commit": "4f80b4fea679844224a579c0ab5d5a4901e15d79"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-86abfd028a42ee69aa30",
+      "subject": "BackdoorKing/vernam",
+      "title": "BackdoorKing/vernam · repository added",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "First recorded runtime status · UNTESTED",
+      "downstream": [],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fbcf57fab2296d662814",
+      "subject": "Bonasa-Tech/manifest",
+      "title": "Bonasa-Tech/manifest · commit observed",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "10054177 → 34913b80",
+      "downstream": [],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-128ef8507bbfd9d5790b",
+      "subject": "LiteSVM/litesvm",
+      "title": "LiteSVM/litesvm · commit observed",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "b91f6bdd → d50aa589",
+      "downstream": [
+        "Lightprotocol/light-protocol",
+        "MeteoraAg/damm-v2",
+        "MeteoraAg/damm-v2-sdk",
+        "MeteoraAg/dlmm-pro-sdk",
+        "MeteoraAg/dynamic-bonding-curve",
+        "MeteoraAg/dynamic-fee-sharing",
+        "MeteoraAg/dynamic-fee-sharing-sdk",
+        "anagrambuild/swig-wallet",
+        "asymmetric-research/crucible",
+        "kevinheavey/solders",
+        "metaDAOproject/programs",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl"
+      ],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-90d5eb3594ac4fd6d2ef",
+      "subject": "LiteSVM/litesvm",
+      "title": "LiteSVM/litesvm · dependency retested",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "solana-transaction 4.3.0 (0/4 V2 fixtures) · 2026-12-29 22:19 → solana-transaction 6.0.0 (0/4 V2 fixtures) · 2026-12-29 22:19",
+      "downstream": [
+        "Lightprotocol/light-protocol",
+        "MeteoraAg/damm-v2",
+        "MeteoraAg/damm-v2-sdk",
+        "MeteoraAg/dlmm-pro-sdk",
+        "MeteoraAg/dynamic-bonding-curve",
+        "MeteoraAg/dynamic-fee-sharing",
+        "MeteoraAg/dynamic-fee-sharing-sdk",
+        "anagrambuild/swig-wallet",
+        "asymmetric-research/crucible",
+        "kevinheavey/solders",
+        "metaDAOproject/programs",
+        "solana-foundation/solana-attestation-service",
+        "solana-foundation/solana-private-channels",
+        "solana-foundation/surfpool",
+        "solana-foundation/token-acl"
+      ],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6340ef3392509a86992f",
+      "subject": "MeteoraAg/met-lock-sdk",
+      "title": "MeteoraAg/met-lock-sdk · commit observed",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "df3d8245 → ccee3b4b",
+      "downstream": [],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-6d6b87dbee7d53033ad1",
+      "subject": "MeteoraAg/zap-sdk",
+      "title": "MeteoraAg/zap-sdk · commit observed",
+      "at": "2026-12-31T22:56:09Z",
+      "category": "readiness",
+      "detail": "6ea61406 → 6aca10bd",
+      "downstream": [],
+      "commit": "90267c13971ee6b18c6f76f23402be235b8a4b4e"
     }
   ]
 }

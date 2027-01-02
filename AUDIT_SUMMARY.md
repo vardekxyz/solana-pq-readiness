@@ -1,7 +1,14 @@
 # Solana Post-Quantum Readiness Audit Summary
 
-- **Audit Date:** Dec 31, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
+- **Audit Date:** Jan 2, 2027 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Indexed:** 267
+- **Freshly Scanned:** 262 of 267, at branch tips checked 2027-01-02T08:06:37Z
+- **Unavailable (HTTP 404, last verified commit kept):** 5 (`BackdoorKing/vernam`, `MeteoraAg/damm-v2`, `MeteoraAg/dynamic-bonding-curve`, `MeteoraAg/dynamic-fee-sharing`, `switchboard-xyz/solana-sdk`)
+- **Recorded Commit Is the Observed Tip:** 187
+- **Recorded Commit Retained:** 75. A newer tip was scanned, but the published row still describes the recorded commit
+- **Held for Review:** 3 of those 75, because a check result differs at the newer tip (`anagrambuild/swig-wallet`, `MeteoraAg/meteora-invent`, `okx/js-wallet-sdk`)
+- **Fresh Scores:** 222 of 262 equal the published score. 40 differ and are not published: 37 only because reviewed notes or library results cover the recorded commit alone, 2 because a check result also changed, and 1 only because a check result changed (`okx/js-wallet-sdk` wire_limit: PASS to FAIL)
+- **V2 Reader Tests:** none rerun by this scan. Saved results date from 2026-12-29 to 2026-12-30. Retest due for 7 (`helius-labs/helius-sdk`, `jito-foundation/firebam`, `okx/js-wallet-sdk`, `pq402/pq402`, `smartcontractkit/chainlink-solana`, `solana-foundation/solana-go`, `streamflow-finance/js-sdk`)
 - **Transaction-Handling Average:** 28.8 / 100 (star-weighted 27.8 / 100) over 120 tested reader repositories
 - **Programs & Tools (Source-Only Track):** 86 repositories, 76.5 / 100 avg, 58 source-clean, 2 PQ-native at 100/100
 - **Readiness:** BROAD (0), MODERATE (3), LIMITED (101), MINIMAL (16), SOURCE CHECKS ONLY (147)
