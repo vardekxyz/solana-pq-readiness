@@ -255,6 +255,8 @@ class Paired(unittest.TestCase):
                     control.reconcile(*args)
                 with self.assertRaises(ValueError):
                     control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 8)
+                with self.assertRaises(ValueError):
+                    control.dispatch(*args, control.WORKFLOW_SHA256, old["day"], 1, retry_failed=True)
                 self.assertEqual(preflight.call_count, 14)
                 self.assertEqual(api.call_count, 42)
 
@@ -366,16 +368,21 @@ class Paired(unittest.TestCase):
                 control.preflight(SHA, "", "2000-01-01")
 
     def test_sandbox_diagnostic_channel(self):
-        for code, payload, expected in (
-                (1, b"failed archive\n", "archive"),
-                (1, b"failed archive\nprivate", "sandbox-process"),
-                (124, b"failed archive\n", "sandbox-process"),
-                (1, b"", "sandbox-process"),
-                (1, b"failed SOLPQ1 private\n", "sandbox-process"),
-                (0, b"failed archive\n", "sandbox-output"),
-                (0, b"x" * 12002, "sandbox-output"),
-                (1, scan.encode(DATA).encode(), "sandbox-process"),
-                (0, scan.encode(DATA).encode(), None)):
+        for code, payload, expected, reason in (
+                (1, b"failed archive\n", "archive", None),
+                (1, b"failed archive pax-comment\n", "archive", "pax-comment"),
+                (1, b"failed archive private-secret\n", "sandbox-process", "exit-error"),
+                (1, b"failed archive pax-comment extra\n", "sandbox-process", "exit-error"),
+                (1, b"failed archive\nprivate", "sandbox-process", "exit-error"),
+                (124, b"failed archive\n", "sandbox-process", "timeout"),
+                (-9, b"", "sandbox-process", "signal"),
+                (127, b"", "sandbox-process", "exec-error"),
+                (1, b"", "sandbox-process", "exit-error"),
+                (1, b"failed SOLPQ1 private\n", "sandbox-process", "exit-error"),
+                (0, b"failed archive\n", "sandbox-output", "malformed"),
+                (0, b"x" * 12002, "sandbox-output", "oversized"),
+                (1, scan.encode(DATA).encode(), "sandbox-process", "exit-error"),
+                (0, scan.encode(DATA).encode(), None, None)):
             def child(args, *, stdout, stderr, check):
                 self.assertNotIn("sudo", args)
                 self.assertEqual(args[args.index("--fsize=268435456") + 1], "/usr/bin/bwrap")
@@ -394,18 +401,23 @@ class Paired(unittest.TestCase):
                 stdout.write(payload)
                 return scan.subprocess.CompletedProcess(args, code)
 
-            with self.subTest(code=code, expected=expected), patch.object(scan.subprocess, "run", child):
+            with self.subTest(code=code, expected=expected, reason=reason), \
+                    patch.object(scan.subprocess, "run", child):
                 if expected:
                     with self.assertRaises(scan.StageError) as caught:
                         scan.isolated(NAMES[0], SHA, "archive", "trusted")
                     self.assertEqual(caught.exception.args, (expected,))
+                    self.assertEqual(caught.exception.reason, reason)
                 else:
                     self.assertEqual(scan.isolated(NAMES[0], SHA, "archive", "trusted"), DATA)
 
     def test_failure_logs_are_fixed_and_no_receipt(self):
         for error, label in ((RuntimeError("private"), "unknown"),
                              (scan.StageError("private"), "unknown"),
-                             (scan.StageError("pq-extraction"), "pq-extraction")):
+                             (scan.StageError("private", "max-filesize"), "unknown"),
+                             (scan.StageError("pq-extraction"), "pq-extraction"),
+                             (scan.StageError("fetch", "max-filesize"), "fetch: max-filesize"),
+                             (scan.StageError("fetch", "private-secret"), "fetch")):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf), patch.object(scan, "run", side_effect=error), \
                     self.assertRaises(SystemExit) as caught:
@@ -413,10 +425,26 @@ class Paired(unittest.TestCase):
             self.assertEqual(buf.getvalue(), "")
             self.assertEqual(caught.exception.code,
                              f"Source batch incomplete ({label}). Preserve verified checkpoints only.")
+        self.assertEqual(
+            scan.extract_diagnostic("noise\nSource batch incomplete (fetch: max-filesize). Preserve verified checkpoints only.\n"),
+            "Source batch incomplete (fetch: max-filesize). Preserve verified checkpoints only.",
+        )
+        self.assertEqual(
+            scan.extract_diagnostic("Source batch incomplete (fetch). Preserve verified checkpoints only."),
+            "Source batch incomplete (fetch). Preserve verified checkpoints only.",
+        )
+        self.assertIsNone(
+            scan.extract_diagnostic("Source batch incomplete (fetch: private-secret). Preserve verified checkpoints only.")
+        )
+        self.assertIsNone(
+            scan.extract_diagnostic("Source batch incomplete (private: max-filesize). Preserve verified checkpoints only.")
+        )
 
     def test_parser_refuses_wrong_identity_or_network(self):
-        for uid, euid, devices in ((0, 65534, [(1, "lo")]), (65534, 0, [(1, "lo")]),
-                                   (65534, 65534, [(1, "lo"), (2, "eth0")])):
+        for uid, euid, devices, expected in (
+                (0, 65534, [(1, "lo")], "identity"),
+                (65534, 0, [(1, "lo")], "identity"),
+                (65534, 65534, [(1, "lo"), (2, "eth0")], "network")):
             buf = io.StringIO()
             with patch("resource.setrlimit"), patch("os.getuid", return_value=uid), \
                     patch("os.getgid", return_value=65534), patch("os.geteuid", return_value=euid), \
@@ -426,7 +454,7 @@ class Paired(unittest.TestCase):
                 scan.parse()
             self.assertEqual(caught.exception.code, 1)
             select.assert_not_called()
-            self.assertEqual(buf.getvalue(), "failed sandbox-check\n")
+            self.assertEqual(buf.getvalue(), f"failed sandbox-check {expected}\n")
 
     def test_inner_failure_survives_outer_stage(self):
         with self.assertRaises(scan.StageError) as caught:
@@ -493,3 +521,269 @@ class Paired(unittest.TestCase):
             with contextlib.redirect_stderr(err):
                 startup_diagnostic(1, b"bwrap: " + message)
             self.assertEqual(err.getvalue(), f"Sandbox startup diagnostic (bubblewrap/{detail}, one)\n")
+
+    def test_fetch_bounds_and_sanitized_diagnostics(self):
+        self.assertGreaterEqual(scan.FETCH_MAX_BYTES, 512 * scan.MIB)
+        self.assertEqual(scan.FETCH_TIMEOUT_SEC, 180)
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "source.gz"
+            seen_urls = []
+
+            def ok_curl(args, **kwargs):
+                self.assertEqual(args[args.index("--max-filesize") + 1], str(scan.FETCH_MAX_BYTES))
+                self.assertEqual(args[args.index("--max-time") + 1], str(scan.FETCH_TIMEOUT_SEC))
+                self.assertEqual(args[args.index("-w") + 1], "%{http_code}")
+                self.assertEqual(kwargs["env"], {"PATH": "/usr/bin:/bin"})
+                self.assertEqual(kwargs["stderr"], scan.subprocess.DEVNULL)
+                seen_urls.append(args[-1])
+                dest.write_bytes(b"ok")
+                return scan.subprocess.CompletedProcess(args, 0, stdout=b"200")
+
+            with patch.object(scan.subprocess, "run", side_effect=ok_curl):
+                scan.fetch("solana-foundation/anchor", SHA, dest)
+                scan.fetch("jup-ag/plugin", SHA, dest)
+            self.assertEqual(seen_urls, [
+                f"https://codeload.github.com/otter-sec/anchor/tar.gz/{SHA}",
+                f"https://codeload.github.com/jup-ag/plugin/tar.gz/{SHA}",
+            ])
+
+            cases = (
+                (0, b"200", 0, "empty"),
+                (0, b"200", 129, "max-filesize"),
+                (63, b"200", 10, "max-filesize"),
+                (56, b"200", 128, "max-filesize"),
+                (56, b"200", 64, "transport"),
+                (28, b"000", 0, "timeout"),
+                (22, b"404", 0, "http-404"),
+                (22, b"403", 0, "http-403"),
+                (22, b"429", 0, "http-429"),
+                (22, b"503", 0, "http-5xx"),
+                (22, b"418", 0, "http-4xx"),
+                (22, b"private-token", 0, "http-error"),
+                (6, b"000", 0, "connect"),
+                (60, b"000", 0, "tls"),
+                (23, b"200", 0, "write-error"),
+                (99, b"000", 0, "curl-error"),
+            )
+            with patch.object(scan, "FETCH_MAX_BYTES", 128):
+                for code, http_code, size, expected in cases:
+                    def fail_curl(args, **kwargs):
+                        dest.write_bytes(b"x" * size)
+                        return scan.subprocess.CompletedProcess(args, code, stdout=http_code)
+
+                    with self.subTest(code=code, http_code=http_code, size=size), \
+                            patch.object(scan.subprocess, "run", side_effect=fail_curl), \
+                            self.assertRaises(scan.StageError) as caught:
+                        with scan.stage("fetch"):
+                            scan.fetch("jup-ag/plugin", SHA, dest)
+                    self.assertEqual(caught.exception.args, ("fetch",))
+                    self.assertEqual(caught.exception.reason, expected)
+
+                with patch.object(scan.subprocess, "run",
+                                  side_effect=scan.subprocess.TimeoutExpired("curl", 1)), \
+                        self.assertRaises(scan.StageError) as caught:
+                    with scan.stage("fetch"):
+                        scan.fetch("jup-ag/plugin", SHA, dest)
+                self.assertEqual(caught.exception.args, ("fetch",))
+                self.assertEqual(caught.exception.reason, "timeout")
+
+    def test_archive_stream_vs_extracted_limits_and_reasons(self):
+        self.assertGreaterEqual(scan.ARCHIVE_MAX_STREAM_BYTES, 4096 * scan.MIB)
+        self.assertLessEqual(scan.ARCHIVE_MAX_EXTRACTED_BYTES, 512 * scan.MIB)
+
+        def write_tar(path, members, *, comment=SHA, prefix="plugin-" + SHA):
+            with tarfile.open(path, "w:gz", pax_headers={"comment": comment}) as archive:
+                for rel, payload in members:
+                    item = tarfile.TarInfo(f"{prefix}/{rel}")
+                    item.size = len(payload)
+                    archive.addfile(item, io.BytesIO(payload))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "plugin.tar.gz"
+            # Large skipped source maps exceed ARCHIVE_MAX_EXTRACTED_BYTES but fit within
+            # ARCHIVE_MAX_STREAM_BYTES, while materialized source stays well below both caps.
+            write_tar(archive, [
+                ("public/main-3.4.0-app.js.map", b"m" * 600),
+                ("src/data/UltraSwapService.ts", b"export const ok = 1;\n"),
+                ("package.json", b"{}"),
+            ])
+            out = root / "ok"
+            out.mkdir()
+            with patch.object(scan, "ARCHIVE_MAX_STREAM_BYTES", 1024), \
+                    patch.object(scan, "ARCHIVE_MAX_EXTRACTED_BYTES", 256):
+                scan.select(archive, out, "jup-ag/plugin", SHA)
+            self.assertTrue((out / "src/data/UltraSwapService.ts").is_file())
+            self.assertTrue((out / "package.json").is_file())
+            self.assertFalse((out / "public/main-3.4.0-app.js.map").exists())
+
+            # Negative control: stream total exceeding ARCHIVE_MAX_STREAM_BYTES fails closed.
+            with patch.object(scan, "ARCHIVE_MAX_STREAM_BYTES", 500), \
+                    self.assertRaises(scan.StageError) as caught:
+                with scan.stage("archive"):
+                    scan.select(archive, root / "s1", "jup-ag/plugin", SHA)
+            self.assertEqual(caught.exception.args, ("archive",))
+            self.assertEqual(caught.exception.reason, "stream-limit")
+
+            # Negative control: extracted source exceeding ARCHIVE_MAX_EXTRACTED_BYTES fails closed.
+            with patch.object(scan, "ARCHIVE_MAX_STREAM_BYTES", 2048), \
+                    patch.object(scan, "ARCHIVE_MAX_EXTRACTED_BYTES", 10), \
+                    self.assertRaises(scan.StageError) as caught:
+                with scan.stage("archive"):
+                    scan.select(archive, root / "s2", "jup-ag/plugin", SHA)
+            self.assertEqual(caught.exception.args, ("archive",))
+            self.assertEqual(caught.exception.reason, "extracted-limit")
+
+            # Negative controls for pax comment, prefix, member limit, manifest limit,
+            # duplicate path, missing SOLANA_PATHS, and corrupt gzip bytes.
+            write_tar(root / "bad_comment.tar.gz", [("lib.rs", b"x")], comment="b" * 40)
+            write_tar(root / "bad_prefix.tar.gz", [("lib.rs", b"x")], prefix="other-deadbeef")
+            write_tar(root / "dup.tar.gz", [("lib.rs", b"x"), ("lib.rs", b"y")])
+            write_tar(root / "big_manifest.tar.gz", [("package.json", b"x" * 20)])
+            write_tar(root / "missing_path.tar.gz", [("other/lib.rs", b"x")])
+            (root / "corrupt.tar.gz").write_bytes(b"not-a-gzip")
+
+            for fname, repo_name, patches, expected in (
+                    ("bad_comment.tar.gz", "test", {}, "pax-comment"),
+                    ("bad_prefix.tar.gz", "test", {}, "prefix-mismatch"),
+                    ("dup.tar.gz", "test", {"ARCHIVE_MAX_MEMBERS": 1}, "member-limit"),
+                    ("dup.tar.gz", "test", {}, "duplicate-path"),
+                    ("big_manifest.tar.gz", "test", {"MANIFEST_MAX_BYTES": 10}, "manifest-limit"),
+                    ("missing_path.tar.gz", "BitGo/BitGoJS", {}, "missing-path"),
+                    ("corrupt.tar.gz", "test", {}, "corrupt")):
+                with self.subTest(fname=fname, expected=expected), contextlib.ExitStack() as stack:
+                    for key, value in patches.items():
+                        stack.enter_context(patch.object(scan, key, value))
+                    target = root / f"out-{fname}-{expected}"
+                    target.mkdir()
+                    with self.assertRaises(scan.StageError) as caught:
+                        with scan.stage("archive"):
+                            scan.select(root / fname, target, repo_name, SHA)
+                self.assertEqual(caught.exception.args, ("archive",))
+                self.assertEqual(caught.exception.reason, expected)
+
+    def test_daily_single_repo_failure_does_not_starve_other_pins(self):
+        day = "2027-01-02"
+        pins = [[name, SHA] for name in list(scan.ITEMS)[:4]]
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+            directory = Path(tmp)
+            mock = stack.enter_context
+            mock(patch.object(control, "pending", side_effect=lambda *_: [p[:] for p in pins]))
+            mock(patch.object(control, "preflight", return_value=476519700))
+            api = mock(patch.object(control, "api", return_value={"workflow_runs": []}))
+            mock(contextlib.redirect_stdout(io.StringIO()))
+
+            def emit_lines(req, count=None):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    scan.emit(req, lambda *_: DATA)
+                lines = buf.getvalue().splitlines()
+                return lines if count is None else lines[:count]
+
+            args = (directory, day, SHA, "d" * 64)
+            # Sequence 0 dispatches [pins[0], pins[1]]; pins[1] fails at fetch.
+            control.dispatch(*args, control.WORKFLOW_SHA256, day, 2)
+            req0 = json.loads(api.call_args.args[1]["inputs"]["batch"])
+            self.assertEqual(req0["pins"], pins[:2])
+            path0 = directory / f"paired-{day}-{scan.digest(req0)}.request"
+            run0 = dict(id=100, status="completed", conclusion="failure", run_attempt=1,
+                        actor=ACTOR, triggering_actor=ACTOR, head_branch="main", head_sha=SHA,
+                        display_title="paired-" + scan.digest(req0), workflow_id=476519700,
+                        path=scan.WORKFLOW, event="workflow_dispatch",
+                        run_started_at="2027-01-02T08:00:00Z", updated_at="2027-01-02T08:10:00Z")
+            with patch.object(scan.dt, "datetime", wraps=scan.dt.datetime) as clock:
+                clock.now.return_value = clock.fromisoformat("2027-01-02T08:01:00+00:00")
+                partial_lines = emit_lines(req0, count=1)
+            fake_log = "\n".join([
+                "prefix " + partial_lines[0],
+                "Source batch incomplete (fetch: http-5xx). Preserve verified checkpoints only.",
+            ])
+            collect_responses = {
+                control.API + "/actions/runs/100": run0,
+                control.API: REPO,
+                control.API + "/commits/" + SHA: COMMIT,
+            }
+            err = io.StringIO()
+            with patch.object(control, "api", side_effect=collect_responses.__getitem__), \
+                    patch.object(control.subprocess, "check_output", return_value=fake_log), \
+                    contextlib.redirect_stderr(err):
+                control.collect(path0, 100)
+            self.assertEqual(
+                err.getvalue().strip(),
+                "Source batch incomplete (fetch: http-5xx). Preserve verified checkpoints only.",
+            )
+            # Honest accounting: failed pins[1] remains in plan.
+            self.assertEqual(control.remaining(*args), pins[1:])
+
+            # Sequence 1 skips previously-failed pins[1] and advances through untried pins[2:4].
+            # Suppose pins[3] also fails so two failed pins remain.
+            control.dispatch(*args, control.WORKFLOW_SHA256, day, 2)
+            req1 = json.loads(api.call_args.args[1]["inputs"]["batch"])
+            self.assertEqual(req1["sequence"], 1)
+            self.assertEqual(req1["pins"], pins[2:4])
+            path1 = directory / f"paired-{day}-{scan.digest(req1)}.request"
+            path1.with_suffix(".checkpoint").write_text(
+                scan.encode(dict(run=101, partial=True, lines=emit_lines(req1, count=1)))
+            )
+
+            # Only failed pins[1] and pins[3] remain: reconcile stays fail-closed and normal dispatch refuses blind retries.
+            self.assertEqual(control.remaining(*args), [pins[1], pins[3]])
+            with self.assertRaises(ValueError):
+                control.reconcile(*args)
+            with self.assertRaises(ValueError):
+                control.dispatch(*args, control.WORKFLOW_SHA256, day, 1)
+            with self.assertRaises(ValueError):
+                control.dispatch(*args, control.WORKFLOW_SHA256, day, 2, retry_failed=True)
+            with self.assertRaises(ValueError):
+                control.dispatch(*args, control.WORKFLOW_SHA256, day, 1, retry_plugin=True, retry_failed=True)
+
+            # Explicit size-1 --retry-failed tries pins[1]; if it fails again, least-attempted pins[3] runs next.
+            control.dispatch(*args, control.WORKFLOW_SHA256, day, 1, retry_failed=True)
+            req2 = json.loads(api.call_args.args[1]["inputs"]["batch"])
+            self.assertEqual(req2["sequence"], 2)
+            self.assertEqual(req2["pins"], [pins[1]])
+            path2 = directory / f"paired-{day}-{scan.digest(req2)}.request"
+            path2.with_suffix(".checkpoint").write_text(
+                scan.encode(dict(run=102, partial=True, lines=[]))
+            )
+
+            control.dispatch(*args, control.WORKFLOW_SHA256, day, 1, retry_failed=True)
+            req3 = json.loads(api.call_args.args[1]["inputs"]["batch"])
+            self.assertEqual(req3["sequence"], 3)
+            self.assertEqual(req3["pins"], [pins[3]])
+            path3 = directory / f"paired-{day}-{scan.digest(req3)}.request"
+            path3.with_suffix(".checkpoint").write_text(
+                scan.encode(dict(run=103, partial=False, lines=emit_lines(req3)))
+            )
+
+            # Retrying pins[1] once more and succeeding clears remaining().
+            control.dispatch(*args, control.WORKFLOW_SHA256, day, 1, retry_failed=True)
+            req4 = json.loads(api.call_args.args[1]["inputs"]["batch"])
+            self.assertEqual(req4["sequence"], 4)
+            self.assertEqual(req4["pins"], [pins[1]])
+            path4 = directory / f"paired-{day}-{scan.digest(req4)}.request"
+            path4.with_suffix(".checkpoint").write_text(
+                scan.encode(dict(run=104, partial=False, lines=emit_lines(req4)))
+            )
+            self.assertEqual(control.remaining(*args), [])
+
+    def test_analyze_failure_reasons(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            (root / "src/lib.ts").write_text("export const x = 1;\n", encoding="utf-8")
+            with self.assertRaises(scan.StageError) as caught:
+                scan.analyze(root, "jup-ag/plugin", SHA, "/nonexistent")
+            self.assertEqual(caught.exception.args, ("constellation",))
+            self.assertEqual(caught.exception.reason, "missing-sender")
+
+            (root / "src/data").mkdir()
+            (root / "src/data/UltraSwapService.ts").write_text("export const ok = 1;\n", encoding="utf-8")
+            for err, expected in ((RuntimeError("boom"), "extractor-failed"),
+                                  (ValueError("diff"), "mismatch")):
+                with self.subTest(expected=expected), \
+                        patch.object(scan, "verify_sources", side_effect=err), \
+                        self.assertRaises(scan.StageError) as caught:
+                    scan.analyze(root, "jup-ag/plugin", SHA, "/nonexistent")
+                self.assertEqual(caught.exception.args, ("pq-extraction",))
+                self.assertEqual(caught.exception.reason, expected)

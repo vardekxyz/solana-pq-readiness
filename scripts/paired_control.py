@@ -9,10 +9,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from zoneinfo import ZoneInfo
 
 from scripts.paired_scan import (ITEMS, LIMIT, REPO, WORKFLOW, batch, digest, encode,
-                                 require, trusted, validate)
+                                 extract_diagnostic, require, trusted, validate)
 
 WORKFLOW_SHA256 = "68b9c2eafd3357cb72da20a8e11e0fff8729b66bd37293c571d98c1dd0e2289c"
 JAN1_MANIFEST = "80a67c4fe7ac28e7cd5aa51b6d5a877c268ff7a9d419920cf6855ee6500b164b"
@@ -181,7 +182,7 @@ def controller_transition(sha, parent):
     require(set(changed.splitlines()) == {"scripts/paired_control.py", "tests/test_paired_source.py"})
 
 
-def remaining(directory, day, sha, manifest_digest, recovered=None, *, collecting=None):
+def remaining(directory, day, sha, manifest_digest, recovered=None, *, collecting=None, failed=None):
     # Only the direct successor of the deferred run may consume the sealed suffix.
     rollover = manifest_digest == JAN1_MANIFEST and sha != DEFER_MAIN
     require(collecting is None or rollover)
@@ -243,6 +244,12 @@ def remaining(directory, day, sha, manifest_digest, recovered=None, *, collectin
                     and result.get("run") != EMPTY_RUN)
         require(type(result["partial"]) is bool)
         rows = recover(req, result["lines"], result["partial"])
+        if failed is not None and manifest_digest != JAN1_MANIFEST:
+            for row in rows:
+                failed.pop((row["repo"], row["pin"]), None)
+            if result["partial"]:
+                key = tuple(req["pins"][len(rows)])
+                failed[key] = failed.get(key, 0) + 1
         for row in rows:
             if rollover and sequence == 27:
                 at = dt.datetime.fromisoformat(row["scanned_at"])
@@ -285,22 +292,38 @@ def reconcile(directory, day, sha, manifest_digest):
     print(encode(report))
 
 
-def dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size, *, retry_plugin=False):
+def dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size,
+             *, retry_plugin=False, retry_failed=False):
     with (directory / ".paired-dispatch").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        _dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size, retry_plugin=retry_plugin)
+        _dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size,
+                  retry_plugin=retry_plugin, retry_failed=retry_failed)
 
 
-def _dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size, *, retry_plugin=False):
-    require(1 <= size <= LIMIT)
-    todo = remaining(directory, day, sha, manifest_digest)
+def _dispatch(directory, day, sha, manifest_digest, workflow_digest, free_on, size,
+              *, retry_plugin=False, retry_failed=False):
+    require(1 <= size <= LIMIT and not (retry_plugin and retry_failed))
+    failed = {}
+    todo = remaining(directory, day, sha, manifest_digest, failed=failed)
     if retry_plugin:
         require(day == free_on == "2027-01-01" and manifest_digest == JAN1_MANIFEST and size == 1
                 and sha != DEFER_MAIN and todo == [PLUGIN])
     elif manifest_digest == JAN1_MANIFEST:
+        require(not retry_failed)
         # Keep the unresolved pin in plan and reconcile, even at exhaustion.
         require(todo[:1] == [PLUGIN] and len(todo) > 1)
         todo = todo[1:]
+    else:
+        untried = [pair for pair in todo if tuple(pair) not in failed]
+        if retry_failed:
+            failed_todo = sorted((pair for pair in todo if tuple(pair) in failed),
+                                 key=lambda pair: failed[tuple(pair)])
+            require(size == 1 and not untried and failed_todo)
+            todo = failed_todo
+        else:
+            # Never let one failing repository starve untried pins or loop on retries.
+            require(untried)
+            todo = untried
     sequence = len(list(directory.glob(f"paired-{day}-*.request")))
     req = batch(dict(day=day, main=sha, sequence=sequence, pins=todo[:size]))
     key = digest(req)
@@ -382,6 +405,10 @@ def collect(path, run_id):
         require(dt.datetime.fromisoformat(run["run_started_at"]) <= at <= dt.datetime.fromisoformat(run["updated_at"]))
     with path.with_suffix(".checkpoint").open("x") as f:
         f.write(encode(dict(run=run_id, partial=partial, lines=lines)))
+    if partial:
+        diagnostic = extract_diagnostic(log)
+        if diagnostic:
+            print(diagnostic, file=sys.stderr)
     print(len(rows), "observations, publication review required")
 
 
@@ -398,6 +425,7 @@ if __name__ == "__main__":
             cmd.add_argument("workflow_digest")
             cmd.add_argument("--free-on", required=True)
             cmd.add_argument("--retry-plugin", action="store_true")
+            cmd.add_argument("--retry-failed", action="store_true")
             cmd.add_argument("--size", type=int, default=1)
     cmd = commands.add_parser("collect")
     cmd.add_argument("path", type=Path)
