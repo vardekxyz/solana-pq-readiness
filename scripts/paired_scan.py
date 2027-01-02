@@ -332,9 +332,27 @@ def parse():
         sys.exit(1)
 
 
+def _http_status_reason(code):
+    if code == b"404":
+        return "http-404"
+    if code == b"403":
+        return "http-403"
+    if code == b"429":
+        return "http-429"
+    if code.startswith(b"5"):
+        return "http-5xx"
+    if code.startswith(b"4"):
+        return "http-4xx"
+    return "http-error"
+
+
 def _classify_fetch(returncode, http_code_raw, path):
     size = path.stat().st_size if path.exists() else 0
+    trimmed = http_code_raw.strip()
+    code = trimmed if re.fullmatch(rb"[0-9]{3}", trimmed) else b""
     if returncode == 0:
+        if code != b"200":
+            return _http_status_reason(code)
         if size <= 0:
             return "empty"
         if size > FETCH_MAX_BYTES:
@@ -342,21 +360,11 @@ def _classify_fetch(returncode, http_code_raw, path):
         return None
     if returncode == 63 or (returncode == 56 and size >= FETCH_MAX_BYTES):
         return "max-filesize"
+    if code.startswith((b"4", b"5")):
+        return _http_status_reason(code)
     if returncode == 28:
         return "timeout"
     if returncode == 22:
-        trimmed = http_code_raw.strip()
-        code = trimmed if re.fullmatch(rb"[0-9]{3}", trimmed) else b""
-        if code == b"404":
-            return "http-404"
-        if code == b"403":
-            return "http-403"
-        if code == b"429":
-            return "http-429"
-        if code.startswith(b"5"):
-            return "http-5xx"
-        if code.startswith(b"4"):
-            return "http-4xx"
         return "http-error"
     if returncode in (6, 7):
         return "connect"

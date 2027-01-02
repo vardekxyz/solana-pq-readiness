@@ -550,8 +550,13 @@ class Paired(unittest.TestCase):
             cases = (
                 (0, b"200", 0, "empty"),
                 (0, b"200", 129, "max-filesize"),
+                (0, b"302", 10, "http-error"),
+                (0, b"204", 10, "http-error"),
+                (0, b"bad", 10, "http-error"),
                 (63, b"200", 10, "max-filesize"),
                 (56, b"200", 128, "max-filesize"),
+                (56, b"404", 0, "http-404"),
+                (56, b"503", 0, "http-5xx"),
                 (56, b"200", 64, "transport"),
                 (28, b"000", 0, "timeout"),
                 (22, b"404", 0, "http-404"),
@@ -712,8 +717,11 @@ class Paired(unittest.TestCase):
                 err.getvalue().strip(),
                 "Source batch incomplete (fetch: http-5xx). Preserve verified checkpoints only.",
             )
-            # Honest accounting: failed pins[1] remains in plan.
+            # Honest accounting: failed pins[1] remains in plan, and --retry-failed
+            # refuses while untried pins still remain.
             self.assertEqual(control.remaining(*args), pins[1:])
+            with self.assertRaises(ValueError):
+                control.dispatch(*args, control.WORKFLOW_SHA256, day, 1, retry_failed=True)
 
             # Sequence 1 skips previously-failed pins[1] and advances through untried pins[2:4].
             # Suppose pins[3] also fails so two failed pins remain.
@@ -766,6 +774,27 @@ class Paired(unittest.TestCase):
                 scan.encode(dict(run=104, partial=False, lines=emit_lines(req4)))
             )
             self.assertEqual(control.remaining(*args), [])
+
+    def test_partial_checkpoint_with_complete_rows_does_not_raise(self):
+        day = "2027-01-02"
+        pins = [[name, SHA] for name in list(scan.ITEMS)[:2]]
+        req = dict(day=day, main=SHA, sequence=0, pins=pins)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            scan.emit(req, lambda *_: DATA)
+        complete_lines = buf.getvalue().splitlines()
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(control, "pending", side_effect=lambda *_: [p[:] for p in pins]):
+            directory = Path(tmp)
+            path = directory / f"paired-{day}-{scan.digest(req)}.request"
+            path.write_text(scan.encode(req))
+            # Post-step failure: conclusion != success (partial=True), yet all rows + trailer printed.
+            path.with_suffix(".checkpoint").write_text(
+                scan.encode(dict(run=200, partial=True, lines=complete_lines))
+            )
+            failed = {}
+            self.assertEqual(control.remaining(directory, day, SHA, "d" * 64, failed=failed), [])
+            self.assertEqual(failed, {})
 
     def test_analyze_failure_reasons(self):
         with tempfile.TemporaryDirectory() as tmp:

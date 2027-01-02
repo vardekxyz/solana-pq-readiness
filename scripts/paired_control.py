@@ -247,7 +247,7 @@ def remaining(directory, day, sha, manifest_digest, recovered=None, *, collectin
         if failed is not None and manifest_digest != JAN1_MANIFEST:
             for row in rows:
                 failed.pop((row["repo"], row["pin"]), None)
-            if result["partial"]:
+            if result["partial"] and len(rows) < len(req["pins"]):
                 key = tuple(req["pins"][len(rows)])
                 failed[key] = failed.get(key, 0) + 1
         for row in rows:
