@@ -74,6 +74,7 @@ jobs:
       - name: Install root Node dependencies
         if: inputs.toolchain == 'node'
         run: |
+          corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Set up Rust build tools

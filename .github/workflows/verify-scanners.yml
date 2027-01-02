@@ -168,6 +168,7 @@ jobs:
       - name: Check public browser fixtures
         run: |
           set -euo pipefail
+          corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
           npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund
           pnpm -s nonce:reader --check

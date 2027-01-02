@@ -51,6 +51,7 @@ jobs:
           package-manager-cache: false
       - name: Retain the published Pulse snapshot
         run: |
+          corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm pulse:archive
       - name: Compare listed branch revisions
